@@ -6,6 +6,7 @@ import { Backend } from "../device/Backend.js";
 import { SessionLog } from "../local/SessionLog.js";
 import { Papel, opacity, serif, mono, tightLeading, MonoLabel, Rule, TextLink, Presence } from "./Theme.js";
 import { PageHeader } from "./FeedViews.js";
+import { str, num, int, bool, arr } from "../json.js";
 
 // ───────── small helpers ─────────
 
@@ -279,21 +280,20 @@ export function AlmanacPage({ embedded = false }) {
   const phrases = (chunks && typeof chunks === "object" && !Array.isArray(chunks) ? Object.entries(chunks) : [])
     .map(([id, c]) => {
       if (c?.track !== "prod_and_comp") return null;
-      const p = c.fsrs_p ?? {}, k = c.fsrs_c ?? {};
-      let text = typeof c.text_es === "string" ? c.text_es : "";
+      const p = c.fsrs_p, k = c.fsrs_c;
+      let text = str(c.text_es) ?? "";
       let m;
       while ((m = SLOT.exec(text))) {
         const name = m[0].slice(1, -1);
-        const v = slots?.[name]?.[0];
-        text = text.slice(0, m.index) + (typeof v === "string" ? v : "…") + text.slice(m.index + m[0].length);
+        const v = str(arr(slots?.[name])[0]);
+        text = text.slice(0, m.index) + (v ?? "…") + text.slice(m.index + m[0].length);
       }
-      const int = (v) => (typeof v === "number" ? Math.trunc(v) : 0);
       return {
         id, text,
-        score: Math.max(int(p.score), int(k.score)),
-        due: p.due === true || k.due === true,
-        reps: int(p.reps) + int(k.reps),
-        tier: typeof c.tier === "string" ? c.tier : "",
+        score: Math.max(int(p?.score) ?? 0, int(k?.score) ?? 0),
+        due: (bool(p?.due) ?? false) || (bool(k?.due) ?? false),
+        reps: (int(p?.reps) ?? 0) + (int(k?.reps) ?? 0),
+        tier: str(c.tier) ?? "",
       };
     })
     .filter((x) => x && x.reps > 0)
@@ -490,8 +490,7 @@ export function SettingsPage({ embedded = false }) {
   const wide = embedded;
 
   useEffect(() => {
-    const m = engine.settings?.asr_margin;
-    setMargin(typeof m === "number" ? m : 6.0);
+    setMargin(num(engine.settings?.asr_margin) ?? 6.0);
   }, []);
 
   /** Session replay: the recorded sessions as one zip, to send to a computer (its replay page opens
@@ -523,13 +522,11 @@ export function SettingsPage({ embedded = false }) {
 
   const asr = engine.status?.asr ?? {};
   const settings = engine.settings ?? {};
-  const str = (v) => (typeof v === "string" ? v : null);
-  const bool = (v) => (typeof v === "boolean" ? v : null);
 
   /** How hard an entry may be. It follows how the learner is doing; the setting chooses the success rate it aims for. */
   const challengeNote = (() => {
     const aim = { gentle: 90, stretch: 75 }[str(settings.challenge) ?? ""] ?? 82;
-    const level = typeof settings.budget_p === "number" ? settings.budget_p : 4;
+    const level = num(settings.budget_p) ?? 4;
     return `Entries get longer as you get them right, aiming for about ${aim} in 100 right first time. Now at level ${level.toFixed(1)}.`;
   })();
 
@@ -561,7 +558,7 @@ export function SettingsPage({ embedded = false }) {
     ${order.map((key) => option(labels[key] ?? key, current === key, () => action(key)))}
   </div>`;
 
-  const available = Array.isArray(asr.available) ? asr.available : [];
+  const available = arr(asr.available);
   const variants = Stage.variants ?? [];
   const variant = Stage.shared.variant;
 
@@ -660,7 +657,6 @@ export function SettingsPage({ embedded = false }) {
 
       ${row("Progress", "", html`<${TextLink} title="Reset all progress" color=${Papel.verm} action=${() => setConfirmReset(true)} />`)}
 
-      ${wide && html`<div style=${{ paddingTop: "8px" }}><${TextLink} title="Session replay" action=${() => engine.openReplay()} /></div>`}
       <div style=${{ height: "30px" }}></div>
     </div>
     <${ConfirmDialog} show=${confirmReset} wide=${wide}

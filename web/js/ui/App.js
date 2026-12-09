@@ -19,8 +19,18 @@ export const WIDE = 900;
  *  running (the cloud refused the app key). */
 export const shell = reactive({ keyProblem: null });
 
+/** How long opening may take before the learner is told and offered another try. */
+const OPENING_LIMIT_MS = 30_000;
+
 /** Bring the backend up, then the engine. A failure shows on the connection page. */
 export async function startUp() {
+  // Opening never waits silently for good: a start that hangs (a stalled network) ends on the
+  // connection page, which the start still replaces if it finishes after all
+  const slow = setTimeout(() => {
+    if (!engine.connecting || engine.connectionError != null) return;
+    engine.connecting = false;
+    engine.connectionError = "Habla is taking too long to open. Check the internet connection, then try again.";
+  }, OPENING_LIMIT_MS);
   try {
     await Backend.start();
   } catch (e) {
@@ -28,6 +38,8 @@ export async function startUp() {
     engine.connecting = false;
     engine.connectionError = e?.message || String(e);
     return;
+  } finally {
+    clearTimeout(slow);
   }
   await engine.boot();
 }
@@ -88,28 +100,6 @@ export function RootView() {
   const geo = useWindowGeometry();
   const wide = geo.width >= WIDE;
 
-  // On a wide window, Escape is the way back wherever the page has one
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (e.target instanceof HTMLInputElement) {
-        e.target.blur();
-        return;
-      }
-      if (window.innerWidth < WIDE || engine.connecting || engine.connectionError != null || shell.keyProblem) return;
-      if (engine.replayOpen) return;
-      if (engine.screen === "almanac" || engine.screen === "settings") {
-        e.preventDefault();
-        engine.done();
-      } else if (engine.screen === "feed") {
-        e.preventDefault();
-        engine.show("home");
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   let content;
   const problem = engine.connectionError ?? shell.keyProblem;
   if (engine.connecting && !shell.keyProblem) {
@@ -138,10 +128,15 @@ export function ConnectionPage({ problem }) {
   const [address, setAddress] = useState(() => API.server);
   const [key, setKey] = useState(() => CloudClient.appKey ?? "");
 
+  // The cloud refused the app key while the app itself is running: the page the learner was on
+  // is still there to go back to
+  const keyOnly = engine.connectionError == null && shell.keyProblem != null;
+
   const retry = () => {
     API.server = address;
     if (key !== (CloudClient.appKey ?? "")) CloudClient.appKey = key;
     shell.keyProblem = null;
+    if (keyOnly) return;
     if (Backend.shared == null) {
       engine.connecting = true;
       engine.connectionError = null;
@@ -158,7 +153,7 @@ export function ConnectionPage({ problem }) {
 
   return html`<div class="connection">
     <${MonoLabel} text="Habla" color=${Papel.verm} />
-    <div style=${{ ...serif(44, { display: true }), letterSpacing: "-1px" }}>Could not start</div>
+    <div style=${{ ...serif(44, { display: true }), letterSpacing: "-1px" }}>${keyOnly ? "Could not connect" : "Could not start"}</div>
     <div style=${{ ...serif(18, { italic: true }), color: Papel.mute }}>${problem}</div>
     <${Rule} style=${{ width: "34px", alignSelf: "flex-start" }} />
     <${MonoLabel} text="Cloud service (grading and conversations)" color=${Papel.mute} />

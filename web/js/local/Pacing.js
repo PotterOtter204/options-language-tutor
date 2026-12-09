@@ -55,7 +55,7 @@ function entries(dict) {
 /** A chunk and a skill as one string, for this file's own sets and maps. */
 const kk = (node, trace) => node + "\u0000" + trace;
 
-/** Swift's `min(by:)`: the first of the smallest. */
+/** The first of the smallest. */
 function minBy(xs, less) {
   let result;
   let first = true;
@@ -66,7 +66,7 @@ function minBy(xs, less) {
   return first ? undefined : result;
 }
 
-/** Swift's `max(by:)`: the first of the largest. */
+/** The first of the largest. */
 function maxBy(xs, less) {
   let result;
   let first = true;
@@ -77,7 +77,7 @@ function maxBy(xs, less) {
   return first ? undefined : result;
 }
 
-/** Python's list.sort(key=...) is stable; so is Array.prototype.sort. */
+/** A sorted copy; ties keep their order. */
 function stableSorted(xs, less) {
   return [...xs].sort((a, b) => (less(a, b) ? -1 : less(b, a) ? 1 : 0));
 }

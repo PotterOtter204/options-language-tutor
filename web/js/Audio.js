@@ -171,8 +171,11 @@ export class AudioSession {
     return Number.isFinite(l) && l > 0 && l < 1 ? l : 0;
   }
 
-  /// Record-and-play session. Used once the microphone is held.
+  /// Record-and-play session. Used before the microphone starts.
   static record() { setSessionType("play-and-record"); }
+
+  /// Back to playback only, when the microphone could not be had.
+  static playback() { setSessionType("playback"); }
 
   static set mediaBusy(v) { mediaBusy = v; }
 }
@@ -234,6 +237,18 @@ export class Recorder {
   get isPaused() { return this.#paused; }
   get isActive() { return this.#active; }
 
+  constructor() {
+    // A hidden page can lose the microphone (its track ends, its context stops): when the page is
+    // shown again, bring the capture back if the microphone is still in use
+    if (hasWindow && typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible" || !this.#held) return;
+        if (this.#ctx?.state !== "interrupted") this.#interrupted = false;
+        this.#reconnect();
+      });
+    }
+  }
+
   #wire(op) {
     const run = this.#wiring.then(op, op);
     this.#wiring = run.catch(() => {});
@@ -252,13 +267,19 @@ export class Recorder {
     return this.#wire(async () => {
       const releases = this.#releases;
       this.#interrupted = false;
-      await this.#connect();
+      // Record-and-play before the microphone opens, so the two can share the session
+      AudioSession.record();
+      try {
+        await this.#connect();
+      } catch (e) {
+        if (!this.#held) AudioSession.playback();
+        throw e;
+      }
       if (releases !== this.#releases) {
         // Let go while the microphone was being taken
         this.#teardown();
         throw new CancellationError();
       }
-      AudioSession.record();
       this.#held = true;
     });
   }
@@ -750,8 +771,9 @@ export class Speaker {
     const p = this.#player;
     this.#player = null;
     p?.stop();
+    const said = this.#utterance;
     this.#utterance = null;
-    try { if (hasWindow && "speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch {}
+    try { if (hasWindow && "speechSynthesis" in window && (said || speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch {}
     try { this.#follower?.cancel(); } catch {}
     this.#follower = null;
     this.#finish();
@@ -918,7 +940,7 @@ export class Speaker {
     };
     const ended = () => {
       if (this.#player !== token) return;
-      clearTimeout(watchdog);
+      token.stop();
       this.#player = null;
       this.#follower = null;
       this.#finish();
@@ -974,7 +996,12 @@ export class Speaker {
     el.onended = ended;
     el.onerror = ended;
     try {
-      await el.play();
+      // A play() that never settles (the element stalls) must not hold the line
+      let timer;
+      await Promise.race([
+        el.play(),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("media did not start")), 4000); }),
+      ]).finally(() => clearTimeout(timer));
     } catch {
       if (this.#player === token) { token.stop(); this.#player = null; }
       return false;

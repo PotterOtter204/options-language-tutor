@@ -326,3 +326,55 @@ test("plain folds case and accents and keeps letters and digits", () => {
   assert.equal(plain("Pingüino"), "pinguino");
   assert.equal(plain(""), "");
 });
+
+test("a coupled item: the line understood earns 'c' credit, only on an unaided first listen", async () => {
+  const { api, cloud, store } = await build();
+  const item = "cafe:tap:sr:l2:ask_milk";
+  const cue = "F:con_que_tipo_de_leche_lo_prefiere";
+  await api.post("/api/intro/seen", { chunks: ["F:con_milk_modifier", "F:leche_de_avena", "F:por_favor", cue] });
+  // The judge's answer for "Leche de avena, gracias" (the shape the cloud returns for a coupled item)
+  cloud.replies["/v1/grade"] = {
+    verdict: "yellow", reason: null, partial: true, exact: false, same_meaning: 0.98, right_lang: 0.99, grammar: 1.89,
+    meaning: { "M:SPECIFY_MILK": { p: 0.98, pass: true, description: "" }, "M:POLITE_PLEASE": { p: 0.15, pass: false, description: "" } },
+    failed: ["M:POLITE_PLEASE"], expected_chunks: ["F:leche_de_avena"], alternate_chunks: [], target: "Con leche de avena, por favor.",
+    ms: 221, cost: 0.00004, cached: false, coupled: true,
+    addressed_stimulus: { pass: true, choice: "milk", p: 1.0, expected: "milk" },
+    comp_verdict: "green", prod_verdict: "yellow", comp_chunks: [cue], comp_codes: ["M:ASK_ORDER_DETAIL"],
+  };
+  const body = { scene: "cafe", item, transcript: "Leche de avena, gracias", onset_ms: 1400, task: "state_reply" };
+  const replayed = await api.post("/api/grade", { ...body, used_replay: true });
+  assert.equal(cloud.posts.at(-1).body.used_replay, true);
+  assert.equal("pacing_c" in replayed, false, "heard twice: no listening credit");
+  assert.deepEqual(replayed.fsrs_updates.filter((u) => u.trace === "c"), []);
+  const g = await api.post("/api/grade", body);
+  assert.equal(g.coupled, true);
+  assert.deepEqual(keys(g.pacing_c), ["budget", "load"]);
+  assert.deepEqual(g.fsrs_updates.filter((u) => u.trace === "c").map((u) => u.node_id), ["M:ASK_ORDER_DETAIL", cue]);
+  // the answer: the passed meaning and the said phrase at Hard, the failed meaning Again
+  const p = g.fsrs_updates.filter((u) => u.trace === "p").map((u) => u.node_id);
+  assert.deepEqual(p, ["M:SPECIFY_MILK", "F:leche_de_avena", "M:POLITE_PLEASE"]);
+  assert.equal(store.getCard("M:POLITE_PLEASE", "p").lastRating, 1);
+  assert.equal(store.getCard("F:leche_de_avena", "p").lastRating, 2);
+
+  // a confirmed miss for not following the character: "c" takes it, "p" is left alone
+  const pBefore = store.getCard("F:leche_de_avena", "p").reps;
+  const pen = await api.post("/api/srs/penalty", {
+    scene: "cafe", item, trace: "p", codes: ["M:SPECIFY_MILK"], reason: "comprehension_mismatch", transcript: "Grande", task: "state_reply",
+  });
+  assert.equal(pen.trace, "c");
+  assert.equal(store.getCard("M:ASK_ORDER_DETAIL", "c").lastRating, 1);
+  assert.equal(store.getCard("F:leche_de_avena", "p").reps, pBefore);
+  assert.equal(store.tables.review_log.at(-1).kind, "comp");
+});
+
+test("a comprehension question the cloud cannot grade is graded on the device; a lesson item is not", async () => {
+  const { api, cloud } = await build();
+  const g = await api.post("/api/grade", { scene: "cafe", item: "cafe:conv:l1:q1", transcript: "she ordered a cappuccino I think" });
+  assert.equal(cloud.posts.at(-1).path, "/v1/grade");
+  assert.equal(g.local, true);
+  assert.equal(g.verdict, "green");
+  assert.equal(LocalAPI.repr(1e-5), "1e-05");
+  await assert.rejects(api.post("/api/grade", { scene: "cafe", item: "cafe:t1:thanks", transcript: "buenas noches" }),
+    (e) => e instanceof LocalAPIError && e.status === 502);
+  await assert.rejects(api.post("/api/grade", { scene: "cafe", item: 3 }), (e) => e.status === 400 && e.message === "missing or unknown: 3");
+});

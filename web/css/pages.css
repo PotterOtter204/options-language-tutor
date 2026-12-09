@@ -36,6 +36,10 @@
 .connection > .papel-textlink { align-self: flex-start; }
 .connection-field { display: flex; flex-direction: column; }
 .connection-field input { width: 100%; padding-bottom: 6px; }
+/* A text field set under 16 px makes a phone zoom the page in when it is tapped */
+@media (pointer: coarse) {
+  .connection-field input, input.settings-field { font-size: 16px !important; }
+}
 
 /* The speech model's banner, across the top */
 .model-banner {
@@ -85,14 +89,15 @@
 }
 .phone-plate {
   position: absolute;
-  left: calc(-1 * var(--safe-left));
-  right: calc(-1 * var(--safe-right));
-  z-index: 1;
+  left: 0;
+  right: 0;
   pointer-events: none;
   background: var(--paper);
   overflow: hidden;
 }
 .phone-plate > :first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The rule under the plate is drawn over the stage (the iframe sits at z-index 1) */
+.phone-plate > .papel-rule { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
 .phone-chip {
   position: absolute;
   top: 10px;

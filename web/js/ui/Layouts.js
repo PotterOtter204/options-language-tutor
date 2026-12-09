@@ -47,7 +47,7 @@ export function PhoneLayout({ height }) {
         transition: onPlate ? "opacity 0.3s ease-out" : "none",
       }}>
       <${StageView} />
-      <${Rule} style=${{ position: "absolute", left: 0, right: 0, bottom: 0 }} />
+      <${Rule} />
     </div>
 
     ${onPlate && html`<button type="button" class="plain phone-chip" onClick=${() => engine.show("home")}>

@@ -177,7 +177,7 @@ export class LocalAPI {
     if (v === null || v === undefined) return "None";
     if (typeof v === "string") return Py.repr(v);
     if (typeof v === "boolean") return v ? "True" : "False";
-    if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(v);
+    if (typeof v === "number") return Py.isFloatNumber(v) ? Py.floatRepr(v) : String(v);
     try {
       return JSON.stringify(v);
     } catch {

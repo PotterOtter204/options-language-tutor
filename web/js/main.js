@@ -1,5 +1,5 @@
 import { html, render } from "../vendor/preact-htm.js";
-import { Papel, serif, MonoLabel, Grain } from "./ui/Theme.js";
+import { Papel, serif, MonoLabel, TextLink, Grain } from "./ui/Theme.js";
 
 /** The bundled faces, loaded before anything is drawn. */
 async function loadFonts() {
@@ -35,14 +35,18 @@ function watchAppKey(CloudClient, shell) {
     try {
       return await post(...args);
     } catch (e) {
-      if (e?.status === 401) shell.keyProblem = e.message || "The Habla service did not accept this app key.";
+      if (e?.status === 401) {
+        shell.keyProblem = (CloudClient.appKey ?? "") === ""
+          ? "Grading and conversations need the app key for the Habla service. Enter it below."
+          : e.message || "The Habla service did not accept this app key.";
+      }
       throw e;
     }
   };
 }
 
 /** When the app's own code could not be loaded there is no engine to show the connection page
- *  with: the same page, without its fields. */
+ *  with: the same page, without its fields; trying again loads the page afresh. */
 function showLoadFailure(error) {
   const message = error?.message || String(error);
   render(html`<div class="root"><div class="root-safe"><div class="root-center">
@@ -50,6 +54,7 @@ function showLoadFailure(error) {
       <${MonoLabel} text="Habla" color=${Papel.verm} />
       <div style=${{ ...serif(44, { display: true }), letterSpacing: "-1px" }}>Could not start</div>
       <div style=${{ ...serif(18, { italic: true }), color: Papel.mute }}>${message}</div>
+      <${TextLink} title="Try again" color=${Papel.verm} action=${() => location.reload()} />
     </div></div></div><${Grain} /></div>`, document.getElementById("app"));
 }
 

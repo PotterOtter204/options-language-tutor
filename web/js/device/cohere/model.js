@@ -105,6 +105,8 @@ export class CohereModel {
     this.encoder = null;
     this.decoder = null;
     this.tokenizer = null;
+    /** Decoder runs so far, for measuring what a request costs. */
+    this.decoderCalls = 0;
   }
 
   /**
@@ -219,6 +221,7 @@ export class CohereModel {
   // (Float32Array [ids.length * VOCAB]) and the new cache.
   async decodeStep(enc, cache, ids, past) {
     const ort = this.ort;
+    this.decoderCalls++;
     const r = await this.decoder.run({
       input_ids: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]),
       cross_k: enc.crossK, cross_v: enc.crossV, ...cache,
@@ -262,8 +265,9 @@ export class CohereModel {
 
   // log P(ids, then end-of-text) from a prompt state, in ONE decoder call (teacher forcing).
   // `bare` is the same without its final punctuation token when that token is a lone . ? or !,
-  // read from the same call (EOS one position earlier).
-  async scoreIds(enc, st, ids) {
+  // read from the same call (EOS one position earlier). With `keepRows`, `rows` is every position's
+  // logits ([ids.length * VOCAB]: row k predicts token k + 1).
+  async scoreIds(enc, st, ids, keepRows = false) {
     if (!ids.length) return { lp: logSoftmaxAt(st.last, 0, EOS), bare: null };
     const r = await this.decodeStep(enc, st.cache, ids, st.past);
     disposeCache(r.cache);
@@ -274,6 +278,6 @@ export class CohereModel {
       lp += logSoftmaxAt(r.logits, k, ids[k + 1]);
     }
     lp += logSoftmaxAt(r.logits, ids.length - 1, EOS);
-    return { lp, bare };
+    return keepRows ? { lp, bare, rows: r.logits } : { lp, bare };
   }
 }

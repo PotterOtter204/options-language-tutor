@@ -185,6 +185,8 @@ export class ASRHub {
    *  margin, ms, audio_s, onset_ms, words, model, … plus "engine": activeKey. */
   async transcribe(pcm, options = {}) {
     this.epoch++; // a live pass in flight gives way
+    // The next partial is of a take this recognition may have ended: no earlier text carries over
+    this.lastPartial = null;
     const samples = pcm instanceof Float32Array ? pcm : Float32Array.from(pcm ?? []);
     await this.ready();
     const out = await this.enqueue(async () => {
@@ -201,12 +203,14 @@ export class ASRHub {
   /** Live partial: { text, free_text, steered, ms }. Uses lang, expected, margin. A newer call
    *  makes a pass in flight stop at its next token and answer with what it has. */
   async transcribePartial(pcm, options = {}) {
+    // Live partials never wait for a model that is still arriving
+    if (!this.engine) return { text: "", free_text: "", steered: false, ms: 0 };
     const mine = ++this.epoch;
     const alive = () => this.epoch === mine;
     const samples = pcm instanceof Float32Array ? pcm : Float32Array.from(pcm ?? []);
-    await this.ready();
     return this.enqueue(async () => {
-      const e = await this.ready();
+      const e = this.engine;
+      if (!e) return { text: "", free_text: "", steered: false, ms: 0 };
       // A shorter clip than the last partial's is a new recording: its earlier text does not carry over
       if (this.lastPartial && samples.length < this.lastPartial.samples) this.lastPartial = null;
       const r = await partialTranscribe(e, samples, options, alive, this.lastPartial?.result ?? null);
