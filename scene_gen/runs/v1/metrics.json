@@ -1,0 +1,37 @@
+{
+  "version": "v1",
+  "model": "google/gemini-4-hydrogen",
+  "stages": {
+    "stage1": {
+      "elapsed_s": 45.8,
+      "usage": {
+        "cost": 0.05569
+      }
+    },
+    "stage2": {
+      "elapsed_s": 72.22,
+      "usage": {
+        "cost": 0.09424
+      }
+    },
+    "stage3a": {
+      "elapsed_s": 93.62,
+      "usage": {
+        "prompt_tokens": 12763,
+        "completion_tokens": 14879,
+        "total_tokens": 27642,
+        "cost": 0.12942963
+      },
+      "finish_reason": "stop"
+    },
+    "stage3b": {
+      "elapsed_s": 60.35,
+      "usage": {
+        "cost": 0.192817,
+        "total_tokens": 41047
+      }
+    }
+  },
+  "total_cost_usd": 0.472177,
+  "total_elapsed_s": 271.99
+}

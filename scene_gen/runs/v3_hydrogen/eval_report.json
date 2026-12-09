@@ -1,0 +1,247 @@
+{
+  "file": "scene_gen/runs/v3_hydrogen/scene_complete.json",
+  "version": "v3_hydrogen",
+  "structure": {
+    "counts": {
+      "interactions": 3,
+      "beats_total": 20,
+      "npc_beats": 9,
+      "learner_beats": 11,
+      "blackboard_slots": 12,
+      "utterances_total": 96,
+      "npc_utterances": 74,
+      "learner_utterances": 22,
+      "avg_npc_utts_per_beat": 8.22,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.11,
+      "atomic_slots": 6,
+      "meaning_codes": 31,
+      "form_chunks": 167,
+      "annotated_utterances": 96,
+      "buildup_sequences": 8
+    },
+    "dialects": {
+      "npc": {
+        "neutral_latam": 20,
+        "mexico": 18,
+        "spain": 18,
+        "colombia": 9,
+        "argentina": 9
+      },
+      "learner": {
+        "neutral_latam": 22
+      },
+      "learner_dialect_leaks": []
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 100.0,
+      "learner_utt_chunk_coverage_pct": 100.0,
+      "npc_utts_empty_chunks": 0,
+      "learner_utts_empty_chunks": 0,
+      "track_counts": {
+        "prod_and_comp": 30,
+        "comp_only": 137
+      },
+      "word_count_distribution": {
+        "1": 18,
+        "2": 48,
+        "3": 41,
+        "4": 25,
+        "5": 29,
+        "6": 3,
+        "7": 3
+      },
+      "single_word_chunk_count": 18,
+      "single_word_chunks_sample": [
+        [
+          "F:hola",
+          "¡Hola!"
+        ],
+        [
+          "F:buenas",
+          "buenas"
+        ],
+        [
+          "F:bienvenido",
+          "bienvenido"
+        ],
+        [
+          "F:bien",
+          "bien"
+        ],
+        [
+          "F:fenomenal",
+          "fenomenal"
+        ],
+        [
+          "F:gracias",
+          "gracias"
+        ],
+        [
+          "F:disculpe",
+          "disculpe"
+        ],
+        [
+          "F:hijole",
+          "híjole"
+        ],
+        [
+          "F:perdon",
+          "perdón"
+        ],
+        [
+          "F:perdona",
+          "perdona"
+        ]
+      ],
+      "very_long_chunks_7plus": [
+        [
+          "F:queres_que_te_lo_haga_con",
+          "¿Querés que te lo haga con {MILK_TYPE}?"
+        ],
+        [
+          "F:va_a_pagar_tarjeta_o_efectivo",
+          "¿Va a pagar con tarjeta o efectivo?"
+        ],
+        [
+          "F:con_que_medio_de_pago",
+          "¿Con qué medio de pago desea cancelar?"
+        ]
+      ],
+      "chunks_with_buildup_from": 0,
+      "unused_chunk_count": 0,
+      "reused_chunks_2plus_utts": 30,
+      "avg_utterances_per_used_chunk": 1.43
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [],
+      "unanswered_npc_questions": []
+    },
+    "atomic_slot_audit": {
+      "DRINK_ORDER": {
+        "count": 4,
+        "starts_with_det_or_prep": 4,
+        "samples": [
+          "un café con leche",
+          "un capuchino",
+          "un café americano",
+          "un té verde"
+        ]
+      },
+      "COFFEE_BASE_MASC": {
+        "count": 4,
+        "starts_with_det_or_prep": 0,
+        "samples": [
+          "capuchino",
+          "café",
+          "latte",
+          "espresso"
+        ]
+      },
+      "MILK_TYPE": {
+        "count": 7,
+        "starts_with_det_or_prep": 0,
+        "samples": [
+          "leche normal",
+          "leche de avena",
+          "leche de almendras",
+          "leche entera",
+          "leche deslactosada"
+        ]
+      },
+      "PASTRY_ITEM_INDEF": {
+        "count": 5,
+        "starts_with_det_or_prep": 5,
+        "samples": [
+          "un croissant",
+          "una galleta de chocolate",
+          "un muffin",
+          "una napolitana",
+          "una medialuna"
+        ]
+      },
+      "PRICE_AMOUNT": {
+        "count": 8,
+        "starts_with_det_or_prep": 5,
+        "samples": [
+          "cuatro con cincuenta",
+          "ochenta pesos",
+          "tres con ochenta",
+          "doce mil pesos",
+          "cuatro mil quinientos pesos"
+        ]
+      },
+      "PAYMENT_METHOD": {
+        "count": 2,
+        "starts_with_det_or_prep": 1,
+        "samples": [
+          "con tarjeta",
+          "en efectivo"
+        ]
+      }
+    },
+    "issues": [],
+    "warnings": []
+  },
+  "jev_routing": {
+    "num_options_incl_none": 12,
+    "learner_utts_tested": 22,
+    "self_route_accuracy": 0.9545,
+    "confident_self_route_accuracy": 0.9545,
+    "off_tree_accuracy": 1.0,
+    "collisions_or_low_conf": [
+      {
+        "expected_beat": "learner_decline_alternative",
+        "barista_said": "Disculpe, se nos acabó la leche de avena. ¿Le gustaría leche de almendras?",
+        "utt_id": "int_2_followups_and_complication_decline_alt_02",
+        "text_es": "Está bien, así está bien, gracias.",
+        "picked": "learner_accept_alternative",
+        "confidence": 0.95,
+        "correct": false,
+        "above_threshold": true
+      }
+    ],
+    "off_tree_results": [
+      {
+        "text_es": "¿Dónde queda la estación de tren?",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "correct": true
+      },
+      {
+        "text_es": "Necesito un taxi al aeropuerto, por favor.",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "correct": true
+      },
+      {
+        "text_es": "Me duele mucho la cabeza, ¿tienen aspirina?",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "correct": true
+      }
+    ],
+    "jev_cost_usd": 0.00086,
+    "jev_total_input_tokens": 20479,
+    "jev_median_latency_s": 0.299
+  },
+  "jev_m_code_spotcheck": {
+    "utterances_spot_checked": 10,
+    "m_checks_total": 41,
+    "accuracy": 0.9756,
+    "tp": 21,
+    "tn": 19,
+    "fp": 1,
+    "fn": 0,
+    "failures": [
+      {
+        "utt": "¡Hola, buenos días! ¿Cómo está?",
+        "m_code": "M:WELCOME",
+        "prompt": "Did the speaker welcome the listener?",
+        "expected": false,
+        "prob": 0.62
+      }
+    ],
+    "jev_cost_usd": 0.000173
+  }
+}

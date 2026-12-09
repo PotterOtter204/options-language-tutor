@@ -1,0 +1,42 @@
+{
+  "version": "v3_carbon",
+  "model": "google/gemini-4-carbon",
+  "stages": {
+    "stage1": {
+      "elapsed_s": 105.47,
+      "usage": {
+        "prompt_tokens": 1674,
+        "completion_tokens": 5992,
+        "total_tokens": 7666,
+        "cost": 0.06263532
+      },
+      "finish_reason": "stop"
+    },
+    "stage2": {
+      "elapsed_s": 63.99,
+      "usage": {
+        "cost": 0.156054,
+        "total_tokens": 29371
+      }
+    },
+    "stage3a": {
+      "elapsed_s": 213.94,
+      "usage": {
+        "cost": 0.676643,
+        "total_tokens": 83591
+      }
+    },
+    "stage3b": {
+      "elapsed_s": 291.56,
+      "usage": {
+        "prompt_tokens": 26593,
+        "completion_tokens": 23595,
+        "total_tokens": 50188,
+        "cost": 0.28624464
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "total_cost_usd": 1.181577,
+  "total_elapsed_s": 674.99
+}

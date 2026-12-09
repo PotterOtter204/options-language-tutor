@@ -1,0 +1,538 @@
+{
+  "scene_id": "cafe_counter_a1a2",
+  "title": "Ordering at a Neighborhood Café Counter",
+  "blackboard_slots": [
+    {
+      "name": "drink_ordered",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the learner has selected a primary beverage."
+    },
+    {
+      "name": "milk_resolved",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the milk preference or non-dairy alternative has been finalized."
+    },
+    {
+      "name": "milk_type",
+      "type": "enum",
+      "values": [
+        "none",
+        "whole",
+        "skim",
+        "oat",
+        "almond",
+        "soy"
+      ],
+      "initial": "none",
+      "description": "The type of milk requested or accepted by the learner."
+    },
+    {
+      "name": "out_of_stock_triggered",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the barista has informed the learner that a requested milk is out of stock."
+    },
+    {
+      "name": "dining_mode",
+      "type": "enum",
+      "values": [
+        "unset",
+        "for_here",
+        "to_go"
+      ],
+      "initial": "unset",
+      "description": "Whether the order is for here (para tomar aquí) or to go (para llevar)."
+    },
+    {
+      "name": "pastry_ordered",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the learner added a pastry or snack to the order."
+    },
+    {
+      "name": "addons_resolved",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the learner has either added a pastry/snack or declined additional items."
+    },
+    {
+      "name": "total_stated",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the barista has stated the total price of the order."
+    },
+    {
+      "name": "payment_method",
+      "type": "enum",
+      "values": [
+        "unset",
+        "card",
+        "cash"
+      ],
+      "initial": "unset",
+      "description": "The payment method chosen by the learner."
+    },
+    {
+      "name": "payment_completed",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the barista has confirmed payment and handed over the order."
+    },
+    {
+      "name": "scene_closed",
+      "type": "boolean",
+      "initial": false,
+      "description": "Whether the closing farewell exchange has finished."
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "int_1_greeting_and_order",
+      "title": "Greeting & Initial Order",
+      "summary": "The barista greets the learner and takes their initial drink order (or answers a simple menu question first).",
+      "beats": [
+        {
+          "beat_id": "npc_greet_and_offer_help",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Greet the customer warmly and ask what they would like to order.",
+          "beat_coherence_rule": "Only greet and ask what the customer would like to order. Do not ask about milk, dining mode, pastries, or payment yet.",
+          "preconditions": {
+            "drink_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_greet_and_order_drink",
+            "learner_ask_menu_or_recommendation"
+          ]
+        },
+        {
+          "beat_id": "learner_ask_menu_or_recommendation",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Ask what drinks are available or ask the barista for a recommendation.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register; ask about available drinks or a recommendation without placing the final order yet.",
+          "preconditions": {
+            "drink_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_share_drink_options"
+          ]
+        },
+        {
+          "beat_id": "npc_share_drink_options",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Briefly list 2-3 popular café drinks or recommend one, then prompt the customer to order.",
+          "beat_coherence_rule": "Only mention beverages (e.g., café con leche, capuchino, té, americano) and prompt for the drink order. Do not mention pastries, milk stockouts, or prices.",
+          "preconditions": {
+            "drink_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_greet_and_order_drink"
+          ]
+        },
+        {
+          "beat_id": "learner_greet_and_order_drink",
+          "speaker": "learner",
+          "frequency": "always",
+          "intent_label": "Greet the barista (if not yet greeted) and order a main beverage, optionally including milk type, dining mode, or a pastry.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register (e.g., 'Hola, quiero un café con leche, por favor').",
+          "preconditions": {
+            "drink_ordered": false
+          },
+          "state_effects": {
+            "drink_ordered": true
+          },
+          "can_bundle_with": [
+            "learner_specify_milk_type",
+            "learner_specify_dining_mode",
+            "learner_add_pastry"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_milk_preference",
+            "npc_out_of_stock_milk",
+            "npc_ask_dining_mode",
+            "npc_offer_pastry_or_addon",
+            "npc_state_total_and_ask_payment"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_2_drink_details_and_milk",
+      "title": "Drink Clarifications & Milk Complication",
+      "summary": "The barista confirms milk preference or handles an out-of-stock milk complication.",
+      "beats": [
+        {
+          "beat_id": "npc_ask_milk_preference",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Ask what kind of milk the customer prefers for their drink.",
+          "beat_coherence_rule": "Only ask about milk preference (e.g., whole, skim, oat, almond) for the ordered drink. Do not mention pastries, dining mode, or prices.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_resolved": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_specify_milk_type"
+          ]
+        },
+        {
+          "beat_id": "learner_specify_milk_type",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "State the desired milk type (e.g., whole, skim, oat, almond, soy) or say regular milk is fine.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register specifying milk preference.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_resolved": false
+          },
+          "state_effects": {
+            "milk_resolved": true
+          },
+          "can_bundle_with": [
+            "learner_specify_dining_mode"
+          ],
+          "next_beat_candidates": [
+            "npc_out_of_stock_milk",
+            "npc_ask_dining_mode",
+            "npc_offer_pastry_or_addon",
+            "npc_state_total_and_ask_payment"
+          ]
+        },
+        {
+          "beat_id": "npc_out_of_stock_milk",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Apologize that almond milk is out of stock and offer oat milk or regular milk instead.",
+          "beat_coherence_rule": "Only refer to almond milk being out of stock and offer oat milk or regular milk as alternatives. Do not mention pastries, dining mode, or payment.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_type": "almond",
+            "out_of_stock_triggered": false
+          },
+          "state_effects": {
+            "out_of_stock_triggered": true,
+            "milk_resolved": false
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_accept_milk_alternative",
+            "learner_decline_or_switch_drink"
+          ]
+        },
+        {
+          "beat_id": "learner_accept_milk_alternative",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Accept the suggested alternative milk (oat or regular milk) for the drink.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register accepting the substitute milk.",
+          "preconditions": {
+            "out_of_stock_triggered": true,
+            "milk_resolved": false
+          },
+          "state_effects": {
+            "milk_resolved": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_ask_dining_mode",
+            "npc_offer_pastry_or_addon",
+            "npc_state_total_and_ask_payment"
+          ]
+        },
+        {
+          "beat_id": "learner_decline_or_switch_drink",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Decline the alternative milk and switch to a drink without milk (e.g., black coffee or tea).",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register switching to a milk-free drink.",
+          "preconditions": {
+            "out_of_stock_triggered": true,
+            "milk_resolved": false
+          },
+          "state_effects": {
+            "milk_resolved": true,
+            "milk_type": "none"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_ask_dining_mode",
+            "npc_offer_pastry_or_addon",
+            "npc_state_total_and_ask_payment"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_3_dining_mode_and_addons",
+      "title": "Dining Mode & Add-ons",
+      "summary": "The barista checks whether the order is for here or to go and asks if the customer wants a pastry or anything else.",
+      "beats": [
+        {
+          "beat_id": "npc_ask_dining_mode",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Ask whether the order is for here or to go.",
+          "beat_coherence_rule": "Only ask if the order is for here ('para tomar aquí') or to go ('para llevar'). Do not mention pastries, milk, or payment.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_resolved": true,
+            "dining_mode": "unset"
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_specify_dining_mode"
+          ]
+        },
+        {
+          "beat_id": "learner_specify_dining_mode",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "State whether the order is for here or to go.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register stating 'para aquí' or 'para llevar'.",
+          "preconditions": {
+            "dining_mode": "unset"
+          },
+          "state_effects": {},
+          "can_bundle_with": [
+            "learner_add_pastry",
+            "learner_decline_addons"
+          ],
+          "next_beat_candidates": [
+            "npc_offer_pastry_or_addon",
+            "npc_state_total_and_ask_payment"
+          ]
+        },
+        {
+          "beat_id": "npc_offer_pastry_or_addon",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Ask if the customer would like anything else, such as a pastry or snack.",
+          "beat_coherence_rule": "Only ask if the customer wants anything else (optionally mentioning a pastry/croissant/muffin). Do not ask about dining mode or state the final total yet.",
+          "preconditions": {
+            "drink_ordered": true,
+            "addons_resolved": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_add_pastry",
+            "learner_decline_addons"
+          ]
+        },
+        {
+          "beat_id": "learner_add_pastry",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Add a pastry or snack item to the order.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register ordering a pastry/snack (e.g., medialuna, croissant, panqué).",
+          "preconditions": {
+            "addons_resolved": false
+          },
+          "state_effects": {
+            "pastry_ordered": true,
+            "addons_resolved": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_state_total_and_ask_payment"
+          ]
+        },
+        {
+          "beat_id": "learner_decline_addons",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "Politely decline any additional items and indicate the order is complete.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register declining extras (e.g., 'No, gracias, eso es todo').",
+          "preconditions": {
+            "addons_resolved": false
+          },
+          "state_effects": {
+            "addons_resolved": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_state_total_and_ask_payment"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_4_payment_and_closing",
+      "title": "Price Check, Payment & Closing",
+      "summary": "The barista states the total, handles a price clarification if asked, processes card or cash payment, and exchanges polite farewells.",
+      "beats": [
+        {
+          "beat_id": "npc_state_total_and_ask_payment",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "State the total price of the order and ask if the customer will pay by card or cash.",
+          "beat_coherence_rule": "State a clear, consistent total price in local currency (e.g., pesos or euros/dollars appropriate to neutral LatAm) and ask how they will pay (card or cash). Do not ask about receipts or extra items.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_resolved": true,
+            "addons_resolved": true,
+            "total_stated": false
+          },
+          "state_effects": {
+            "total_stated": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_ask_total_price",
+            "learner_choose_payment_card",
+            "learner_choose_payment_cash"
+          ]
+        },
+        {
+          "beat_id": "learner_ask_total_price",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Ask the barista to repeat or clarify the total price.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register asking '¿Cuánto es?' or '¿Perdón, cuánto cuesta en total?'.",
+          "preconditions": {
+            "payment_method": "unset"
+          },
+          "state_effects": {},
+          "can_bundle_with": [
+            "learner_choose_payment_card",
+            "learner_choose_payment_cash"
+          ],
+          "next_beat_candidates": [
+            "npc_repeat_total_price"
+          ]
+        },
+        {
+          "beat_id": "npc_repeat_total_price",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Clearly repeat the total price and re-prompt for card or cash payment.",
+          "beat_coherence_rule": "Repeat the exact same total price stated earlier and ask if they are paying by card or cash. Do not mention receipts or new items.",
+          "preconditions": {
+            "total_stated": true,
+            "payment_method": "unset"
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_choose_payment_card",
+            "learner_choose_payment_cash"
+          ]
+        },
+        {
+          "beat_id": "learner_choose_payment_card",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "State that they will pay by card or contactless.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register choosing card payment (e.g., 'Con tarjeta, por favor').",
+          "preconditions": {
+            "payment_method": "unset"
+          },
+          "state_effects": {
+            "payment_method": "card"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_confirm_card_and_handover"
+          ]
+        },
+        {
+          "beat_id": "learner_choose_payment_cash",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "State that they will pay in cash.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register choosing cash payment (e.g., 'En efectivo, por favor').",
+          "preconditions": {
+            "payment_method": "unset"
+          },
+          "state_effects": {
+            "payment_method": "cash"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_confirm_cash_and_handover"
+          ]
+        },
+        {
+          "beat_id": "npc_confirm_card_and_handover",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Confirm the card payment is complete and hand over the order.",
+          "beat_coherence_rule": "Only confirm card payment (e.g., 'Perfecto, con tarjeta... listo') and hand over the order. Do NOT mention cash or change. Do NOT ask open questions like 'Do you want a receipt?'.",
+          "preconditions": {
+            "payment_method": "card",
+            "payment_completed": false
+          },
+          "state_effects": {
+            "payment_completed": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_thank_and_farewell"
+          ]
+        },
+        {
+          "beat_id": "npc_confirm_cash_and_handover",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Confirm the cash payment, give change if applicable, and hand over the order.",
+          "beat_coherence_rule": "Only confirm cash payment and change (e.g., 'Aquí tiene su cambio') and hand over the order. Do NOT mention card terminals. Do NOT ask open questions like 'Do you want a receipt?'.",
+          "preconditions": {
+            "payment_method": "cash",
+            "payment_completed": false
+          },
+          "state_effects": {
+            "payment_completed": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "learner_thank_and_farewell"
+          ]
+        },
+        {
+          "beat_id": "learner_thank_and_farewell",
+          "speaker": "learner",
+          "frequency": "always",
+          "intent_label": "Thank the barista and say goodbye.",
+          "beat_coherence_rule": "Polite A1-A2 Spanish customer register thanking and saying goodbye (e.g., 'Muchas gracias, hasta luego').",
+          "preconditions": {
+            "payment_completed": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_final_farewell"
+          ]
+        },
+        {
+          "beat_id": "npc_final_farewell",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Respond warmly to the customer's thanks and wish them a nice day.",
+          "beat_coherence_rule": "Only deliver a warm closing farewell (e.g., '¡De nada! Que tenga un buen día'). Do not ask any questions or introduce new topics.",
+          "preconditions": {
+            "payment_completed": true,
+            "scene_closed": false
+          },
+          "state_effects": {
+            "scene_closed": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        }
+      ]
+    }
+  ]
+}

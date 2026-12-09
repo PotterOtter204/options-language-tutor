@@ -1,0 +1,740 @@
+{
+  "_about": "Hand-authored text for scene_gen/recut_chunks.py. glue_words need no chunk. filler_notes: one explainer sentence per slot value (keyed by the Spanish text). Per scene: english_overrides (fix a chunk's gloss), splits (replace one long chunk by 2-3 shorter ones; a part whose text already exists reuses that chunk), new_chunks (words no existing chunk covers), prompt_overrides (prompt_en of a solo speaking drill), promote_to_prod, slot_value_additions. Optional lesson structure, copied verbatim into curriculum and linted: lessons, mini_roleplays, comprehension_conversations, missions.",
+  "glue_words": ["el", "la", "los", "las", "un", "una", "unos", "unas", "y", "e", "o", "u", "de", "del", "a", "al"],
+  "cognate_true": ["F:un_cafe_americano", "F:una_limonada", "F:en_total"],
+  "cognate_false": [],
+  "filler_notes": {
+    "un café con leche": "Coffee with hot milk, the everyday default order across the Spanish-speaking world.",
+    "un capuchino": "The same drink as in English; note the Spanish spelling with 'ch' and a single 'p'.",
+    "un café americano": "Espresso topped up with hot water; often shortened to just 'un americano'.",
+    "un té caliente": "'Caliente' (hot) comes after the noun, as most Spanish adjectives do.",
+    "una infusión": "Any herbal tea such as chamomile or mint, as opposed to 'té', which is black or green tea.",
+    "leche de avena": "Plant milks are named 'leche de' plus the plant: 'avena' is oats.",
+    "leche de almendra": "'Almendra' is almond; you will also hear the plural 'leche de almendras'.",
+    "algo dulce para comer": "A handy vague phrase when you want a pastry but do not know what they have.",
+    "café descafeinado": "'Descafeinado' means decaffeinated; casually you can just ask for 'un descafeinado'.",
+    "pequeño": "The standard word for a small size, understood everywhere.",
+    "chico": "In Mexico 'chico' is the usual word for a small size, where other countries say 'pequeño'.",
+    "mediano": "The middle size; it ends in '-o' to agree with 'el café' or 'el tamaño'.",
+    "grande": "The large size; 'grande' has the same form for masculine and feminine.",
+    "leche entera": "'Entera' literally means 'whole', so this is regular full-fat milk.",
+    "leche sin lactosa": "'Sin' means 'without', a pattern you can reuse: 'sin azúcar', 'sin gluten'.",
+    "leche deslactosada": "The usual Mexican term for lactose-free milk, where other countries say 'leche sin lactosa'.",
+    "leche descremada": "Skim milk in Latin America; in Spain you will hear 'leche desnatada'.",
+    "un croissant": "Borrowed from French and pronounced much the same; some countries say 'un cruasán' or 'una medialuna'.",
+    "un muffin de arándanos": "'Arándanos' are blueberries; the English word 'muffin' is used as is.",
+    "una empanada de queso": "A baked or fried turnover filled with cheese, a common café snack in Latin America.",
+    "una galleta de chocolate": "'Galleta' covers both cookies and crackers; 'de chocolate' tells you the flavor.",
+    "seis dólares con cincuenta": "Prices are read as the whole amount, then 'con' and the cents: six dollars fifty.",
+    "cinco dólares": "A round price; 'dólares' is stressed on the first syllable.",
+    "ochenta y cinco pesos": "Tens and units are joined with 'y': 'ochenta y cinco' is eighty-five.",
+    "noventa pesos": "'Noventa' (ninety) is easy to confuse with 'setenta' (seventy), so listen for the 'nov-'.",
+    "cuatro con cincuenta": "In Spain the currency is often left out: 'cuatro con cincuenta' means four euros fifty.",
+    "tres euros con ochenta": "Euros first, then 'con' and the cents: three euros eighty.",
+    "doce mil pesos": "Colombian prices run in thousands of pesos, so 'doce mil' is a normal price for a coffee and a snack.",
+    "cuatro mil quinientos pesos": "'Quinientos' is the irregular word for five hundred; Argentine prices run in thousands of pesos.",
+    "tres mil ochocientos pesos": "'Ochocientos' is eight hundred; the 'mil' before it never takes a plural.",
+    "con tarjeta de débito": "'Débito' is stressed on the first syllable; say this when the terminal asks debit or credit.",
+    "dos": "The number two; for a table it is enough to say 'para dos'.",
+    "tres": "The number three, said with a tapped 'r'.",
+    "cuatro": "The number four; the 'cua-' sounds like 'kwa'.",
+    "dos personas": "Adding 'personas' makes the party size extra clear and a little more formal.",
+    "García": "One of the most common Spanish surnames, stressed on the 'í'.",
+    "López": "A very common surname; the accent mark puts the stress on the first syllable.",
+    "Martínez": "A very common surname, stressed on the 'í' in the middle.",
+    "un agua con gas": "Sparkling water; 'agua' is feminine but takes 'un' or 'el' because it starts with a stressed 'a'.",
+    "un vaso de agua": "A glass of water, usually tap water; ask for 'una botella' if you want bottled.",
+    "una limonada": "Lemonade, usually freshly made with lemons or limes.",
+    "un jugo de naranja": "'Jugo' is the Latin American word for juice; in Spain it is 'zumo'.",
+    "una cerveza": "Beer; the 'z' sounds like 's' in Latin America and like English 'th' in most of Spain.",
+    "el pollo a la plancha": "'A la plancha' means cooked on a flat grill with very little oil.",
+    "el filete de pescado": "'Filete' is a boneless fillet, and 'pescado' is fish once it is food.",
+    "la pasta de la casa": "'De la casa' means it is the restaurant's own house specialty.",
+    "la pasta casera": "'Casera' means homemade, a word restaurants use to signal fresh, in-house cooking.",
+    "los tacos de pescado": "Fish tacos; the 'de' phrase after the noun tells you the filling.",
+    "ensalada": "Salad, said without an article after 'con' or 'prefiero'.",
+    "arroz": "Rice; the double 'rr' is rolled.",
+    "papas fritas": "French fries in Latin America; in Spain they are 'patatas fritas'.",
+    "dieciocho": "Eighteen, literally 'ten and eight' fused into one word.",
+    "dieciocho dólares": "The amount followed by the currency, exactly as in English.",
+    "veinticinco dólares": "'Veinticinco' (twenty-five) is written and said as a single word.",
+    "el recibo": "The most widely understood word for a receipt.",
+    "el comprobante": "A slightly more formal word for a receipt or proof of payment.",
+    "el ticket": "Borrowed from English and common for a printed till receipt; also spelled 'tique'.",
+    "vegetarianas o sin gluten": "Two dietary needs joined with 'o' (or); 'vegetarianas' is feminine plural to match 'opciones'.",
+    "sin gluten": "'Sin' plus the ingredient is the standard way to say something is free of it.",
+    "vegetarianas": "Feminine plural because it describes 'opciones'.",
+    "sin lácteos": "'Lácteos' are dairy products as a group: milk, cheese, cream and butter.",
+    "veganas": "Feminine plural to agree with 'opciones'; for a single dish you would say 'vegano'.",
+    "a las nueces": "'Nueces' are nuts, especially walnuts; the allergy takes 'a' plus the article.",
+    "al gluten": "'A' and 'el' always contract to 'al'.",
+    "a los lácteos": "Use this for a dairy allergy; 'lácteos' covers all milk products.",
+    "a los mariscos": "'Mariscos' are shellfish and other seafood, a very common allergy to mention.",
+    "al maní": "'Maní' is peanut in most of Latin America; Mexico says 'cacahuate' and Spain 'cacahuete'."
+  },
+  "scenes": {
+    "cafe": {
+      "english_overrides": {},
+      "promote_to_prod": [],
+      "slot_value_additions": {},
+      "splits": {
+        "F:con_leche_normal_descremada_o_vegetal": [
+          {"text_es": "¿lo quieres con leche normal, descremada", "english": "do you want it with regular milk, skim",
+           "explainer_note": "'Leche normal' is regular whole milk and 'descremada' is skim."},
+          {"text_es": "o alguna leche vegetal como avena?", "english": "or a plant milk like oat?",
+           "explainer_note": "'Leche vegetal' means plant-based milk; 'como avena' gives oat as the example."}
+        ],
+        "F:lo_toma_con_leche_normal": [
+          {"text_es": "¿lo toma con leche normal, sin lactosa", "english": "do you take it with regular milk, lactose-free",
+           "explainer_note": "Uses 'tomar' (to have/drink) in the polite 'usted' form."},
+          {"text_es": "o prefiere de avena o almendra?", "english": "or do you prefer oat or almond?",
+           "explainer_note": "'De avena' and 'de almendra' name plant milks while leaving out the word 'leche'."}
+        ],
+        "F:decime_con_leche_comun": [
+          {"text_es": "decime, ¿con leche común, descremada", "english": "tell me, with regular milk, skim",
+           "explainer_note": "'Decime' ('tell me' in Argentine 'vos') and 'leche común' (regular whole milk) are classic Buenos Aires café speech."},
+          {"text_es": "o leche de avena o almendras?", "english": "or oat or almond milk?",
+           "explainer_note": "Lists the plant-milk choices; in Argentina 'almendras' is usually plural here."}
+        ],
+        "F:te_lo_armo_con_leche_comun": [
+          {"chunk_id": "F:te_lo_armo_con_leche", "text_es": "¿te lo armo con leche común", "english": "should I make it for you with regular milk",
+           "explainer_note": "In Argentina, 'armar' (literally 'to put together') is casually used for making a drink or order."},
+          {"text_es": "sin lactosa o vegetal de avena?", "english": "lactose-free, or oat milk?",
+           "explainer_note": "'Vegetal de avena' is short for 'leche vegetal de avena', plant-based oat milk."}
+        ],
+        "F:me_queda_pan_banano_o_empanada": [
+          {"text_es": "pero me queda pan de banano con chocolate", "english": "but I still have chocolate banana bread",
+           "explainer_note": "'Me queda...' means 'I have ... left'."},
+          {"text_es": "o empanada de queso", "english": "or a cheese empanada",
+           "explainer_note": "Offers a cheese-filled turnover as the second option."},
+          {"text_es": "¿le gustaría alguno?", "english": "would you like one?", "meaning_codes": ["M:PROMPT_ORDER"],
+           "explainer_note": "Politely asks whether either of the options just listed appeals to you."}
+        ],
+        "F:te_puedo_ofrecer_pan_banano_o_galleta": [
+          {"text_es": "te puedo ofrecer pan de banano", "english": "I can offer you banana bread",
+           "explainer_note": "'Te puedo ofrecer...' ('I can offer you...') introduces available substitutes."},
+          {"text_es": "o una galleta de chispas de chocolate", "english": "or a chocolate chip cookie",
+           "explainer_note": "'Chispas de chocolate' are chocolate chips, so this is a chocolate chip cookie."}
+        ],
+        "F:tengo_panque_platano_o_rol_canela": [
+          {"text_es": "pero tengo panqué de plátano recién hecho", "english": "but I have freshly made banana bread",
+           "explainer_note": "In Mexico, banana loaf is 'panqué de plátano'; 'recién hecho' means freshly made."},
+          {"text_es": "o rol de canela", "english": "or a cinnamon roll",
+           "explainer_note": "'Rol de canela' is the Mexican name for a cinnamon roll."},
+          {"text_es": "¿cómo ves?", "english": "what do you think?", "meaning_codes": ["M:PROMPT_ORDER"],
+           "explainer_note": "In Mexico, '¿cómo ves?' casually asks 'what do you think?'."}
+        ],
+        "F:nos_queda_pan_platano_o_empanada": [
+          {"text_es": "pero nos queda pan de plátano con chocolate", "english": "but we still have chocolate banana bread",
+           "explainer_note": "'Nos queda...' tells you what is still left in the display case."},
+          {"text_es": "o empanada de queso", "english": "or a cheese empanada",
+           "explainer_note": "Offers a cheese-filled turnover as the second option."}
+        ],
+        "F:me_queda_bizcocho_platano_o_napolitana": [
+          {"text_es": "si quieres, me queda bizcocho de plátano y chocolate", "english": "if you want, I still have chocolate banana cake",
+           "explainer_note": "In Spain, loaf cake is 'bizcocho'; 'me queda' means 'I have ... left'."},
+          {"text_es": "o napolitana de queso", "english": "or a cheese pastry",
+           "explainer_note": "In Spain, a 'napolitana' is a folded flaky pastry, here filled with cheese."}
+        ],
+        "F:te_apetece_bizcocho_o_galleta": [
+          {"text_es": "¿te apetece mejor un trozo de bizcocho de plátano", "english": "would you rather have a slice of banana cake",
+           "explainer_note": "'¿Te apetece...?' is Spain's signature phrase for asking what you feel like eating or drinking."},
+          {"text_es": "o una galleta de chocolate?", "english": "or a chocolate cookie?",
+           "explainer_note": "Offers a chocolate cookie as the second choice."}
+        ],
+        "F:tengo_torta_banano_o_pastelito_le_provoca": [
+          {"text_es": "pero tengo torta de banano calentita", "english": "but I have warm banana cake",
+           "explainer_note": "In Colombia, banana loaf is 'torta de banano'; 'calentita' means nice and warm."},
+          {"text_es": "o pastelito de queso", "english": "or a cheese pastry",
+           "explainer_note": "A 'pastelito de queso' is a small baked pastry filled with cheese."},
+          {"text_es": "¿le provoca?", "english": "does that sound good?", "meaning_codes": ["M:PROMPT_ORDER"],
+           "explainer_note": "In Colombia, '¿le provoca?' means 'does that tempt you / sound appetizing?'."}
+        ],
+        "F:te_puedo_ofrecer_budin_banana_o_chipa": [
+          {"text_es": "te puedo ofrecer budín de banana con chocolate", "english": "I can offer you chocolate banana bread",
+           "explainer_note": "In Argentina, loaf cake is 'budín' and the fruit is 'banana' rather than 'plátano'."},
+          {"text_es": "o un chipá calentito", "english": "or a warm cheese bread",
+           "explainer_note": "'Chipá' is a popular warm, chewy cheese bread in Argentina."},
+          {"text_es": "¿querés?", "english": "do you want one?", "meaning_codes": ["M:PROMPT_ORDER"],
+           "explainer_note": "'¿Querés?' is the Argentine 'vos' form of '¿quieres?' (do you want?)."}
+        ]
+      },
+      "new_chunks": [
+        {"chunk_id": "F:es", "text_es": "es", "english": "it is / is it", "track": "comp_only",
+         "meaning_codes": [], "dialect": "pan_hispanic",
+         "explainer_note": "'Es' is the 'it is' form of 'ser'; at the start of a question it means 'is it...?'."},
+        {"chunk_id": "F:si_tenemos_wifi_gratis", "text_es": "sí tenemos wifi gratis", "english": "yes, we do have free Wi-Fi",
+         "track": "comp_only", "meaning_codes": ["M:STATE_LOCATION_OR_AMENITY"], "dialect": "pan_hispanic",
+         "explainer_note": "'Gratis' means free of charge, and the stressed 'sí' adds emphasis: 'we do have it'."},
+        {"chunk_id": "F:el_bano_queda", "text_es": "el baño queda", "english": "the restroom is",
+         "track": "comp_only", "meaning_codes": ["M:STATE_LOCATION_OR_AMENITY"], "dialect": "neutral_latam",
+         "explainer_note": "'Queda' is a common way to say where a place is located, much like 'está'."},
+        {"chunk_id": "F:me_dice", "text_es": "¿me dice", "english": "can you tell me", "track": "prod_and_comp",
+         "meaning_codes": [], "dialect": "pan_hispanic",
+         "explainer_note": "'¿Me dice...?' is a polite 'usted' way to ask someone to tell you something, such as where a place is."}
+      ],
+      "prompt_overrides": {"F:hola": "Hello.", "F:esta_bien": "That's fine.", "F:para_llevar": "To go."},
+      "lessons": [
+        {
+          "id": "cafe:l1", "number": 1, "title": "Greeting & Ordering a Drink",
+          "summary": "Greet the barista, order a coffee or tea politely, and say goodbye.",
+          "target_chunks": ["F:hola", "F:quisiera_drink", "F:un_cafe_con_leche", "F:por_favor", "F:gracias", "F:hola_buenos_dias",
+                            "F:un_capuchino", "F:un_te_caliente", "F:me_da_drink", "F:un_cafe_americano", "F:hasta_luego"],
+          "comp_chunks": ["F:que_le_puedo_servir", "F:hola_buenas", "F:que_te_pongo", "F:perfecto", "F:que_tenga_un_buen_dia"],
+          "item_ids": ["cafe:t1:greet", "cafe:t1:please", "cafe:t1:thanks", "cafe:t1:quisiera_coffee", "cafe:t1:me_da_cappuccino",
+                       "cafe:t1:goodbye", "cafe:t2:order_polite", "cafe:t3:order_drink", "cafe:t1:comp_greet_formal",
+                       "cafe:t1:comp_greet_casual"],
+          "comprehension_ids": ["cafe:conv:l1"],
+          "mini_roleplay_ids": ["cafe:rail:l1"],
+          "capstone": {"type": "mini_roleplay", "id": "cafe:rail:l1"}
+        },
+        {
+          "id": "cafe:l2", "number": 2, "title": "Customizing Size & Milk",
+          "summary": "Ask what they have, then choose the size and the milk for your drink.",
+          "target_chunks": ["F:disculpe", "F:tienen_slot", "F:en_tamano_size", "F:pequeno", "F:mediano", "F:grande",
+                            "F:con_milk_modifier", "F:leche_entera", "F:leche_de_avena", "F:leche_de_almendra", "F:leche_sin_lactosa"],
+          "comp_chunks": ["F:que_va_a_tomar", "F:claro_que_si", "F:de_que_tamano_lo_quiere", "F:pequeno_mediano_o_grande",
+                          "F:con_que_tipo_de_leche_lo_prefiere"],
+          "item_ids": ["cafe:t1:excuse_me", "cafe:t2:ask_oat_milk", "cafe:t2:size_medium", "cafe:t2:milk_oat",
+                       "cafe:t3:drink_size", "cafe:t3:milk_choice", "cafe:t3:drink_with_milk", "cafe:t3:ask_availability",
+                       "cafe:t2:comp_ask_size", "cafe:t2:comp_ask_milk"],
+          "comprehension_ids": ["cafe:conv:l2"],
+          "mini_roleplay_ids": ["cafe:rail:l2"],
+          "capstone": {"type": "mini_roleplay", "id": "cafe:rail:l2"}
+        },
+        {
+          "id": "cafe:l3", "number": 3, "title": "Pastries & Saying \"Nothing Else\"",
+          "summary": "Answer \"anything else?\": add a pastry, or close the order with \"no, nothing else\".",
+          "target_chunks": ["F:no_nada_mas", "F:muchas_gracias", "F:asi_esta_bien", "F:si_tambien_quisiera_item",
+                            "F:un_croissant", "F:una_empanada_de_queso", "F:una_galleta_de_chocolate"],
+          "comp_chunks": ["F:perfecto_anotado", "F:le_gustaria_algo_mas_comer_tomar"],
+          "item_ids": ["cafe:t2:decline_more", "cafe:t3:add_pastry", "cafe:t2:comp_ask_more"],
+          "comprehension_ids": ["cafe:conv:l3"],
+          "mini_roleplay_ids": ["cafe:rail:l3_decline", "cafe:rail:l3_pastry"],
+          "capstone": {"type": "mini_roleplay", "id": "cafe:rail:l3_decline"}
+        },
+        {
+          "id": "cafe:l4", "number": 4, "title": "For Here, To Go & Paying",
+          "summary": "Say whether it's for here or to go, ask how much it is, and pay by card or in cash.",
+          "target_chunks": ["F:para_aqui", "F:para_tomar_aqui", "F:para_llevar", "F:cuanto_es", "F:en_total", "F:en_efectivo",
+                            "F:con_tarjeta", "F:puedo_pagar_method", "F:voy_a_pagar", "F:aqui_tiene"],
+          "comp_chunks": ["F:es", "F:son_total_amount", "F:seis_dolares_con_cincuenta", "F:pagas_en_efectivo",
+                          "F:en_un_momento", "F:sale_su_pedido"],
+          "item_ids": ["cafe:t2:to_go", "cafe:t2:for_here", "cafe:t2:how_much_total", "cafe:t2:pay_cash",
+                       "cafe:t3:pay_announce", "cafe:t3:ask_can_pay", "cafe:t3:comp_here_or_togo",
+                       "cafe:t3:comp_total_and_payment"],
+          "comprehension_ids": ["cafe:conv:l4"],
+          "mini_roleplay_ids": ["cafe:rail:l4"],
+          "capstone": {"type": "mini_roleplay", "id": "cafe:rail:l4"}
+        },
+        {
+          "id": "cafe:l5", "number": 5, "title": "Surprises, Side Questions & Full Café",
+          "summary": "Handle a sold-out pastry, ask Marta to slow down, ask about Wi-Fi, the restroom and the receipt, then run the whole visit yourself.",
+          "target_chunks": ["F:esta_bien", "F:entonces_me_llevo_ese", "F:no_hay_problema", "F:puede_hablar_mas_despacio",
+                            "F:aceptan_tarjeta", "F:me_puede_dar_el_recibo", "F:tienen_wifi", "F:donde_esta_el_bano", "F:me_dice"],
+          "comp_chunks": ["F:ay_disculpe_justo_se_acaba_de_terminar", "F:pero_me_queda_pan_de_banano_con_chocolate",
+                          "F:o_empanada_de_queso", "F:le_gustaria_alguno", "F:claro_disculpe", "F:le_hablo_mas_despacio",
+                          "F:con_mucho_gusto", "F:si_tenemos_wifi_gratis", "F:el_bano_queda", "F:al_fondo_a_la_derecha"],
+          "item_ids": ["cafe:t4:accept_alternative", "cafe:t4:speak_slowly", "cafe:t4:payment_accepted",
+                       "cafe:t4:request_receipt", "cafe:t4:wifi_and_restroom", "cafe:t4:comp_out_of_stock",
+                       "cafe:t4:comp_speak_slowly_reply", "cafe:t4:comp_wifi_restroom_pickup"],
+          "comprehension_ids": ["cafe:conv:l5"],
+          "mini_roleplay_ids": [],
+          "capstone": {"type": "roleplay", "mode": "full", "mission_ids": ["cafe:mission:1", "cafe:mission:2", "cafe:mission:3"]}
+        }
+      ],
+      "mini_roleplays": [
+        {
+          "id": "cafe:rail:l1", "lesson_id": "cafe:l1", "title": "Order your first coffee",
+          "brief": "Marta greets you at the counter. Order a coffee with milk politely, then say goodbye.",
+          "goal_summary": ["Greet Marta & order a drink", "Thank her and say goodbye"],
+          "turns": [
+            {
+              "id": "cafe:rail:l1:t1", "turn_id": "t1",
+              "npc_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "npc_en": "Hello, good morning! What can I get for you today?",
+              "npc_chunks": ["F:hola_buenos_dias", "F:que_le_puedo_servir"],
+              "prompt_en": "Greet Marta and order a coffee with milk, please.",
+              "target_es": "Hola, buenos días. Quisiera un café con leche, por favor.",
+              "accepted_es": ["Hola, buenos días. Quisiera un café con leche, por favor.",
+                              "Quisiera un café con leche, por favor.",
+                              "Hola, quisiera un café con leche, por favor.",
+                              "Buenos días, me da un café con leche, por favor."],
+              "chunk_ids": ["F:hola_buenos_dias", "F:quisiera_drink", "F:un_cafe_con_leche", "F:por_favor"],
+              "meaning_codes": ["M:GREET", "M:REQ_ITEM"],
+              "hint_en": "Start with 'Hola, buenos días' and ask for 'un café con leche'."
+            },
+            {
+              "id": "cafe:rail:l1:t2", "turn_id": "t2",
+              "npc_es": "Perfecto, un café con leche. ¡Gracias!",
+              "npc_en": "Perfect, a coffee with milk. Thank you!",
+              "npc_chunks": ["F:perfecto", "F:un_cafe_con_leche", "F:gracias"],
+              "prompt_en": "Thank Marta and say goodbye.",
+              "target_es": "Gracias, hasta luego.",
+              "accepted_es": ["Gracias, hasta luego.", "Gracias. ¡Hasta luego!", "Muchas gracias, hasta luego.",
+                              "Hasta luego, gracias."],
+              "chunk_ids": ["F:gracias", "F:hasta_luego"],
+              "meaning_codes": ["M:THANK", "M:FAREWELL"],
+              "hint_en": "'Gracias' for thanks, 'hasta luego' for goodbye."
+            }
+          ],
+          "closing_es": "¡Hasta luego! Que tenga un buen día.",
+          "closing_en": "See you later! Have a good day."
+        },
+        {
+          "id": "cafe:rail:l2", "lesson_id": "cafe:l2", "title": "Make it your way",
+          "brief": "Order a cappuccino, then answer Marta's questions about the size and the milk.",
+          "goal_summary": ["Order a cappuccino", "Choose a medium size", "Ask for oat milk"],
+          "turns": [
+            {
+              "id": "cafe:rail:l2:t1", "turn_id": "t1",
+              "npc_es": "¡Hola! ¿Qué va a tomar hoy?",
+              "npc_en": "Hi! What are you having today?",
+              "npc_chunks": ["F:hola", "F:que_va_a_tomar"],
+              "prompt_en": "Order a cappuccino, please.",
+              "target_es": "Quisiera un capuchino, por favor.",
+              "accepted_es": ["Quisiera un capuchino, por favor.", "Me da un capuchino, por favor.",
+                              "Hola, quisiera un capuchino, por favor.", "Un capuchino, por favor."],
+              "chunk_ids": ["F:quisiera_drink", "F:un_capuchino", "F:por_favor"],
+              "meaning_codes": ["M:REQ_ITEM", "M:POLITE_PLEASE"],
+              "hint_en": "'Quisiera un capuchino, por favor.'"
+            },
+            {
+              "id": "cafe:rail:l2:t2", "turn_id": "t2",
+              "npc_es": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "npc_en": "Of course. What size would you like: small, medium, or large?",
+              "npc_chunks": ["F:claro_que_si", "F:de_que_tamano_lo_quiere", "F:pequeno_mediano_o_grande"],
+              "prompt_en": "Ask for a medium.",
+              "target_es": "Mediano, por favor.",
+              "accepted_es": ["Mediano, por favor.", "En tamaño mediano, por favor.", "Mediano.",
+                              "Lo quiero mediano, por favor."],
+              "chunk_ids": ["F:mediano", "F:por_favor"],
+              "meaning_codes": ["M:SPECIFY_SIZE"],
+              "hint_en": "Medium is 'mediano'."
+            },
+            {
+              "id": "cafe:rail:l2:t3", "turn_id": "t3",
+              "npc_es": "¿Con qué tipo de leche lo prefiere?",
+              "npc_en": "What kind of milk do you prefer it with?",
+              "npc_chunks": ["F:con_que_tipo_de_leche_lo_prefiere"],
+              "prompt_en": "Ask for oat milk, please.",
+              "target_es": "Con leche de avena, por favor.",
+              "accepted_es": ["Con leche de avena, por favor.", "Leche de avena, por favor.", "De avena, por favor.",
+                              "Con leche de avena."],
+              "chunk_ids": ["F:con_milk_modifier", "F:leche_de_avena", "F:por_favor"],
+              "meaning_codes": ["M:SPECIFY_MILK"],
+              "hint_en": "'Con leche de avena' = with oat milk."
+            }
+          ],
+          "closing_es": "Claro que sí. ¡Gracias!",
+          "closing_en": "Of course. Thank you!"
+        },
+        {
+          "id": "cafe:rail:l3_decline", "lesson_id": "cafe:l3", "title": "Nothing else, thanks",
+          "brief": "Order an Americano. When Marta asks if you want anything else, close the order: no, nothing else.",
+          "goal_summary": ["Greet Marta & order an Americano", "Say no, nothing else", "Thank her and say goodbye"],
+          "turns": [
+            {
+              "id": "cafe:rail:l3_decline:t1", "turn_id": "t1",
+              "npc_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "npc_en": "Hello, good morning! What can I get for you today?",
+              "npc_chunks": ["F:hola_buenos_dias", "F:que_le_puedo_servir"],
+              "prompt_en": "Greet Marta and order an Americano, please.",
+              "target_es": "Hola, buenos días. Quisiera un café americano, por favor.",
+              "accepted_es": ["Hola, buenos días. Quisiera un café americano, por favor.",
+                              "Quisiera un café americano, por favor.",
+                              "Buenos días, me da un café americano, por favor."],
+              "chunk_ids": ["F:hola_buenos_dias", "F:quisiera_drink", "F:un_cafe_americano", "F:por_favor"],
+              "meaning_codes": ["M:GREET", "M:REQ_ITEM"],
+              "hint_en": "An Americano is 'un café americano'."
+            },
+            {
+              "id": "cafe:rail:l3_decline:t2", "turn_id": "t2",
+              "npc_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "npc_en": "Perfect, got it. Would you like anything else to eat or drink?",
+              "npc_chunks": ["F:perfecto_anotado", "F:le_gustaria_algo_mas_comer_tomar"],
+              "prompt_en": "Say no, nothing else — thank you very much.",
+              "target_es": "No, nada más, muchas gracias.",
+              "accepted_es": ["No, nada más, muchas gracias.", "No, nada más, gracias.", "No, nada más.",
+                              "No, así está bien, gracias."],
+              "chunk_ids": ["F:no_nada_mas", "F:muchas_gracias"],
+              "meaning_codes": ["M:DECLINE_MORE", "M:THANK"],
+              "hint_en": "'No, nada más' closes the order."
+            },
+            {
+              "id": "cafe:rail:l3_decline:t3", "turn_id": "t3",
+              "npc_es": "Perfecto, un café americano. ¡Gracias!",
+              "npc_en": "Perfect, an Americano. Thank you!",
+              "npc_chunks": ["F:perfecto", "F:un_cafe_americano", "F:gracias"],
+              "prompt_en": "Thank Marta and say goodbye.",
+              "target_es": "Gracias, hasta luego.",
+              "accepted_es": ["Gracias, hasta luego.", "Muchas gracias, hasta luego.", "Gracias. ¡Hasta luego!"],
+              "chunk_ids": ["F:gracias", "F:hasta_luego"],
+              "meaning_codes": ["M:THANK", "M:FAREWELL"],
+              "hint_en": "'Gracias, hasta luego.'"
+            }
+          ],
+          "closing_es": "¡Hasta luego! Que tenga un buen día.",
+          "closing_en": "See you later! Have a good day."
+        },
+        {
+          "id": "cafe:rail:l3_pastry", "lesson_id": "cafe:l3", "title": "Add a croissant",
+          "brief": "Order a coffee with milk. When Marta asks if you want anything else, add a croissant, then wrap up.",
+          "goal_summary": ["Order a coffee with milk", "Add a croissant", "Say that's all"],
+          "turns": [
+            {
+              "id": "cafe:rail:l3_pastry:t1", "turn_id": "t1",
+              "npc_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "npc_en": "Hello, good morning! What can I get for you today?",
+              "npc_chunks": ["F:hola_buenos_dias", "F:que_le_puedo_servir"],
+              "prompt_en": "Order a coffee with milk, please.",
+              "target_es": "Quisiera un café con leche, por favor.",
+              "accepted_es": ["Quisiera un café con leche, por favor.", "Me da un café con leche, por favor.",
+                              "Hola, buenos días. Quisiera un café con leche, por favor."],
+              "chunk_ids": ["F:quisiera_drink", "F:un_cafe_con_leche", "F:por_favor"],
+              "meaning_codes": ["M:REQ_ITEM", "M:POLITE_PLEASE"],
+              "hint_en": "'Quisiera un café con leche, por favor.'"
+            },
+            {
+              "id": "cafe:rail:l3_pastry:t2", "turn_id": "t2",
+              "npc_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "npc_en": "Perfect, got it. Would you like anything else to eat or drink?",
+              "npc_chunks": ["F:perfecto_anotado", "F:le_gustaria_algo_mas_comer_tomar"],
+              "prompt_en": "Say yes, you'd also like a croissant, please.",
+              "target_es": "Sí, también quisiera un croissant, por favor.",
+              "accepted_es": ["Sí, también quisiera un croissant, por favor.", "Sí, también quisiera un croissant.",
+                              "Sí, me da un croissant, por favor."],
+              "chunk_ids": ["F:si_tambien_quisiera_item", "F:un_croissant", "F:por_favor"],
+              "meaning_codes": ["M:REQ_ITEM"],
+              "hint_en": "'Sí, también quisiera...' = yes, I'd also like..."
+            },
+            {
+              "id": "cafe:rail:l3_pastry:t3", "turn_id": "t3",
+              "npc_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "npc_en": "Perfect, got it. Would you like anything else to eat or drink?",
+              "npc_chunks": ["F:perfecto_anotado", "F:le_gustaria_algo_mas_comer_tomar"],
+              "prompt_en": "Say that's fine like that, thanks.",
+              "target_es": "Así está bien, gracias.",
+              "accepted_es": ["Así está bien, gracias.", "No, nada más, gracias.", "Así está bien, muchas gracias.",
+                              "No, nada más, muchas gracias."],
+              "chunk_ids": ["F:asi_esta_bien", "F:gracias"],
+              "meaning_codes": ["M:DECLINE_MORE", "M:THANK"],
+              "hint_en": "'Así está bien' = that's fine like that."
+            }
+          ],
+          "closing_es": "Perfecto, anotado. ¡Que tenga un buen día!",
+          "closing_en": "Perfect, got it. Have a good day!"
+        },
+        {
+          "id": "cafe:rail:l4", "lesson_id": "cafe:l4", "title": "Coffee to go",
+          "brief": "Order a coffee with milk to go, pay by card when Marta tells you the total, then say goodbye.",
+          "goal_summary": ["Order a drink", "Say it's to go", "Pay by card", "Thank her and say goodbye"],
+          "turns": [
+            {
+              "id": "cafe:rail:l4:t1", "turn_id": "t1",
+              "npc_es": "¡Hola, buenas! ¿Qué te pongo?",
+              "npc_en": "Hi there! What can I get you?",
+              "npc_chunks": ["F:hola_buenas", "F:que_te_pongo"],
+              "prompt_en": "Order a coffee with milk, please.",
+              "target_es": "Quisiera un café con leche, por favor.",
+              "accepted_es": ["Quisiera un café con leche, por favor.", "Me da un café con leche, por favor.",
+                              "Hola, quisiera un café con leche, por favor."],
+              "chunk_ids": ["F:quisiera_drink", "F:un_cafe_con_leche", "F:por_favor"],
+              "meaning_codes": ["M:REQ_ITEM", "M:POLITE_PLEASE"],
+              "hint_en": "'Quisiera un café con leche, por favor.'"
+            },
+            {
+              "id": "cafe:rail:l4:t2", "turn_id": "t2",
+              "npc_es": "¿Es para tomar aquí o para llevar?",
+              "npc_en": "Is it to have here or to go?",
+              "npc_chunks": ["F:es", "F:para_tomar_aqui", "F:para_llevar"],
+              "prompt_en": "Say it's to go, please.",
+              "target_es": "Para llevar, por favor.",
+              "accepted_es": ["Para llevar, por favor.", "Para llevar.", "Es para llevar, por favor."],
+              "chunk_ids": ["F:para_llevar", "F:por_favor"],
+              "meaning_codes": ["M:TAKEAWAY"],
+              "hint_en": "To go is 'para llevar'."
+            },
+            {
+              "id": "cafe:rail:l4:t3", "turn_id": "t3",
+              "npc_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+              "npc_en": "Perfect, that's six fifty in total. Are you paying in cash or by card?",
+              "npc_chunks": ["F:perfecto", "F:en_total", "F:son_total_amount", "F:seis_dolares_con_cincuenta",
+                             "F:pagas_en_efectivo", "F:con_tarjeta"],
+              "prompt_en": "Say you're going to pay by card, and hand it over: here you go.",
+              "target_es": "Voy a pagar con tarjeta, aquí tiene.",
+              "accepted_es": ["Voy a pagar con tarjeta, aquí tiene.", "Con tarjeta, por favor.", "Con tarjeta, aquí tiene.",
+                              "¿Puedo pagar con tarjeta?"],
+              "chunk_ids": ["F:voy_a_pagar", "F:con_tarjeta", "F:aqui_tiene"],
+              "meaning_codes": ["M:PAY_CARD", "M:INITIATE_PAYMENT"],
+              "hint_en": "'Voy a pagar con tarjeta' = I'm going to pay by card."
+            },
+            {
+              "id": "cafe:rail:l4:t4", "turn_id": "t4",
+              "npc_es": "Perfecto. Muchas gracias, en un momento sale su pedido.",
+              "npc_en": "Perfect. Thank you very much, your order will be out in a moment.",
+              "npc_chunks": ["F:perfecto", "F:muchas_gracias", "F:en_un_momento", "F:sale_su_pedido"],
+              "prompt_en": "Thank Marta very much and say goodbye.",
+              "target_es": "Muchas gracias, hasta luego.",
+              "accepted_es": ["Muchas gracias, hasta luego.", "Gracias, hasta luego.", "Muchas gracias. ¡Hasta luego!"],
+              "chunk_ids": ["F:muchas_gracias", "F:hasta_luego"],
+              "meaning_codes": ["M:THANK", "M:FAREWELL"],
+              "hint_en": "'Muchas gracias, hasta luego.'"
+            }
+          ],
+          "closing_es": "¡Que tenga un buen día!",
+          "closing_en": "Have a good day!"
+        }
+      ],
+      "comprehension_conversations": [
+        {
+          "id": "cafe:conv:l1", "lesson_id": "cafe:l1", "title": "Morning rush at the counter",
+          "setting": "Listen to a quick exchange between Marta and a morning regular.",
+          "lines": [
+            {"speaker": "Marta", "role": "npc", "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+             "english_gloss": "Hello, good morning! What can I get for you today?",
+             "chunk_ids": ["F:hola_buenos_dias", "F:que_le_puedo_servir"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Hola, buenos días. Quisiera un capuchino, por favor.",
+             "english_gloss": "Hello, good morning. I would like a cappuccino, please.",
+             "chunk_ids": ["F:hola_buenos_dias", "F:quisiera_drink", "F:un_capuchino", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "Muy bien. Aquí tiene su capuchino.",
+             "english_gloss": "Very good. Here is your cappuccino.",
+             "chunk_ids": ["F:muy_bien", "F:aqui_tiene"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Gracias, hasta luego.",
+             "english_gloss": "Thanks, see you later.",
+             "chunk_ids": ["F:gracias", "F:hasta_luego"]}
+          ],
+          "questions": [
+            {"id": "cafe:conv:l1:q1", "prompt_en": "What drink did the customer order?", "answer_en": "A cappuccino",
+             "accepted_en": ["A cappuccino", "Cappuccino", "They ordered a cappuccino", "A cappuccino, please"],
+             "chunk_ids": ["F:un_capuchino"], "meaning_codes": ["M:REQ_ITEM"], "evidence_line": 1},
+            {"id": "cafe:conv:l1:q2", "prompt_en": "What did the customer say at the end?", "answer_en": "Thanks, see you later",
+             "accepted_en": ["Thanks, see you later", "Thank you and goodbye", "Thanks, goodbye", "Gracias, hasta luego"],
+             "chunk_ids": ["F:gracias", "F:hasta_luego"], "meaning_codes": ["M:THANK", "M:FAREWELL"], "evidence_line": 3}
+          ]
+        },
+        {
+          "id": "cafe:conv:l2", "lesson_id": "cafe:l2", "title": "Just the way she likes it",
+          "setting": "A customer orders a coffee and picks the size and the milk.",
+          "lines": [
+            {"speaker": "Marta", "role": "npc", "text_es": "¡Hola! ¿Qué va a tomar hoy?",
+             "english_gloss": "Hi! What are you having today?",
+             "chunk_ids": ["F:hola", "F:que_va_a_tomar"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Quisiera un café con leche, por favor.",
+             "english_gloss": "I would like a coffee with milk, please.",
+             "chunk_ids": ["F:quisiera_drink", "F:un_cafe_con_leche", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+             "english_gloss": "Of course. What size would you like: small, medium, or large?",
+             "chunk_ids": ["F:claro_que_si", "F:de_que_tamano_lo_quiere", "F:pequeno_mediano_o_grande"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Grande, por favor.",
+             "english_gloss": "Large, please.",
+             "chunk_ids": ["F:grande", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc",
+             "text_es": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+             "english_gloss": "What kind of milk do you prefer? We have whole, lactose-free, oat, and almond.",
+             "chunk_ids": ["F:con_que_tipo_de_leche_lo_prefiere", "F:tenemos_entera_sin_lactosa_avena_almendra"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Con leche de avena, por favor.",
+             "english_gloss": "With oat milk, please.",
+             "chunk_ids": ["F:con_milk_modifier", "F:leche_de_avena", "F:por_favor"]}
+          ],
+          "questions": [
+            {"id": "cafe:conv:l2:q1", "prompt_en": "What drink did the customer order?", "answer_en": "A coffee with milk",
+             "accepted_en": ["A coffee with milk", "Coffee with milk", "A latte", "Café con leche"],
+             "chunk_ids": ["F:un_cafe_con_leche"], "meaning_codes": ["M:REQ_ITEM"], "evidence_line": 1},
+            {"id": "cafe:conv:l2:q2", "prompt_en": "What size did the customer choose?", "answer_en": "Large",
+             "accepted_en": ["Large", "A large", "Large size", "The large one"],
+             "chunk_ids": ["F:grande"], "meaning_codes": ["M:SPECIFY_SIZE"], "evidence_line": 3},
+            {"id": "cafe:conv:l2:q3", "prompt_en": "What kind of milk did the customer want?", "answer_en": "Oat milk",
+             "accepted_en": ["Oat milk", "Oat", "With oat milk"],
+             "chunk_ids": ["F:leche_de_avena"], "meaning_codes": ["M:SPECIFY_MILK"], "evidence_line": 5}
+          ]
+        },
+        {
+          "id": "cafe:conv:l3", "lesson_id": "cafe:l3", "title": "Something to eat?",
+          "setting": "Marta asks a customer if they want anything else with their coffee.",
+          "lines": [
+            {"speaker": "Marta", "role": "npc", "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+             "english_gloss": "Hello, good morning! What can I get for you today?",
+             "chunk_ids": ["F:hola_buenos_dias", "F:que_le_puedo_servir"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Me da un café americano, por favor.",
+             "english_gloss": "Could I get an Americano, please?",
+             "chunk_ids": ["F:me_da_drink", "F:un_cafe_americano", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+             "english_gloss": "Perfect, got it. Would you like anything else to eat or drink?",
+             "chunk_ids": ["F:perfecto_anotado", "F:le_gustaria_algo_mas_comer_tomar"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Sí, también quisiera una empanada de queso, por favor.",
+             "english_gloss": "Yes, I would also like a cheese empanada, please.",
+             "chunk_ids": ["F:si_tambien_quisiera_item", "F:una_empanada_de_queso", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "Perfecto, anotado. ¿Algo más?",
+             "english_gloss": "Perfect, got it. Anything else?",
+             "chunk_ids": ["F:perfecto_anotado"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "No, nada más, muchas gracias.",
+             "english_gloss": "No, nothing else, thank you very much.",
+             "chunk_ids": ["F:no_nada_mas", "F:muchas_gracias"]}
+          ],
+          "questions": [
+            {"id": "cafe:conv:l3:q1", "prompt_en": "What drink did the customer order?", "answer_en": "An Americano",
+             "accepted_en": ["An Americano", "Americano", "A black coffee", "An Americano coffee"],
+             "chunk_ids": ["F:un_cafe_americano"], "meaning_codes": ["M:REQ_ITEM"], "evidence_line": 1},
+            {"id": "cafe:conv:l3:q2", "prompt_en": "What food did the customer add?", "answer_en": "A cheese empanada",
+             "accepted_en": ["A cheese empanada", "Cheese empanada", "An empanada", "An empanada with cheese"],
+             "chunk_ids": ["F:una_empanada_de_queso"], "meaning_codes": ["M:REQ_ITEM"], "evidence_line": 3},
+            {"id": "cafe:conv:l3:q3", "prompt_en": "Did the customer want anything else after that?", "answer_en": "No, nothing else",
+             "accepted_en": ["No, nothing else", "No", "Nothing else", "No, that was all"],
+             "chunk_ids": ["F:no_nada_mas"], "meaning_codes": ["M:DECLINE_MORE"], "evidence_line": 5}
+          ]
+        },
+        {
+          "id": "cafe:conv:l4", "lesson_id": "cafe:l4", "title": "Grab and go",
+          "setting": "A customer in a hurry orders to go and pays.",
+          "lines": [
+            {"speaker": "Marta", "role": "npc", "text_es": "¡Hola, buenas! ¿Qué te pongo?",
+             "english_gloss": "Hi there! What can I get you?",
+             "chunk_ids": ["F:hola_buenas", "F:que_te_pongo"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Quisiera un capuchino, por favor.",
+             "english_gloss": "I would like a cappuccino, please.",
+             "chunk_ids": ["F:quisiera_drink", "F:un_capuchino", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "¿Es para tomar aquí o para llevar?",
+             "english_gloss": "Is it to have here or to go?",
+             "chunk_ids": ["F:es", "F:para_tomar_aqui", "F:para_llevar"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Para llevar, por favor. ¿Cuánto es?",
+             "english_gloss": "To go, please. How much is it?",
+             "chunk_ids": ["F:para_llevar", "F:por_favor", "F:cuanto_es"]},
+            {"speaker": "Marta", "role": "npc",
+             "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+             "english_gloss": "Perfect, that's six fifty in total. Are you paying in cash or by card?",
+             "chunk_ids": ["F:perfecto", "F:en_total", "F:son_total_amount", "F:seis_dolares_con_cincuenta",
+                           "F:pagas_en_efectivo", "F:con_tarjeta"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "Con tarjeta, por favor. Aquí tiene.",
+             "english_gloss": "By card, please. Here you go.",
+             "chunk_ids": ["F:con_tarjeta", "F:por_favor", "F:aqui_tiene"]}
+          ],
+          "questions": [
+            {"id": "cafe:conv:l4:q1", "prompt_en": "Is the order for here or to go?", "answer_en": "To go",
+             "accepted_en": ["To go", "Takeaway", "It's to go", "To take away"],
+             "chunk_ids": ["F:para_llevar"], "meaning_codes": ["M:TAKEAWAY"], "evidence_line": 3},
+            {"id": "cafe:conv:l4:q2", "prompt_en": "How much is the total?", "answer_en": "Six dollars and fifty cents",
+             "accepted_en": ["Six dollars and fifty cents", "$6.50", "6.50", "Six fifty", "Six dollars fifty"],
+             "chunk_ids": ["F:seis_dolares_con_cincuenta"], "meaning_codes": ["M:STATE_PRICE"], "evidence_line": 4},
+            {"id": "cafe:conv:l4:q3", "prompt_en": "How did the customer pay?", "answer_en": "By card",
+             "accepted_en": ["By card", "Card", "With a card", "Credit card"],
+             "chunk_ids": ["F:con_tarjeta"], "meaning_codes": ["M:PAY_CARD"], "evidence_line": 5}
+          ]
+        },
+        {
+          "id": "cafe:conv:l5", "lesson_id": "cafe:l5", "title": "Out of croissants",
+          "setting": "A customer's pastry is sold out; they pick something else and ask about Wi-Fi and the restroom.",
+          "lines": [
+            {"speaker": "Customer", "role": "customer",
+             "text_es": "Hola, buenos días. Quisiera un café con leche y un croissant, por favor.",
+             "english_gloss": "Hello, good morning. I would like a coffee with milk and a croissant, please.",
+             "chunk_ids": ["F:hola_buenos_dias", "F:quisiera_drink", "F:un_cafe_con_leche", "F:un_croissant", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc",
+             "text_es": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+             "english_gloss": "Oh, sorry, we just ran out. But I still have chocolate banana bread or a cheese empanada, would you like one?",
+             "chunk_ids": ["F:ay_disculpe_justo_se_acaba_de_terminar", "F:pero_me_queda_pan_de_banano_con_chocolate",
+                           "F:o_empanada_de_queso", "F:le_gustaria_alguno"]},
+            {"speaker": "Customer", "role": "customer", "text_es": "No hay problema. Una empanada de queso, por favor.",
+             "english_gloss": "No problem. A cheese empanada, please.",
+             "chunk_ids": ["F:no_hay_problema", "F:una_empanada_de_queso", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc", "text_es": "Perfecto, anotado.",
+             "english_gloss": "Perfect, got it.",
+             "chunk_ids": ["F:perfecto_anotado"]},
+            {"speaker": "Customer", "role": "customer",
+             "text_es": "Disculpe, ¿tienen wifi y me dice dónde está el baño, por favor?",
+             "english_gloss": "Excuse me, do you have Wi-Fi, and can you tell me where the restroom is, please?",
+             "chunk_ids": ["F:disculpe", "F:tienen_wifi", "F:me_dice", "F:donde_esta_el_bano", "F:por_favor"]},
+            {"speaker": "Marta", "role": "npc",
+             "text_es": "Sí tenemos wifi gratis, la clave está en ese cartelito; el baño queda al fondo a la derecha y su pedido sale al final de la barra.",
+             "english_gloss": "Yes, we have free Wi-Fi, the password is on that little sign; the restroom is in the back on the right, and your order comes out at the end of the counter.",
+             "chunk_ids": ["F:si_tenemos_wifi_gratis", "F:la_clave_esta_en_ese_cartelito", "F:el_bano_queda",
+                           "F:al_fondo_a_la_derecha", "F:su_pedido", "F:sale", "F:al_final_de_la_barra"]}
+          ],
+          "questions": [
+            {"id": "cafe:conv:l5:q1", "prompt_en": "What pastry did the customer ask for first?", "answer_en": "A croissant",
+             "accepted_en": ["A croissant", "Croissant", "They wanted a croissant"],
+             "chunk_ids": ["F:un_croissant"], "meaning_codes": ["M:REQ_ITEM"], "evidence_line": 0},
+            {"id": "cafe:conv:l5:q2", "prompt_en": "What did the customer choose instead?", "answer_en": "A cheese empanada",
+             "accepted_en": ["A cheese empanada", "Cheese empanada", "An empanada", "The empanada"],
+             "chunk_ids": ["F:una_empanada_de_queso"], "meaning_codes": ["M:ACCEPT_ALTERNATIVE"], "evidence_line": 2},
+            {"id": "cafe:conv:l5:q3", "prompt_en": "Where is the restroom?", "answer_en": "In the back on the right",
+             "accepted_en": ["In the back on the right", "At the back, on the right", "In the back to the right",
+                             "Back right"],
+             "chunk_ids": ["F:al_fondo_a_la_derecha"], "meaning_codes": ["M:STATE_LOCATION_OR_AMENITY"], "evidence_line": 5}
+          ]
+        }
+      ],
+      "missions": [
+        {
+          "id": "cafe:mission:1", "lesson_id": "cafe:l5", "title": "Quick Coffee, Nothing Else",
+          "brief": "Order a medium cappuccino with oat milk, turn down extra food, and pay in cash.",
+          "goal_hints": ["Order a drink with size & milk", "Say nothing else", "Choose for here or to go & pay"],
+          "complication": "never",
+          "focus_slots": ["item_ordered", "size_decided", "milk_decided", "order_complete", "dining_mode", "payment_method"]
+        },
+        {
+          "id": "cafe:mission:2", "lesson_id": "cafe:l5", "title": "Coffee & a Pastry To Go",
+          "brief": "Order a coffee with milk and add a croissant to go. Ask the total and pay by card.",
+          "goal_hints": ["Order a drink", "Add a pastry", "Say it's to go", "Pay by card"],
+          "complication": "never",
+          "focus_slots": ["item_ordered", "pastry_status", "order_complete", "dining_mode", "total_announced", "payment_method"]
+        },
+        {
+          "id": "cafe:mission:3", "lesson_id": "cafe:l5", "title": "Out-of-Stock Pivot",
+          "brief": "Order a coffee and a croissant — if Marta is out of croissants, pick an alternative and wrap up.",
+          "goal_hints": ["Order a drink & pastry", "Handle the sold-out item", "Pay and say goodbye"],
+          "complication": "always",
+          "focus_slots": ["item_ordered", "pastry_status", "out_of_stock_resolved", "payment_method", "closed"]
+        }
+      ]
+    },
+    "restaurant": {
+      "english_overrides": {
+        "F:tengo_alergia_a": "I have an allergy {ALLERGEN_ITEM}",
+        "F:salen_buenisimos_dish": "they come out great",
+        "F:el_plato_especial_hoy_es": "today's special",
+        "F:como_sugerencia_del_dia": "as today's suggestion",
+        "F:lo_que_mas_piden_aca": "what people order most here"
+      },
+      "promote_to_prod": [],
+      "slot_value_additions": {},
+      "splits": {
+        "F:puede_hablar_mas_despacio": [
+          {"chunk_id": "F:puede_hablar_un_poco", "text_es": "¿Puede hablar un poco", "english": "Can you speak a little",
+           "explainer_note": "Polite 'usted' opener for asking someone to change how they speak; 'un poco' softens the request."},
+          {"text_es": "más despacio", "english": "more slowly",
+           "explainer_note": "Add this to any request to ask the speaker to slow down."}
+        ],
+        "F:cuanto_cuesta_el_plato": [
+          {"chunk_id": "F:cuanto_cuesta", "text_es": "¿cuánto cuesta", "english": "how much does it cost",
+           "explainer_note": "Ask the price of one thing with '¿cuánto cuesta...?' followed by the item."},
+          {"chunk_id": "F:el_plato_del_dia", "text_es": "el plato del día", "english": "the daily special", "meaning_codes": [],
+           "explainer_note": "'El plato del día' is the daily special, usually a set dish at a good price."}
+        ]
+      },
+      "new_chunks": [
+        {"chunk_id": "F:una_mesa_para", "text_es": "una mesa para {PARTY_SIZE}", "english": "a table for {PARTY_SIZE}",
+         "track": "prod_and_comp", "meaning_codes": ["M:REQ_TABLE"], "dialect": "pan_hispanic",
+         "explainer_note": "The shortest natural way to ask for a table: say how many you are, then add 'por favor'."},
+        {"chunk_id": "F:ese_plato", "text_es": "ese plato", "english": "that dish", "track": "comp_only",
+         "meaning_codes": [], "dialect": "pan_hispanic",
+         "explainer_note": "'Ese plato' points back to the dish you just asked for."},
+        {"chunk_id": "F:viene_con_una_guarnicion_incluida", "text_es": "viene con una guarnición incluida",
+         "english": "it comes with a side dish included", "track": "comp_only",
+         "meaning_codes": ["M:ASK_ORDER_DETAIL"], "dialect": "neutral_latam",
+         "explainer_note": "'Guarnición' is the restaurant word for a side dish, and 'incluida' tells you it is part of the price."},
+        {"chunk_id": "F:prefiere", "text_es": "¿prefiere", "english": "do you prefer", "track": "comp_only",
+         "meaning_codes": ["M:ASK_ORDER_DETAIL"], "dialect": "pan_hispanic",
+         "explainer_note": "Polite 'usted' form of 'preferir', used by staff to offer you a choice."},
+        {"chunk_id": "F:hoy", "text_es": "hoy", "english": "today", "track": "comp_only",
+         "meaning_codes": [], "dialect": "pan_hispanic",
+         "explainer_note": "'Hoy' means 'today'; staff use it when talking about the day's dishes."},
+        {"chunk_id": "F:pero_para_cualquier_alergia", "text_es": "pero para cualquier alergia",
+         "english": "but for any allergy", "track": "comp_only",
+         "meaning_codes": ["M:OFFER_CHECK_KITCHEN"], "dialect": "pan_hispanic",
+         "explainer_note": "'Cualquier' means 'any', so this introduces what the staff do whenever a guest has an allergy."}
+      ],
+      "prompt_overrides": {"F:hola": "Hello.", "F:esta_bien": "That's fine.", "F:con_tarjeta": "By card."}
+    }
+  }
+}

@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habla — Cristal</title>
+<style>
+:root{
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECECEF;color:#1d1d1f;font:14px/1.45 var(--sf);padding:56px 40px 96px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none}
+
+/* ───────── board chrome (neutral) ───────── */
+.head{max-width:1400px;margin:0 auto 22px;display:flex;gap:22px;align-items:center}
+.head h1{font:700 40px/1 var(--sf);letter-spacing:-.03em}
+.head h1 small{font:500 15px var(--sf);letter-spacing:0;color:#77777d;margin-left:10px}
+.head p{margin-top:8px;max-width:760px;color:#55555b;font-size:15px}
+.strip{max-width:1400px;margin:0 auto 52px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;padding:18px 0;border-top:1px solid #dcdce0;border-bottom:1px solid #dcdce0}
+.strip h6{font:600 11px var(--sf);letter-spacing:.08em;text-transform:uppercase;color:#8a8a90;margin-bottom:8px}
+.sws{display:flex;gap:10px}
+.sw{width:74px;font-size:10.5px;color:#77777d;line-height:1.3}
+.sw .swc{position:relative;height:44px;border-radius:14px;overflow:hidden;margin-bottom:5px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.sw .swc b{position:absolute;right:6px;bottom:6px;width:14px;height:14px;border-radius:50%;background:var(--tint);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+.sw .flat{height:44px;border-radius:14px;margin-bottom:5px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.spec{display:flex;gap:26px;align-items:flex-end}
+.spec div{color:#77777d;font-size:10.5px}
+.spec b{display:block;color:#16161a}
+.grid{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:52px 44px;justify-content:center}
+figure{margin:0}
+figcaption{margin-top:16px;text-align:center;font-size:12px;color:#77777d;letter-spacing:.01em}
+figcaption b{color:#3a3a40;font-weight:600;margin-right:6px}
+.bezel{padding:9px;border-radius:64px;background:#0f0f11;box-shadow:inset 0 0 0 1.5px #3a3a40,0 0 0 1.5px #c4c4ca,0 34px 60px -34px rgba(0,0,0,.4)}
+
+/* ───────── tokens ───────── */
+.screen,.win,.tok{
+  --ink:#15151a;--ink2:rgba(38,38,48,.6);--ink3:rgba(38,38,48,.3);--hair:rgba(38,38,48,.1);
+  --g1:rgba(255,255,255,.7);--g2:rgba(255,255,255,.42);--edge:rgba(255,255,255,.62);--spec:rgba(255,255,255,.98);
+  --shadow:rgba(60,45,30,.2);--good:#17A455;--miss:#E2483D;
+  --tint:#0A7AFF;--f0:#F3F3F7;--f1:#D9E4FF;--f2:#FFE1E6;--f3:#FFEBD2;--f4:#DFF3EA;
+}
+.tok.s-cafe,.s-cafe{--f0:#FFF2E2;--f1:#FFBE86;--f2:#FFD79A;--f3:#F9A9A2;--f4:#FFE6B4;--tint:#EE6F27}
+.s-market{--f0:#EEF9E7;--f1:#9BE0AC;--f2:#DCEF9C;--f3:#7ED6C2;--f4:#F4F2AC;--tint:#179C55}
+.s-directions{--f0:#E9F2FF;--f1:#98C5FF;--f2:#C8C1FF;--f3:#9DE2F3;--f4:#DBE8FF;--tint:#1473EE}
+.s-restaurant{--f0:#FFEEF1;--f1:#FFACBF;--f2:#FFC8AE;--f3:#E8A8E2;--f4:#FFDADF;--tint:#D5346C}
+.s-hotel{--f0:#EFEDFF;--f1:#B3ABFF;--f2:#D7BEFF;--f3:#A8C7FF;--f4:#E3DDFF;--tint:#5952D6}
+.s-meeting{--f0:#FFF5DC;--f1:#FFD262;--f2:#FFB687;--f3:#FFE293;--f4:#FFC8BE;--tint:#D98300}
+.s-transport{--f0:#E5F8F8;--f1:#8CDCE0;--f2:#A4D7FF;--f3:#B3F0D0;--f4:#D3F4F1;--tint:#0F93AA}
+.dark{
+  --ink:#fff;--ink2:rgba(235,235,245,.64);--ink3:rgba(235,235,245,.32);--hair:rgba(255,255,255,.1);
+  --g1:rgba(120,120,140,.3);--g2:rgba(40,40,52,.42);--edge:rgba(255,255,255,.13);--spec:rgba(255,255,255,.36);
+  --shadow:rgba(0,0,0,.55);--good:#30D158;--miss:#FF6961;
+  --f0:color-mix(in srgb,var(--tint) 9%,#07080c);
+  --f1:color-mix(in srgb,var(--tint) 85%,#000);--f2:color-mix(in srgb,var(--tint) 45%,#7a4dff);
+  --f3:color-mix(in srgb,var(--tint) 45%,#00c2d8);--f4:color-mix(in srgb,var(--tint) 60%,#101020);
+}
+.dark.s-directions{--tint:#4C9BFF}
+
+/* ───────── colour field ───────── */
+.field{position:absolute;inset:0;background:var(--f0);overflow:hidden;z-index:0}
+.field>i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0%,color-mix(in srgb,var(--c) 55%,transparent) 45%,transparent 100%);animation:drift 22s ease-in-out infinite alternate}
+.field>i:nth-child(1){--c:var(--f1);width:135%;left:-52%;top:-18%}
+.field>i:nth-child(2){--c:var(--f2);width:125%;right:-55%;top:16%;animation-delay:-6s}
+.field>i:nth-child(3){--c:var(--f3);width:120%;left:-45%;bottom:-12%;opacity:.85;animation-delay:-11s}
+.field>i:nth-child(4){--c:var(--f4);width:110%;right:-30%;bottom:-22%;animation-delay:-15s}
+.dark .field>i{opacity:.5}
+.field.wide>i:nth-child(1){width:70%;left:-14%;top:-50%}
+.field.wide>i:nth-child(2){width:62%;right:-12%;top:-30%}
+.field.wide>i:nth-child(3){width:60%;left:14%;bottom:-70%}
+.field.wide>i:nth-child(4){width:56%;right:-16%;bottom:-60%}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
+
+/* ───────── liquid glass ───────── */
+.glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 42%),linear-gradient(180deg,var(--g1),var(--g2));
+  -webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);
+  box-shadow:inset 0 0 0 1px var(--edge),inset 0 1.5px .5px var(--spec),inset 0 -1px .5px var(--edge),
+             0 16px 36px -14px var(--shadow),0 2px 6px -2px var(--shadow);
+}
+.dark .glass{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,0) 42%),linear-gradient(180deg,var(--g1),var(--g2))}
+i[data-ic]{display:inline-flex;width:22px;height:22px;flex:none}
+i[data-ic] svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ───────── phone screen ───────── */
+.screen{position:relative;width:390px;height:844px;border-radius:55px;overflow:hidden;color:var(--ink);font-family:var(--sf);isolation:isolate}
+:where(.screen)>*{z-index:1}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;z-index:9;font:600 17px var(--sf);letter-spacing:-.01em}
+.sb b{position:absolute;left:54px;top:18px}
+.sb u{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000}
+.sb span{position:absolute;right:32px;top:21px;display:flex;gap:6px;align-items:center}
+.sb svg{fill:currentColor;display:block}
+.homebar{position:absolute;left:50%;bottom:8px;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--ink);opacity:.85;z-index:9}
+
+.tb{position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.cap{height:44px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 6px;font:600 16px var(--sf);letter-spacing:-.01em}
+.cap.txt{padding:0 16px 0 13px}
+.cap i[data-ic]{width:14px;height:14px;color:var(--ink2)}
+.cap.txt i[data-ic]{width:19px;height:19px;color:var(--tint)}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ava{position:relative;display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:var(--f1);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.ava .field>i{animation:none}
+.ava .bust{position:absolute;width:116%;left:-8%;top:4%;z-index:1}
+
+/* feed sheets */
+.sheet{position:absolute;border-radius:40px;--g1:rgba(255,255,255,.8);--g2:rgba(255,255,255,.56)}
+.dark .sheet{--g1:rgba(130,130,150,.32);--g2:rgba(44,44,56,.5)}
+.sheet.cur{left:16px;right:16px;top:120px;height:400px;z-index:4;padding:26px 28px 28px;display:flex;flex-direction:column}
+.sheet.n1{left:34px;right:34px;top:462px;height:112px;z-index:3;opacity:.82}
+.sheet.n2{left:54px;right:54px;top:520px;height:100px;z-index:2;opacity:.55}
+.peek{position:absolute;left:22px;right:16px;bottom:13px;height:28px;display:flex;align-items:center;gap:8px;font:600 15px var(--sf);color:var(--ink2)}
+.peek i[data-ic]{width:18px;height:18px}
+.peek .ava{width:26px;height:26px;margin-left:auto}
+.peek span{font-weight:500;color:var(--ink3)}
+.kind{display:flex;align-items:center;gap:8px;font:600 15px var(--sf);color:var(--ink2);height:40px}
+.kind i[data-ic]{width:20px;height:20px;color:var(--tint)}
+.kind .circ{margin-left:auto;width:40px;height:40px;color:var(--tint)}
+.kind .circ i[data-ic]{color:inherit}
+.big{font:700 38px/1.08 var(--round);letter-spacing:-.025em;text-wrap:balance}
+.big.xl{font-size:46px;line-height:1.04}
+.sub{font:500 19px/1.3 var(--sf);color:var(--ink2);letter-spacing:-.01em;margin-top:12px}
+.cue{font:500 19px/1.3 var(--sf);color:var(--ink2);letter-spacing:-.01em;margin-bottom:10px}
+.grow{flex:1}
+.live{display:flex;align-items:baseline;gap:10px;font:600 23px/1.2 var(--round);letter-spacing:-.015em;color:var(--tint)}
+.live em{font-style:normal;opacity:.45}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--tint);align-self:center;flex:none;animation:pulse 1.2s ease-in-out infinite}
+.live .caret{width:2.5px;height:24px;border-radius:2px;background:var(--tint);align-self:center;margin-left:-6px;animation:blinkc 1s steps(2) infinite}
+@keyframes pulse{50%{transform:scale(.55);opacity:.5}}
+@keyframes blinkc{50%{opacity:0}}
+.res{display:flex;align-items:center;gap:10px;font:600 20px var(--round);letter-spacing:-.01em}
+.res u{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none}
+.res u i[data-ic]{width:17px;height:17px}
+.res u svg{stroke-width:2.8!important}
+.res.good{color:var(--good)} .res.good u{background:var(--good);box-shadow:0 6px 14px -4px var(--good)}
+.res.miss{color:var(--miss)} .res.miss u{background:var(--miss);box-shadow:0 6px 14px -4px var(--miss)}
+.sheet.ok{background:linear-gradient(180deg,rgba(255,255,255,0) 45%,color-mix(in srgb,var(--good) 16%,transparent)),linear-gradient(180deg,var(--g1),var(--g2))}
+.sheet.no{background:linear-gradient(180deg,rgba(255,255,255,0) 45%,color-mix(in srgb,var(--miss) 13%,transparent)),linear-gradient(180deg,var(--g1),var(--g2))}
+.heard{font:500 21px/1.25 var(--round);color:var(--ink3);letter-spacing:-.01em;margin-bottom:22px}
+.model{display:flex;align-items:flex-end;gap:12px}
+.model .circ{width:44px;height:44px;color:var(--tint);margin-bottom:2px}
+
+/* mic dock */
+.dock{position:absolute;left:0;right:0;bottom:78px;height:76px;z-index:6}
+.mic{position:absolute;left:50%;top:0;width:76px;height:76px;margin-left:-38px;border-radius:38px;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 74%,#fff),var(--tint));
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -8px 14px -6px rgba(0,0,0,.2),
+             0 18px 30px -10px color-mix(in srgb,var(--tint) 75%,transparent),0 3px 8px -2px color-mix(in srgb,var(--tint) 55%,transparent)}
+.mic i[data-ic]{width:30px;height:30px}
+.mic.on{width:240px;margin-left:-120px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 24px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 62%,rgba(255,255,255,.5)),color-mix(in srgb,var(--tint) 88%,transparent));
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.mic.on .knob{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--tint);display:grid;place-items:center;box-shadow:0 4px 10px -3px rgba(0,0,0,.25)}
+.mic.on .knob i[data-ic]{width:25px;height:25px}
+.wave{display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.wave path{animation:flow var(--d) linear infinite}
+@keyframes flow{to{transform:translateX(calc(var(--p)*-1px))}}
+.reset{position:absolute;top:14px;left:calc(50% + 54px);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.reset i[data-ic]{width:21px;height:21px}
+.mic.on + .reset{left:calc(50% + 132px)}
+
+/* character */
+.bust svg{display:block;width:100%;height:auto;overflow:visible}
+.bust .breathe{animation:breathe 4.6s ease-in-out infinite}
+.bust .hd{transform-origin:200px 310px;animation:sway 7s ease-in-out infinite}
+.bust .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.bust .mo{display:none}
+.bust .talk .mo{display:block;transform-origin:200px 252px;animation:talk 1.15s ease-in-out infinite}
+.bust .talk .mc{display:none}
+.ava .bust *, .scn .bust .breathe, .scn .bust .hd{animation:none}
+@keyframes breathe{50%{transform:translateY(-3px) scale(1.008)}}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.2deg)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.06)}}
+@keyframes talk{0%,100%{transform:scaleY(.8)}18%{transform:scaleY(.3)}38%{transform:scaleY(1)}58%{transform:scaleY(.42)}78%{transform:scaleY(.92)}}
+.stagebust{position:absolute;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 97%);mask-image:linear-gradient(180deg,#000 76%,transparent 97%)}
+.bk{position:absolute;border-radius:50%;z-index:1}
+.caption{position:absolute;left:20px;right:20px;bottom:186px;border-radius:30px;padding:19px 22px;text-align:center;font:700 25px/1.15 var(--round);letter-spacing:-.02em;z-index:5;--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.5)}
+
+/* role-play */
+.goals{position:absolute;top:114px;left:14px;right:14px;display:flex;gap:7px;z-index:5}
+.chip{height:36px;border-radius:18px;display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 7px;font:600 13.5px var(--sf);letter-spacing:-.01em;white-space:nowrap}
+.chip u{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--ink3);display:grid;place-items:center;flex:none}
+.chip.done{color:var(--ink2)}
+.chip.done u{background:var(--tint);box-shadow:none;color:#fff}
+.chip u i[data-ic]{width:12px;height:12px}
+.chip u svg{stroke-width:3.2!important}
+.ladder{position:absolute;left:16px;right:16px;bottom:172px;height:66px;border-radius:33px;display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding:0 6px}
+.ladder button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11.5px var(--sf);letter-spacing:-.005em;color:var(--ink);position:relative}
+.ladder button+button::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:1px;background:var(--hair)}
+.ladder i[data-ic]{width:22px;height:22px}
+
+/* scene picker */
+.ttl{position:absolute;top:64px;left:22px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.ttl h2{font:700 34px/1 var(--round);letter-spacing:-.025em}
+.ttl .circ.fill{background:var(--ink);color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.ttl .circ.fill svg{stroke-width:2.6!important}
+.scenes{position:absolute;top:126px;left:16px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:2}
+.scn{position:relative;height:160px;border-radius:30px;overflow:hidden;padding:16px 16px;isolation:isolate;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 1.5px .5px #fff,0 14px 28px -16px rgba(60,45,30,.35)}
+.scn.wide{grid-column:1/3}
+.scn>*{position:relative;z-index:2}
+.scn .field{position:absolute;z-index:0}
+.scn .field>i{animation:none}
+.scn b{display:block;max-width:104px;font:700 19px/1.15 var(--round);letter-spacing:-.02em}
+.scn span{display:block;font:500 13px var(--sf);color:var(--ink2);margin-top:3px}
+.scn em{position:absolute;left:16px;bottom:18px;width:52px;height:5px;border-radius:3px;background:rgba(255,255,255,.7);overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.05)}
+.scn em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:3px;background:var(--tint)}
+.scn .tick{position:absolute;left:auto;right:13px;top:13px;width:26px;height:26px;border-radius:50%;z-index:3;display:grid;place-items:center;color:transparent;
+  background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 2px 6px -2px rgba(0,0,0,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.scn.sel .tick{background:var(--tint);color:#fff;box-shadow:inset 0 1px .5px rgba(255,255,255,.6),0 6px 12px -4px var(--tint)}
+.scn .tick i[data-ic]{width:14px;height:14px}
+.scn .tick svg{stroke-width:3!important}
+.scn .bust{position:absolute;width:128px;right:-14px;top:48px;z-index:1}
+.scn.wide .bust{width:184px;right:34px;top:2px}
+.scn:not(.sel) .bust{opacity:.92}
+
+/* progress */
+.stats{position:absolute;top:122px;left:22px;right:22px;display:flex;gap:34px;z-index:2}
+.stat label{display:block;font:600 13px var(--sf);color:var(--ink2);margin-bottom:2px}
+.stat b{font:700 54px/1 var(--round);letter-spacing:-.035em}
+.stat b small{font:600 19px var(--round);letter-spacing:-.01em;color:var(--ink3);margin-left:5px}
+.panel{position:absolute;left:16px;right:16px;border-radius:30px;z-index:2;--g1:rgba(255,255,255,.78);--g2:rgba(255,255,255,.58)}
+.panel h5{font:600 13px var(--sf);color:var(--ink2)}
+.chart{top:218px;height:214px;padding:18px 20px}
+.chart .v{font:700 34px/1.1 var(--round);letter-spacing:-.03em;margin-top:2px}
+.chart .v small{font:600 14px var(--sf);letter-spacing:0;color:var(--good);margin-left:8px}
+.chart svg{display:block;margin-top:8px;overflow:visible}
+.chart .ax{display:flex;justify-content:space-between;font:500 11px var(--sf);color:var(--ink3);margin-top:6px}
+.list{top:446px;padding:6px 20px}
+.row{display:flex;align-items:center;gap:12px;height:48px;font:500 16px var(--sf);letter-spacing:-.01em}
+.row+.row{box-shadow:0 -1px 0 var(--hair);}
+.row .ava{width:30px;height:30px}
+.row .nm{flex:1;white-space:nowrap}
+.row .bar{width:92px;height:6px;border-radius:3px;background:rgba(40,40,50,.09);overflow:hidden;position:relative}
+.row .bar::after{content:"";position:absolute;inset:0;width:var(--p);border-radius:3px;background:var(--tint)}
+.row .n{width:46px;text-align:right;font:600 15px var(--round);color:var(--ink);font-variant-numeric:tabular-nums}
+.row .n small{font:500 13px var(--round);color:var(--ink3)}
+
+/* ───────── mac ───────── */
+.win{position:relative;width:1200px;height:760px;border-radius:26px;overflow:hidden;color:var(--ink);font-family:var(--sf);isolation:isolate;
+  box-shadow:0 0 0 1px rgba(0,0,0,.14),0 44px 80px -36px rgba(0,0,0,.45),0 10px 24px -10px rgba(0,0,0,.2)}
+:where(.win)>*{z-index:1}
+.side{position:absolute;left:8px;top:8px;bottom:8px;width:228px;border-radius:20px;z-index:6;padding:54px 10px 10px;--g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.44)}
+.lights{position:absolute;left:14px;top:15px;display:flex;gap:8px}
+.lights i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+.lights i:nth-child(1){background:#FF5F57}.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.side .tog{position:absolute;right:14px;top:11px;color:var(--ink2)}
+.side .tog i[data-ic]{width:19px;height:19px}
+.srow{white-space:nowrap;height:34px;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 8px;font:500 13px var(--sf);letter-spacing:-.005em}
+.srow i[data-ic]{width:17px;height:17px;color:var(--tint)}
+.srow.on{background:rgba(40,40,50,.09);font-weight:600}
+.srow .n{margin-left:auto;font:500 12px var(--sf);color:var(--ink2);font-variant-numeric:tabular-nums}
+.srow .ava{width:22px;height:22px}
+.srow .ck{width:14px;height:14px;color:var(--tint)}
+.srow .ck svg{stroke-width:2.8!important}
+.srow.off .ck{visibility:hidden}
+.srow.off{color:var(--ink2)}
+.side h6{font:600 11px var(--sf);color:var(--ink3);padding:16px 10px 6px}
+.mtitle{position:absolute;left:256px;top:19px;font:700 20px/1.2 var(--round);letter-spacing:-.02em;z-index:5}
+.mtitle span{font:500 14px var(--sf);letter-spacing:0;color:var(--ink2);margin-left:8px}
+.mtools{position:absolute;right:16px;top:14px;height:36px;border-radius:18px;display:flex;align-items:center;gap:16px;padding:0 14px;z-index:5}
+.mtools i[data-ic]{width:18px;height:18px}
+.col{position:absolute;right:16px;top:64px;width:372px;z-index:5}
+.col .sheet{position:relative;left:auto;right:auto;top:auto;width:100%;border-radius:30px}
+.col .sheet.cur{height:366px;padding:20px 22px 20px;display:flex;flex-direction:column}
+.col .sheet.nx{height:92px;margin-top:12px;padding:16px 22px;transform-origin:50% 0}
+.col .nx .kind{height:22px;font-size:13px}
+.col .nx .kind i[data-ic]{width:17px;height:17px}
+.col .nx p{font:600 20px/1.2 var(--round);letter-spacing:-.015em;margin-top:8px}
+.col .a{transform:scale(.96);opacity:.78}.col .b{transform:scale(.92) translateY(-4px);opacity:.5}.col .c{transform:scale(.88) translateY(-10px);opacity:.26}
+.col .kind .ava{margin-left:auto;width:30px;height:30px}
+.col .big{font-size:32px;margin-top:6px}
+.glist{margin-top:14px}
+.glist div{display:flex;align-items:center;gap:11px;height:36px;font:600 17px var(--sf);letter-spacing:-.01em}
+.glist u{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--ink3);display:grid;place-items:center}
+.glist .done{color:var(--ink2)}
+.glist .done u{background:var(--tint);box-shadow:none;color:#fff}
+.glist u i[data-ic]{width:13px;height:13px}
+.glist u svg{stroke-width:3.2!important}
+.col .ladder{position:relative;left:auto;right:auto;bottom:auto;height:62px;border-radius:22px;margin-top:auto;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px .5px #fff}
+.win .caption{left:316px;right:auto;width:420px;bottom:158px;font-size:26px;border-radius:28px;padding:16px 22px}
+.win .dock{left:248px;right:400px;bottom:56px;height:68px}
+.win .mic.on{height:68px;width:260px;margin-left:-130px;border-radius:34px}
+.win .mic.on .knob{width:46px;height:46px}
+.win .reset{top:12px;width:44px;height:44px}
+.win .mic.on + .reset{left:calc(50% + 142px)}
+
+/* app icon */
+.icon{position:relative;width:92px;height:92px;border-radius:24px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 26px -14px rgba(0,0,0,.4);isolation:isolate}
+.icon .pane{position:absolute;inset:17px 17px 21px;border-radius:26px 26px 26px 9px;z-index:2;display:grid;place-items:center}
+.icon svg{width:44px;height:24px;display:block}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="icon screen s-cafe" style="width:92px;height:92px;border-radius:24px">
+    <div class="field" data-field></div>
+    <div class="pane glass">
+      <svg viewBox="0 0 44 24" fill="none" stroke="#EE6F27" stroke-width="4.4" stroke-linecap="round"><path d="M3 15c5-11 11-11 16-3s11 8 22-3"/></svg>
+    </div>
+  </div>
+  <div>
+    <h1>Cristal <small>Habla · direction: platform-native Liquid Glass</small></h1>
+    <p>Habla as if it shipped with iOS 26. Glass sheets float on a blurred colour field that takes its tint from the scene, so the chrome almost disappears: the phrase, the character and the mic are all that is left.</p>
+  </div>
+</header>
+
+<section class="strip">
+  <div>
+    <h6>Scene tints — field + accent</h6>
+    <div class="sws" id="sws"></div>
+  </div>
+  <div>
+    <h6>Neutrals + result</h6>
+    <div class="sws">
+      <div class="sw"><div class="flat" style="background:#15151a"></div>Ink<br>#15151A</div>
+      <div class="sw"><div class="flat" style="background:rgba(255,255,255,.7)"></div>Glass<br>white 70→42%</div>
+      <div class="sw"><div class="flat" style="background:#17A455"></div>Right<br>#17A455</div>
+      <div class="sw"><div class="flat" style="background:#E2483D"></div>Missed<br>#E2483D</div>
+    </div>
+  </div>
+  <div>
+    <h6>Type — system only</h6>
+    <div class="spec">
+      <div><b style="font:700 38px/1 var(--round);letter-spacing:-.025em">Quisiera</b>SF Pro Rounded Bold 38–46 · phrases</div>
+      <div><b style="font:500 19px/1.6 var(--sf)">I’d like a coffee</b>SF Pro Medium 19 · translation</div>
+      <div><b style="font:600 15px/2 var(--sf)">Recall</b>SF Pro Semibold 15 · labels</div>
+      <div><b style="font:700 34px/1.1 var(--round);letter-spacing:-.03em">86</b>Rounded numerals</div>
+    </div>
+  </div>
+</section>
+
+<main class="grid">
+
+<!-- 1 FEED HOME -->
+<figure>
+  <div class="bezel"><div class="screen s-cafe">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap glass"><span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span>Café<i data-ic="chev"></i></button>
+      <button class="circ glass"><i data-ic="chart"></i></button>
+    </div>
+    <div class="sheet n2 glass"><div class="peek"><i data-ic="role"></i>Role-play</div></div>
+    <div class="sheet n1 glass"><div class="peek"><i data-ic="wave"></i>Listen<span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span></div></div>
+    <div class="sheet cur glass">
+      <div class="kind"><i data-ic="recall"></i>Recall</div>
+      <div class="grow"></div>
+      <div class="big xl">Ask for a large tea</div>
+      <div class="grow" style="flex:1.5"></div>
+    </div>
+    <div class="dock"><button class="mic"><i data-ic="mic"></i></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>01</b>Feed — home</figcaption>
+</figure>
+
+<!-- 2 NEW PHRASE -->
+<figure>
+  <div class="bezel"><div class="screen s-cafe">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap glass"><span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span>Café<i data-ic="chev"></i></button>
+      <button class="circ glass"><i data-ic="chart"></i></button>
+    </div>
+    <div class="sheet n2 glass"><div class="peek"><i data-ic="wave"></i>Listen</div></div>
+    <div class="sheet n1 glass"><div class="peek"><i data-ic="recall"></i>Recall</div></div>
+    <div class="sheet cur glass">
+      <div class="kind"><i data-ic="phrase"></i>New phrase<button class="circ glass"><i data-ic="speaker"></i></button></div>
+      <div style="height:26px"></div>
+      <div class="big">Quisiera un café con leche</div>
+      <div class="sub">I’d like a coffee with milk</div>
+      <div class="grow"></div>
+      <div class="live"><i class="dot"></i><span>quisiera un <em>café</em></span><i class="caret"></i></div>
+    </div>
+    <div class="dock"><button class="mic on"><span data-wave="150,44"></span><span class="knob"><i data-ic="mic"></i></span></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>02</b>New phrase — mid-utterance</figcaption>
+</figure>
+
+<!-- 3a RECALL RIGHT -->
+<figure>
+  <div class="bezel"><div class="screen s-cafe">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap glass"><span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span>Café<i data-ic="chev"></i></button>
+      <button class="circ glass"><i data-ic="chart"></i></button>
+    </div>
+    <div class="sheet n2 glass"><div class="peek"><i data-ic="role"></i>Role-play</div></div>
+    <div class="sheet n1 glass"><div class="peek"><i data-ic="wave"></i>Listen<span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span></div></div>
+    <div class="sheet cur glass ok">
+      <div class="kind"><i data-ic="recall"></i>Recall</div>
+      <div style="height:26px"></div>
+      <div class="cue">Ask for a large tea</div>
+      <div class="big">Un té grande, por favor</div>
+      <div class="grow"></div>
+      <div class="res good"><u><i data-ic="check"></i></u>Right</div>
+    </div>
+    <div class="dock"><button class="mic"><i data-ic="mic"></i></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>03a</b>Recall — right</figcaption>
+</figure>
+
+<!-- 3b RECALL MISSED -->
+<figure>
+  <div class="bezel"><div class="screen s-cafe">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap glass"><span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span>Café<i data-ic="chev"></i></button>
+      <button class="circ glass"><i data-ic="chart"></i></button>
+    </div>
+    <div class="sheet n2 glass"><div class="peek"><i data-ic="uturn"></i>Recall<span>Ask for the bill</span></div></div>
+    <div class="sheet n1 glass"><div class="peek"><i data-ic="phrase"></i>New phrase</div></div>
+    <div class="sheet cur glass no">
+      <div class="kind"><i data-ic="recall"></i>Recall</div>
+      <div style="height:26px"></div>
+      <div class="cue">Ask for the bill</div>
+      <div class="heard">“el cuento, por favor”</div>
+      <div class="model"><div class="big">La cuenta, por favor</div><button class="circ glass"><i data-ic="speaker"></i></button></div>
+      <div class="grow"></div>
+      <div class="res miss"><u><i data-ic="x"></i></u>Missed</div>
+    </div>
+    <div class="dock"><button class="mic"><i data-ic="mic"></i></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>03b</b>Recall — missed, model line shown, card returns two later</figcaption>
+</figure>
+
+<!-- 4 CHARACTER PRACTICE -->
+<figure>
+  <div class="bezel"><div class="screen s-cafe">
+    <div class="field" data-field></div>
+    <i class="bk" style="left:38px;top:150px;width:90px;height:90px;background:radial-gradient(closest-side,rgba(255,250,235,.95),rgba(255,236,190,.5) 55%,transparent);filter:blur(5px)"></i>
+    <i class="bk" style="right:28px;top:118px;width:64px;height:64px;background:radial-gradient(closest-side,rgba(255,250,235,.9),rgba(255,226,170,.45) 55%,transparent);filter:blur(4px)"></i>
+    <i class="bk" style="right:70px;top:230px;width:40px;height:40px;background:radial-gradient(closest-side,rgba(255,255,245,.8),transparent);filter:blur(3px)"></i>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap txt glass"><i data-ic="wave"></i>Listen</button>
+      <button class="circ glass"><i data-ic="speaker"></i></button>
+    </div>
+    <div class="stagebust bust" style="width:500px;left:-55px;top:138px" data-bust="lucia" data-talk></div>
+    <div class="caption glass">¿Para aquí o para llevar?</div>
+    <div class="dock"><button class="mic"><i data-ic="mic"></i></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>04</b>Character practice — one caption line</figcaption>
+</figure>
+
+<!-- 5 ROLE-PLAY -->
+<figure>
+  <div class="bezel"><div class="screen s-market">
+    <div class="field" data-field></div>
+    <!-- setting: portrait-mode bokeh of a market stall -->
+    <i class="bk" style="border-radius:0 0 46% 46%/0 0 22% 22%;left:-50px;right:-50px;top:-46px;height:212px;background:repeating-linear-gradient(90deg,#2F9E62 0 50px,#FBF6E6 50px 100px);filter:blur(10px);opacity:.78;transform:rotate(-3deg)"></i>
+    <i class="bk" style="left:-40px;right:-40px;top:150px;height:40px;border-radius:0;background:linear-gradient(180deg,rgba(20,70,40,.28),transparent);filter:blur(8px)"></i>
+    <i class="bk" style="left:26px;top:214px;width:44px;height:44px;background:radial-gradient(closest-side,#fffbe6,rgba(255,238,170,.55) 60%,transparent);filter:blur(3px)"></i>
+    <i class="bk" style="left:112px;top:196px;width:30px;height:30px;background:radial-gradient(closest-side,#fffbe6,rgba(255,238,170,.5) 60%,transparent);filter:blur(3px)"></i>
+    <i class="bk" style="right:36px;top:206px;width:52px;height:52px;background:radial-gradient(closest-side,#fffbe6,rgba(255,238,170,.55) 60%,transparent);filter:blur(4px)"></i>
+    <i class="bk" style="right:118px;top:190px;width:26px;height:26px;background:radial-gradient(closest-side,#fffbe6,rgba(255,238,170,.5) 60%,transparent);filter:blur(2px)"></i>
+    <div class="sb" data-sb></div>
+    <div class="tb"><button class="circ glass"><i data-ic="x"></i></button></div>
+    <div class="goals">
+      <span class="chip glass done"><u><i data-ic="check"></i></u>Greet</span>
+      <span class="chip glass"><u></u>Buy tomatoes</span>
+      <span class="chip glass"><u></u>Ask the price</span>
+    </div>
+    <div class="bust" style="position:absolute;width:540px;left:-75px;top:146px;z-index:2" data-bust="mateo" data-talk></div>
+    <!-- foreground crates, out of focus -->
+    <div style="position:absolute;left:-30px;right:-30px;bottom:-30px;height:262px;z-index:3;filter:blur(9px)">
+      <i class="bk" style="left:0;right:0;top:44px;bottom:0;border-radius:0;background:linear-gradient(180deg,#C99660,#9A6A3C 60%,#7C5129)"></i>
+      <i class="bk" style="left:6px;top:0;width:78px;height:78px;background:radial-gradient(circle at 35% 30%,#FF8E78,#E8402F 60%,#B92A1E)"></i>
+      <i class="bk" style="left:70px;top:14px;width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#FF9A82,#EE4A36 60%,#BE2E20)"></i>
+      <i class="bk" style="left:128px;top:26px;width:58px;height:58px;background:radial-gradient(circle at 35% 30%,#FF8E78,#E8402F 60%,#B92A1E)"></i>
+      <i class="bk" style="right:8px;top:2px;width:76px;height:76px;background:radial-gradient(circle at 35% 30%,#FFD27A,#FF9A1F 60%,#DB7400)"></i>
+      <i class="bk" style="right:74px;top:16px;width:66px;height:66px;background:radial-gradient(circle at 35% 30%,#FFF08A,#F6CF2A 60%,#D0A400)"></i>
+      <i class="bk" style="right:130px;top:30px;width:56px;height:56px;background:radial-gradient(circle at 35% 30%,#B8EE8E,#62BE46 60%,#3C8E2A)"></i>
+    </div>
+    <div class="ladder glass">
+      <button><i data-ic="gauge"></i>Slower</button>
+      <button><i data-ic="captions"></i>Show text</button>
+      <button><i data-ic="bulb"></i>Hint</button>
+      <button><i data-ic="duo"></i>Say it with me</button>
+    </div>
+    <div class="dock"><button class="mic"><i data-ic="mic"></i></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>05</b>Role-play — Market, goals + help ladder</figcaption>
+</figure>
+
+<!-- 6 SCENE PICKER -->
+<figure>
+  <div class="bezel"><div class="screen">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="ttl"><h2>Scenes</h2><button class="circ fill"><i data-ic="check"></i></button></div>
+    <div class="scenes" id="scenes"></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>06</b>Scene picker — three scenes feeding the feed</figcaption>
+</figure>
+
+<!-- 7 PROGRESS -->
+<figure>
+  <div class="bezel"><div class="screen">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="ttl"><h2>Progress</h2><button class="circ glass"><i data-ic="x"></i></button></div>
+    <div class="stats">
+      <div class="stat"><label>Phrases known</label><b>86<small>of 168</small></b></div>
+      <div class="stat"><label>Due today</label><b>12</b></div>
+    </div>
+    <div class="panel chart glass">
+      <h5>Memory strength</h5>
+      <div class="v">74%<small>+22 in 8 weeks</small></div>
+      <div id="chart"></div>
+      <div class="ax"><span>5 Oct</span><span>19 Oct</span><span>2 Nov</span><span>16 Nov</span><span>Today</span></div>
+    </div>
+    <div class="panel list glass" id="plist"></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>07</b>Progress</figcaption>
+</figure>
+
+<!-- 8 DARK -->
+<figure>
+  <div class="bezel"><div class="screen s-directions dark">
+    <div class="field" data-field></div>
+    <div class="sb" data-sb></div>
+    <div class="tb">
+      <button class="cap glass"><span class="ava s-directions"><span class="bust" data-bust="andres"></span></span>Directions<i data-ic="chev"></i></button>
+      <button class="circ glass"><i data-ic="chart"></i></button>
+    </div>
+    <div class="sheet n2 glass"><div class="peek"><i data-ic="role"></i>Role-play</div></div>
+    <div class="sheet n1 glass"><div class="peek"><i data-ic="recall"></i>Recall</div></div>
+    <div class="sheet cur glass">
+      <div class="kind"><i data-ic="phrase"></i>New phrase<button class="circ glass"><i data-ic="speaker"></i></button></div>
+      <div style="height:26px"></div>
+      <div class="big">¿Dónde está la estación?</div>
+      <div class="sub">Where is the station?</div>
+      <div class="grow"></div>
+      <div class="live"><i class="dot"></i><span>dónde está <em>la</em></span><i class="caret"></i></div>
+    </div>
+    <div class="dock"><button class="mic on"><span data-wave="150,44"></span><span class="knob"><i data-ic="mic"></i></span></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+    <div class="homebar"></div>
+  </div></div>
+  <figcaption><b>08</b>Dark mode — Directions, new phrase</figcaption>
+</figure>
+
+<!-- 9 MAC -->
+<figure>
+  <div class="win s-cafe">
+    <div class="field wide" data-field></div>
+    <!-- café setting, out of focus -->
+    <i class="bk" style="left:300px;top:70px;width:120px;height:120px;background:radial-gradient(closest-side,rgba(255,251,236,.95),rgba(255,232,180,.5) 55%,transparent);filter:blur(6px)"></i>
+    <i class="bk" style="left:690px;top:46px;width:90px;height:90px;background:radial-gradient(closest-side,rgba(255,251,236,.95),rgba(255,232,180,.5) 55%,transparent);filter:blur(5px)"></i>
+    <i class="bk" style="left:440px;top:30px;width:54px;height:54px;background:radial-gradient(closest-side,rgba(255,255,245,.85),transparent);filter:blur(4px)"></i>
+    <i class="bk" style="left:250px;top:292px;width:170px;height:10px;border-radius:5px;background:rgba(150,90,50,.3);filter:blur(5px)"></i>
+    <i class="bk" style="left:270px;top:236px;width:34px;height:56px;border-radius:10px;background:rgba(255,255,255,.55);filter:blur(6px)"></i>
+    <i class="bk" style="left:318px;top:246px;width:30px;height:46px;border-radius:10px;background:rgba(214,110,70,.4);filter:blur(6px)"></i>
+    <i class="bk" style="left:362px;top:240px;width:32px;height:52px;border-radius:10px;background:rgba(255,255,255,.5);filter:blur(6px)"></i>
+    <i class="bk" style="left:660px;top:304px;width:150px;height:10px;border-radius:5px;background:rgba(150,90,50,.28);filter:blur(5px)"></i>
+    <i class="bk" style="left:690px;top:240px;width:44px;height:64px;border-radius:12px;background:rgba(120,160,110,.4);filter:blur(7px)"></i>
+    <i class="bk" style="left:748px;top:258px;width:32px;height:46px;border-radius:10px;background:rgba(255,255,255,.5);filter:blur(6px)"></i>
+
+    <aside class="side glass">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <span class="tog"><i data-ic="sidebar"></i></span>
+      <div class="srow on"><i data-ic="stack"></i>Feed<span class="n">12</span></div>
+      <div class="srow"><i data-ic="chart"></i>Progress</div>
+      <h6>Scenes</h6>
+      <div id="srows"></div>
+    </aside>
+
+    <div class="mtitle">Café<span>Lucía</span></div>
+    <div class="mtools glass"><i data-ic="speaker"></i><i data-ic="captions"></i><i data-ic="chart"></i></div>
+
+    <div class="stagebust bust" style="width:560px;left:246px;top:96px;z-index:2" data-bust="lucia" data-talk></div>
+    <div class="caption glass">¡Hola! ¿Qué te pongo?</div>
+    <div class="dock"><button class="mic on"><span data-wave="170,40"></span><span class="knob"><i data-ic="mic"></i></span></button><button class="reset glass"><i data-ic="reset"></i></button></div>
+
+    <div class="col">
+      <div class="sheet cur glass">
+        <div class="kind"><i data-ic="role"></i>Role-play<span class="ava s-cafe"><span class="bust" data-bust="lucia"></span></span></div>
+        <div class="big">Order a drink</div>
+        <div class="glist">
+          <div class="done"><u><i data-ic="check"></i></u>Greet</div>
+          <div><u></u>Order a drink</div>
+          <div><u></u>Ask the price</div>
+        </div>
+        <div class="ladder">
+          <button><i data-ic="gauge"></i>Slower</button>
+          <button><i data-ic="captions"></i>Show text</button>
+          <button><i data-ic="bulb"></i>Hint</button>
+          <button><i data-ic="duo"></i>Say it with me</button>
+        </div>
+      </div>
+      <div class="sheet nx a glass"><div class="kind"><i data-ic="recall"></i>Recall</div><p>Ask for a large tea</p></div>
+      <div class="sheet nx b glass"><div class="kind"><i data-ic="phrase"></i>New phrase</div><p>La cuenta, por favor</p></div>
+      <div class="sheet nx c glass"><div class="kind"><i data-ic="wave"></i>Listen</div><p>Lucía</p></div>
+    </div>
+  </div>
+  <figcaption><b>09</b>Mac — sidebar, character stage, feed column</figcaption>
+</figure>
+
+</main>
+
+<script>
+/* ── data ── */
+const SC=[
+ {k:'cafe',n:'Café',ch:'lucia',a:18,b:24,sel:1},
+ {k:'directions',n:'Directions',ch:'andres',a:14,b:24,sel:1},
+ {k:'market',n:'Market',ch:'mateo',a:16,b:24,sel:1},
+ {k:'restaurant',n:'Restaurant',ch:'camila',a:12,b:26},
+ {k:'hotel',n:'Hotel',ch:'javier',a:9,b:22},
+ {k:'meeting',n:'Meeting people',ch:'sofia',a:11,b:24},
+ {k:'transport',n:'Transport',ch:'ines',a:6,b:24}
+];
+const TINT={cafe:'#EE6F27',directions:'#1473EE',market:'#179C55',restaurant:'#D5346C',hotel:'#5952D6',meeting:'#D98300',transport:'#0F93AA'};
+const pct=s=>Math.round(s.a/s.b*100)+'%';
+const $=id=>document.getElementById(id);
+$('sws').innerHTML=SC.map(s=>`<div class="sw"><div class="swc tok s-${s.k}"><div class="field" data-field></div><b></b></div>${s.n.split(' ')[0]}<br>${TINT[s.k]}</div>`).join('');
+$('scenes').innerHTML=SC.map((s,i)=>`<div class="scn s-${s.k}${i==0?' wide':''}${s.sel?' sel':''}"><div class="field${i==0?' wide':''}" data-field></div><b>${s.n}</b><span>${s.a} of ${s.b}</span><em style="--p:${pct(s)}"></em><u class="tick"><i data-ic="check"></i></u><div class="bust" data-bust="${s.ch}"></div></div>`).join('');
+$('plist').innerHTML=SC.map(s=>`<div class="row s-${s.k}"><span class="ava s-${s.k}"><span class="bust" data-bust="${s.ch}"></span></span><span class="nm">${s.n}</span><span class="bar" style="--p:${pct(s)}"></span><span class="n">${s.a}<small> / ${s.b}</small></span></div>`).join('');
+$('srows').innerHTML=SC.map(s=>`<div class="srow s-${s.k}${s.sel?'':' off'}"><span class="ava s-${s.k}"><span class="bust" data-bust="${s.ch}"></span></span>${s.n}<span class="n">${s.a}/${s.b}</span><i class="ck" data-ic="check"></i></div>`).join('');
+
+/* ── chart ── */
+(function(){
+ const v=[52,55,54,60,63,66,71,74],W=318,H=92,x=i=>i*W/(v.length-1),y=n=>H-(n-44)/36*H;
+ let d=`M0 ${y(v[0]).toFixed(1)}`;
+ for(let i=1;i<v.length;i++){const x0=x(i-1),x1=x(i),m=(x0+x1)/2;d+=` C${m.toFixed(1)} ${y(v[i-1]).toFixed(1)} ${m.toFixed(1)} ${y(v[i]).toFixed(1)} ${x1.toFixed(1)} ${y(v[i]).toFixed(1)}`;}
+ $('chart').innerHTML=`<svg width="${W}" height="${H+6}" viewBox="0 0 ${W} ${H+6}"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17A455" stop-opacity=".28"/><stop offset="1" stop-color="#17A455" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 ${H}H${W}M0 ${H/2}H${W}M0 1H${W}" stroke="rgba(40,40,50,.09)" stroke-width="1"/>
+ <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#17A455" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="${W}" cy="${y(74)}" r="6.5" fill="#fff"/><circle cx="${W}" cy="${y(74)}" r="4" fill="#17A455"/></svg>`;
+})();
+
+/* ── icons (SF-Symbols-style line set) ── */
+const BUB='<path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v7.5a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V17h-2A2.5 2.5 0 0 1 3 14.5V7a2.5 2.5 0 0 1 2.500-2.500z"/>';
+const IC={
+ mic:'<rect x="9" y="2.800" width="6" height="11.400" rx="3"/><path d="M5.200 11.200a6.800 6.800 0 0 0 13.600 0M12 18v3.200"/>',
+ reset:'<path d="M4.200 5v4.600h4.600"/><path d="M5.300 14.600a7.200 7.200 0 1 0 1.500-7.600L4.200 9.600"/>',
+ chev:'<path d="M6 9.500l6 6 6-6" stroke-width="2.600"/>',
+ check:'<path d="M5 12.800l4.400 4.400L19 7.400"/>',
+ x:'<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
+ speaker:'<path d="M4 9.600h2.800l4.700-4v12.800l-4.700-4H4z"/><path d="M15.200 9.200a4 4 0 0 1 0 5.600M17.800 6.600a7.600 7.600 0 0 1 0 10.800"/>',
+ chart:'<path d="M4 4.500v15h16"/><path d="M7.500 15l3.400-4.200 3.100 2.400 4.500-6"/>',
+ wave:'<path d="M4 10.500v3M8 7.500v9M12 4.500v15M16 8v8M20 10.500v3"/>',
+ phrase:BUB+'<path d="M12 8v5.500M9.250 10.750h5.500"/>',
+ recall:BUB+'<path d="M8.200 10.800h.01M12 10.800h.01M15.800 10.800h.01" stroke-width="2.600"/>',
+ role:'<path d="M4.500 4h9A2.500 2.500 0 0 1 16 6.500v4a2.500 2.500 0 0 1-2.500 2.500H9l-3.500 2.800V13h-1A2.500 2.500 0 0 1 2 10.500v-4A2.500 2.500 0 0 1 4.500 4z"/><path d="M19 9.500h.5A2.500 2.500 0 0 1 22 12v4a2.500 2.500 0 0 1-2.500 2.500h-1v2.800L15 18.500h-3.500"/>',
+ gauge:'<path d="M4.300 17a8 8 0 1 1 15.400 0"/><path d="M12 14.600L8.600 9.800"/><circle cx="12" cy="14.800" r="1.100"/>',
+ captions:'<rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M7 11h3.500M13.500 11H17M7 14.800h6"/>',
+ bulb:'<path d="M9.300 17.400h5.400M10.200 20.400h3.600"/><path d="M8.900 14.200a5.800 5.800 0 1 1 6.200 0c-.500.400-.700.900-.700 1.500v1.700H9.600v-1.700c0-.600-.200-1.100-.700-1.500z"/>',
+ duo:'<circle cx="9" cy="8.300" r="3.100"/><path d="M3.300 19.200a5.700 5.700 0 0 1 11.400 0"/><path d="M15.600 5.600a3 3 0 0 1 0 5.600M17.400 14.200a5.200 5.200 0 0 1 3.400 5"/>',
+ sidebar:'<rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M9.200 5v14"/>',
+ uturn:'<path d="M8.500 13.500L4.300 9.300l4.200-4.200"/><path d="M4.500 9.300H14a5 5 0 0 1 0 10h-3"/>',
+ stack:'<rect x="4" y="9.500" width="16" height="10" rx="2.800"/><path d="M6.800 6.300h10.400M9 3.300h6"/>'
+};
+
+/* ── characters: soft clay busts ── */
+const CH={
+ lucia:{skin:['#F9D6B2','#E6AE7E','#BF7F4E'],hair:['#7A4F3A','#2B1911'],iris:'#6A4322',style:'bun',top:'apron',c1:['#FFFEFA','#E6DBCB'],c2:['#E0703F','#B4491F'],ear:1},
+ andres:{skin:['#EDC49A','#CD9565','#A26A3E'],hair:['#47342A','#120D0A'],iris:'#3E2A1B',style:'curly',top:'jacket',c1:['#6C9BF5','#2C5BC2'],c2:['#F6F8FC','#D3DAE6'],glasses:1},
+ mateo:{skin:['#EBB98F','#CB8D5F','#9C6238'],hair:['#E4E4E8','#9C9CA3'],iris:'#4A3324',style:'hat',top:'apron',c1:['#F6EFE2','#D6C8B1'],c2:['#46A56B','#1F7241'],stache:1},
+ camila:{skin:['#FCDFC5','#EEBC95','#CC8F65'],hair:['#43302F','#0F0A0A'],iris:'#4B3020',style:'long',top:'vest',c1:['#FFFFFF','#E2E2EA'],c2:['#4A4152','#1E1A24']},
+ javier:{skin:['#CF9B76','#A6714B','#7A4C2C'],hair:['#2E2623','#0C0908'],iris:'#2E1E14',style:'short',top:'blazer',c1:['#FFFFFF','#E0E3EC'],c2:['#5B60D0','#2A2D84'],tie:'#E3B54C'},
+ sofia:{skin:['#FFE3CD','#F3C19F','#D69874'],hair:['#D47443','#86381B'],iris:'#3F7A5A',style:'bob',top:'sweater',c1:['#FFDA6A','#EDA526'],c2:['#fff','#fff'],ear:1},
+ ines:{skin:['#E0AB80','#BB8055','#915A34'],hair:['#3A2A25','#0E0A09'],iris:'#3A2618',style:'cap',top:'jacket',c1:['#35BDC8','#0F7C8B'],c2:['#F3FCFD','#CDE8EB'],capc:['#22A3B1','#0A5F6E']}
+};
+let uid=0;
+function bust(name,talk){
+ const c=CH[name],u=name+(++uid),S=c.skin,H=c.hair;
+ const g=(id,a,b,extra)=>`<linearGradient id="${id}-${u}" ${extra||'x1="0" y1="0" x2="0" y2="1"'}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+ const hr=`url(#hr-${u})`,sk=`url(#sk-${u})`,t1=`url(#t1-${u})`,t2=`url(#t2-${u})`,bl=`filter="url(#bl-${u})"`;
+ let back='',front='',acc='',my=0;
+ const st=c.style;
+ if(st==='bun'){back=`<circle cx="200" cy="48" r="37" fill="${hr}"/><ellipse cx="188" cy="34" rx="16" ry="9" fill="#fff" opacity=".14" ${bl}/>`;
+  front=`<path d="M95 204C82 112 138 60 200 60C262 60 318 112 305 204C301 172 291 148 271 129C240 140 190 133 160 108C128 124 104 160 95 204Z" fill="${hr}"/><path d="M138 92Q196 62 256 90" stroke="#fff" stroke-opacity=".17" stroke-width="9" stroke-linecap="round" fill="none" ${bl}/>`;}
+ if(st==='short'){front=`<path d="M94 198C83 110 138 55 202 55C266 55 317 110 306 198C303 168 297 150 285 136C262 114 232 121 200 118C164 116 134 114 116 138C104 154 98 174 94 198Z" fill="${hr}"/><path d="M140 86Q200 60 262 90" stroke="#fff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round" fill="none" ${bl}/>`;}
+ if(st==='curly'){const cs=[[98,178,22],[302,178,22],[106,140,30],[294,140,30],[138,102,35],[262,102,35],[200,84,41],[170,106,28],[230,106,28]];
+  front=cs.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="${hr}"/>`).join('')+[[186,66,14],[132,90,11],[252,88,11]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="#fff" opacity=".12" ${bl}/>`).join('');}
+ if(st==='long'){back=`<path d="M82 200C76 96 138 52 200 52C262 52 324 96 318 200C320 262 331 312 318 374C296 388 268 380 258 356L258 290L142 290L142 356C132 380 104 388 82 374C69 312 80 262 82 200Z" fill="${hr}"/>`;
+  front=`<path d="M97 208C90 126 140 73 200 76C260 73 310 126 303 208C297 162 262 120 200 102C138 120 103 162 97 208Z" fill="${hr}"/><path d="M130 104Q160 78 196 80" stroke="#fff" stroke-opacity=".16" stroke-width="8" stroke-linecap="round" fill="none" ${bl}/>`;}
+ if(st==='bob'){back=`<path d="M83 196C77 96 138 53 200 53C262 53 323 96 317 196C319 238 317 264 306 286C290 295 272 288 266 272L266 200L134 200L134 272C128 288 110 295 94 286C83 264 81 238 83 196Z" fill="${hr}"/>`;
+  front=`<path d="M99 192C95 120 144 72 200 72C256 72 305 120 301 192C298 170 292 156 283 146C256 153 144 153 117 146C108 156 102 170 99 192Z" fill="${hr}"/><path d="M134 100Q200 70 266 100" stroke="#fff" stroke-opacity=".2" stroke-width="9" stroke-linecap="round" fill="none" ${bl}/>`;}
+ if(st==='cap'){back=`<path d="M86 186C82 110 138 60 200 60C262 60 318 110 314 186C316 232 314 256 304 276C290 284 274 278 268 264L268 200L132 200L132 264C126 278 110 284 96 276C86 256 84 232 86 186Z" fill="${hr}"/>`;
+  front=`<path d="M100 136C94 70 148 40 200 40C252 40 306 70 300 136Q200 112 100 136Z" fill="url(#cp-${u})"/><path d="M106 130Q200 102 294 130Q308 152 286 156Q200 132 114 156Q92 152 106 130Z" fill="${c.capc[1]}"/><path d="M118 134Q200 112 282 134" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="200" cy="82" r="11" fill="#F2C24E"/><circle cx="197" cy="79" r="4" fill="#fff" opacity=".5"/>`;}
+ if(st==='hat'){front=`<path d="M97 204C93 164 101 140 118 126L128 152C113 166 104 182 97 204Z" fill="${hr}"/><path d="M303 204C307 164 299 140 282 126L272 152C287 166 296 182 303 204Z" fill="${hr}"/>
+  <ellipse cx="200" cy="150" rx="98" ry="15" fill="#3a2414" opacity=".2" ${bl}/>
+  <ellipse cx="200" cy="122" rx="170" ry="33" fill="url(#st-${u})"/><ellipse cx="200" cy="116" rx="150" ry="24" fill="#fff" opacity=".16"/>
+  <path d="M116 120C112 56 148 28 200 28C252 28 288 56 284 120Q200 142 116 120Z" fill="url(#st-${u})"/>
+  <path d="M116 104Q200 128 284 104L284 120Q200 144 116 120Z" fill="#2C7A4B"/><path d="M146 52Q196 30 250 50" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round" fill="none" ${bl}/>`;}
+ if(c.stache){my=7;acc+=`<path d="M164 249Q182 230 200 240Q218 230 236 249Q218 259 200 250Q182 259 164 249Z" fill="${hr}"/><path d="M148 230Q144 246 150 258M252 230Q256 246 250 258" stroke="${S[2]}" stroke-opacity=".4" stroke-width="3" stroke-linecap="round" fill="none"/>`;}
+ if(c.glasses){acc+=`<g fill="rgba(255,255,255,.14)" stroke="#231c19" stroke-width="4.500"><circle cx="160" cy="197" r="28"/><circle cx="240" cy="197" r="28"/><path d="M188 194Q200 187 212 194M132 193L102 186M268 193L298 186" fill="none" stroke-linecap="round"/></g><path d="M142 184Q150 176 162 174" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M222 184Q230 176 242 174" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/>`;}
+ if(c.ear){acc+=`<circle cx="99" cy="230" r="5.500" fill="#F2C24E"/><circle cx="301" cy="230" r="5.500" fill="#F2C24E"/><circle cx="97.500" cy="228.500" r="2" fill="#fff" opacity=".7"/><circle cx="299.500" cy="228.500" r="2" fill="#fff" opacity=".7"/>`;}
+ /* clothing */
+ const T='M36 480C36 404 88 356 166 340Q200 366 234 340C312 356 364 404 364 480Z';
+ const collar=`<path d="M164 338L200 378L176 392L154 348Z" fill="${c.c1[0]}" stroke="rgba(0,0,0,.08)"/><path d="M236 338L200 378L224 392L246 348Z" fill="${c.c1[0]}" stroke="rgba(0,0,0,.08)"/>`;
+ let top='';
+ if(c.top==='apron')top=`<path d="${T}" fill="${t1}"/><path d="M152 412L170 350M248 412L230 350" stroke="${c.c2[0]}" stroke-width="11" stroke-linecap="round"/><path d="M142 482L149 410Q200 398 251 410L258 482Z" fill="${t2}"/><path d="M152 414Q200 404 248 414" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/>${collar}`;
+ if(c.top==='jacket')top=`<path d="${T}" fill="${t1}"/><path d="M170 340Q200 366 230 340L200 424Z" fill="${t2}"/><path d="M166 338L200 424L168 402L144 352Z" fill="${c.c1[0]}" stroke="rgba(0,0,0,.1)"/><path d="M234 338L200 424L232 402L256 352Z" fill="${c.c1[0]}" stroke="rgba(0,0,0,.1)"/><path d="M200 424V480" stroke="rgba(0,0,0,.22)" stroke-width="2.500"/>`;
+ if(c.top==='blazer')top=`<path d="${T}" fill="${t2}"/><path d="M172 340Q200 366 228 340L200 446Z" fill="${t1}"/><path d="M193 374H207L211 432L200 446L189 432Z" fill="${c.tie}"/><path d="M191 366H209L206 380H194Z" fill="${c.tie}" stroke="rgba(0,0,0,.15)"/><path d="M166 338L200 446L158 414L140 354Z" fill="${c.c2[1]}"/><path d="M234 338L200 446L242 414L260 354Z" fill="${c.c2[1]}"/>`;
+ if(c.top==='vest')top=`<path d="${T}" fill="${t1}"/><path d="M106 480C104 420 128 372 160 346L198 480Z" fill="${t2}"/><path d="M294 480C296 420 272 372 240 346L202 480Z" fill="${t2}"/>${collar}<path d="M200 384L182 372V396Z" fill="${c.c2[1]}"/><path d="M200 384L218 372V396Z" fill="${c.c2[1]}"/><circle cx="200" cy="384" r="4.500" fill="${c.c2[0]}"/>`;
+ if(c.top==='sweater')top=`<path d="${T}" fill="${t1}"/><path d="M163 342Q200 376 237 342" stroke="${c.c1[1]}" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M165 339Q200 370 235 339" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+ const eye=cx=>`<g class="eye"><ellipse cx="${cx}" cy="197" rx="19" ry="20.500" fill="url(#ey-${u})"/><circle cx="${cx+1}" cy="199" r="12.500" fill="url(#ir-${u})"/><circle cx="${cx+1}" cy="199" r="6" fill="#17100d"/><circle cx="${cx-3.5}" cy="193.500" r="4.200" fill="#fff"/><circle cx="${cx+6}" cy="204" r="1.800" fill="#fff" opacity=".65"/><path d="M${cx-20} 193Q${cx} 168 ${cx+20} 193" stroke="${c.style==='hat'?'#5a4a40':H[1]}" stroke-width="4.600" stroke-linecap="round" fill="none"/></g>`;
+ return `<svg viewBox="0 0 400 480" class="${talk?'talk':''}" aria-label="${name}"><defs>
+ <radialGradient id="sk-${u}" cx=".36" cy=".3" r=".82"><stop offset="0" stop-color="${S[0]}"/><stop offset=".58" stop-color="${S[1]}"/><stop offset="1" stop-color="${S[2]}"/></radialGradient>
+ ${g('nk',S[2],S[1])}${g('hr',H[0],H[1],'gradientUnits="userSpaceOnUse" x1="120" y1="30" x2="300" y2="300"')}${g('t1',c.c1[0],c.c1[1])}${g('t2',c.c2[0],c.c2[1])}${g('ey','#E9E6E4','#FFFFFF')}${g('st','#F4DDA4','#D5AE62')}${c.capc?g('cp',c.capc[0],c.capc[1]):''}
+ <radialGradient id="ir-${u}" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="${c.iris}" stop-opacity=".75"/><stop offset="1" stop-color="${c.iris}"/></radialGradient>
+ <filter id="bl-${u}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+ <g class="breathe">
+  ${st==='long'?'':back}
+  ${top}<ellipse cx="108" cy="398" rx="54" ry="20" fill="#fff" opacity=".2" ${bl}/><ellipse cx="200" cy="470" rx="150" ry="26" fill="#000" opacity=".1" ${bl}/>
+  ${st==='long'?back:''}
+  <g class="hd">
+   ${st==='bun'?back:''}
+   <path d="M166 268V342Q200 368 234 342V268Z" fill="url(#nk-${u})"/>
+   <ellipse cx="100" cy="204" rx="16" ry="25" fill="${S[1]}"/><ellipse cx="300" cy="204" rx="16" ry="25" fill="${S[2]}"/><ellipse cx="101" cy="205" rx="7" ry="13" fill="${S[2]}" opacity=".55"/>
+   <path d="M200 78C268 78 300 128 300 190C300 262 258 308 200 308C142 308 100 262 100 190C100 128 132 78 200 78Z" fill="${sk}"/>
+   <ellipse cx="162" cy="134" rx="42" ry="22" fill="#fff" opacity=".22" ${bl}/>
+   <circle cx="138" cy="238" r="22" fill="#F0705E" opacity=".3" ${bl}/><circle cx="262" cy="238" r="22" fill="#F0705E" opacity=".3" ${bl}/>
+   ${eye(160)}${eye(240)}
+   <path d="M140 167Q160 155 181 164" stroke="${H[1]}" stroke-opacity="${c.style==='hat'?.5:.9}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M219 164Q240 155 260 167" stroke="${H[1]}" stroke-opacity="${c.style==='hat'?.5:.9}" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <ellipse cx="197" cy="214" rx="7" ry="11" fill="#fff" opacity=".28" ${bl}/><path d="M190 227Q200 238 210 227" stroke="${S[2]}" stroke-width="4.500" stroke-linecap="round" fill="none"/>
+   <g transform="translate(0 ${my})">
+    <path class="mc" d="M174 254Q200 277 226 254" stroke="#8A3A33" stroke-width="5.500" stroke-linecap="round" fill="none"/>
+    <g class="mo"><path d="M174 252Q200 259 226 252Q222 287 200 289Q178 287 174 252Z" fill="#65202A"/><path d="M180 254.500Q200 260 220 254.500L218 263Q200 267 182 263Z" fill="#fff"/><ellipse cx="200" cy="281" rx="12" ry="6" fill="#E27A74"/></g>
+   </g>
+   ${front}${acc}
+  </g>
+ </g></svg>`;
+}
+
+/* ── fluid waveform ── */
+function wave(w,h){
+ const mid=h/2,L=(A,ph,k,op,d)=>{let up=[],dn=[];for(let x=0;x<=2*w;x+=3){const t=2*Math.PI*x/w;const a=Math.max(1.2,A*(.5+.32*Math.sin(t+ph)+.18*Math.sin(2*t+ph*k)));up.push(`${x} ${(mid-a).toFixed(1)}`);dn.unshift(`${x} ${(mid+a).toFixed(1)}`);}
+  return `<path d="M${up.join('L')}L${dn.join('L')}Z" fill="#fff" opacity="${op}" style="--d:${d}s"/>`;};
+ return `<svg class="wave" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="--p:${w}">${L(mid*.98,0,1.7,.35,5.5)+L(mid*.8,2.1,.6,.5,3.8)+L(mid*.55,4,2.3,.95,2.6)}</svg>`;
+}
+
+/* ── hydrate ── */
+const SB=`<b>9:41</b><u></u><span><svg width="18" height="12" viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.500" width="3" height="6.500" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" width="3" height="12" rx=".8"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M1.500 4.600a10 10 0 0 1 14 0M4.200 7.300a6.200 6.200 0 0 1 8.600 0" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="8.500" cy="10.200" r="1.500"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".500" y=".500" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.500"/><path d="M25.200 4.500v4" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" opacity=".45"/></svg></span>`;
+document.querySelectorAll('[data-field]').forEach(e=>e.innerHTML='<i></i><i></i><i></i><i></i>');
+document.querySelectorAll('[data-sb]').forEach(e=>e.innerHTML=SB);
+document.querySelectorAll('[data-bust]').forEach(e=>e.innerHTML=bust(e.dataset.bust,e.hasAttribute('data-talk')));
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24">${IC[e.dataset.ic]}</svg>`);
+document.querySelectorAll('[data-wave]').forEach(e=>{const[a,b]=e.dataset.wave.split(',');e.innerHTML=wave(+a,+b);});
+</script>
+</body>
+</html>

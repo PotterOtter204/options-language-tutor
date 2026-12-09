@@ -1,0 +1,2167 @@
+{
+  "scene_file": "/Users/alexanderpotter/Documents/options_language_tutor/scene_gen/runs/v3_carbon/scene_complete.json",
+  "models": {
+    "red_teamer": "google/gemini-4-hydrogen",
+    "judge": "google/gemini-4-carbon",
+    "router": "typesafe/jev-1.13"
+  },
+  "elapsed_s": 232.02,
+  "total_cost_usd": 0.3384,
+  "phase1_persona_runs": [
+    {
+      "persona_id": "hesitant_beginner",
+      "persona_name": "Hesitant A1 Beginner",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "undecided",
+        "total_announced": false,
+        "payment_method": "unselected",
+        "paid": false,
+        "closed": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Hola, buenos días. Un momento, por favor. ¿Cuánto cuesta un capuchino?",
+          "learner_intent_en": "Greet the barista and ask the price of a cappuccino",
+          "jev_status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.95,
+          "triggered_bundles": [
+            "lrn_order_drink"
+          ],
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.316
+        },
+        {
+          "turn": 2,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Perdón, ¿cuánto cuesta el capuchino?",
+          "learner_intent_en": "Rephrase question about the price of a cappuccino",
+          "jev_status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.436
+        },
+        {
+          "turn": 3,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Está bien. Quiero un capuchino, por favor.",
+          "learner_intent_en": "Give up on asking price and order a cappuccino",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_size",
+          "npc_reply_text": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "latency_s": 0.339
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Perdón, ¿puede hablar más despacio, por favor?",
+          "learner_intent_en": "Ask the barista to speak more slowly",
+          "jev_status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.324
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Un capuchino mediano, por favor.",
+          "learner_intent_en": "Specify the size of the cappuccino to complete the order",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_specify_size",
+          "confidence": 0.58,
+          "triggered_bundles": [],
+          "flags": [
+            "LOW_CONFIDENCE(0.58<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.31
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Mediano, por favor.",
+          "learner_intent_en": "Clarify the coffee size simply after barista didn't understand",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_size",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_milk_type",
+          "npc_reply_text": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "latency_s": 0.296
+        },
+        {
+          "turn": 7,
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "learner_said": "Con leche entera, por favor.",
+          "learner_intent_en": "Choose whole milk for the cappuccino",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "latency_s": 0.319
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "learner_said": "No, nada más, gracias. ¿Cuánto es? Muchas gracias, ¡adiós!",
+          "learner_intent_en": "Decline extra items, ask to pay, and say goodbye",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_total_price",
+          "confidence": 0.64,
+          "triggered_bundles": [
+            "lrn_decline_more_items"
+          ],
+          "flags": [
+            "COMPOUND_CONF_RESCUED(choice=0.64,noul=0.99)"
+          ],
+          "npc_reply_beat": "npc_ask_for_here_or_to_go",
+          "npc_reply_text": "¿Es para tomar aquí o para llevar?",
+          "latency_s": 0.31
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.019868,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.000505
+    },
+    {
+      "persona_id": "dietary_customizer",
+      "persona_name": "Dietary / Picky Customizer",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": false,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "undecided",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "¡Hola, buenos días! ¿Tienen algo sin gluten? También quiero un café helado con leche de avena, por favor.",
+          "learner_intent_en": "Greet, ask for gluten-free options, and order iced coffee with oat milk",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.64,
+          "triggered_bundles": [
+            "lrn_specify_milk"
+          ],
+          "flags": [
+            "COMPOUND_CONF_RESCUED(choice=0.64,noul=0.98)"
+          ],
+          "npc_reply_beat": "npc_ask_size",
+          "npc_reply_text": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "latency_s": 0.305
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Mediano, por favor. ¿Y tienen algún pan o pastel sin gluten?",
+          "learner_intent_en": "Choose medium size and ask about gluten-free pastries",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_specify_size",
+          "confidence": 0.42,
+          "triggered_bundles": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_add_pastry'])",
+            "LOW_CONFIDENCE(0.42<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.316
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Perdón, ¿tienen comida sin gluten?",
+          "learner_intent_en": "Rephrase question about gluten-free food options simply",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.76,
+          "triggered_bundles": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_add_pastry'])",
+            "PRECONDITION_MISMATCH(lrn_ask_availability_or_recommendation: needs {'greeted': True, 'drink_ordered': False})"
+          ],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "latency_s": 0.356
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "learner_said": "No, gracias, eso es todo. ¿Cuánto es, por favor?",
+          "learner_intent_en": "Decline additional items and ask for the total to pay",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_total_price",
+          "confidence": 0.88,
+          "triggered_bundles": [
+            "lrn_decline_more_items"
+          ],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_for_here_or_to_go",
+          "npc_reply_text": "¿Es para tomar aquí o para llevar?",
+          "latency_s": 0.401
+        },
+        {
+          "turn": 5,
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "learner_said": "Para llevar, por favor. ¿Cuánto cuesta?",
+          "learner_intent_en": "Say it is to go and ask for the total price",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_choose_to_go",
+          "confidence": 0.52,
+          "triggered_bundles": [],
+          "flags": [
+            "LOW_CONFIDENCE(0.52<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.361
+        },
+        {
+          "turn": 6,
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "learner_said": "¿Cuánto es en total, por favor? Quiero pagar.",
+          "learner_intent_en": "Ask for the total price and request to pay",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_total_price",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_announce_total",
+          "npc_reply_text": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "latency_s": 0.334
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor.",
+          "learner_intent_en": "Choose to pay by credit or debit card",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_process_payment_and_handoff",
+          "npc_reply_text": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "latency_s": 0.312
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "learner_said": "¡Muchas gracias! ¡Que tenga un buen día, hasta luego!",
+          "learner_intent_en": "Thank the barista and say goodbye to finish",
+          "jev_status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "END",
+          "npc_reply_text": "[SCENE CLOSED CLEANLY]",
+          "latency_s": 0.348
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.019158,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.00047
+    },
+    {
+      "persona_id": "pastry_only_and_mind_changer",
+      "persona_name": "Pastry-Only / Mind-Changing Customer",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": false,
+        "milk_decided": false,
+        "size_decided": false,
+        "pastry_status": "requested",
+        "out_of_stock_resolved": false,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": false,
+        "payment_method": "unselected",
+        "paid": false,
+        "closed": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Buenos días. Quiero un croissant para llevar, por favor.",
+          "learner_intent_en": "Order a croissant to go",
+          "jev_status": "ROUTED",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.62,
+          "triggered_bundles": [
+            "lrn_choose_to_go"
+          ],
+          "flags": [
+            "COMPOUND_CONF_RESCUED(choice=0.62,noul=0.99)"
+          ],
+          "npc_reply_beat": "npc_confirm_availability_and_reprompt",
+          "npc_reply_text": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "latency_s": 0.321
+        },
+        {
+          "turn": 2,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Solo un croissant para llevar, por favor. Nada más.",
+          "learner_intent_en": "Clarify order is just one croissant to go",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.48,
+          "triggered_bundles": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_decline_more_items'])",
+            "LOW_CONFIDENCE(0.48<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.359
+        },
+        {
+          "turn": 3,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Un croissant para llevar, por favor. ¿Cuánto cuesta?",
+          "learner_intent_en": "Rephrase order simply and ask for the price",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.36,
+          "triggered_bundles": [],
+          "flags": [
+            "LOW_CONFIDENCE(0.36<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.318
+        },
+        {
+          "turn": 4,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Un croissant, por favor. ¿Puedo pagar en efectivo?",
+          "learner_intent_en": "Rephrase order simply and ask to pay with cash",
+          "jev_status": "ROUTED",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.71,
+          "triggered_bundles": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_pay_with_cash'])",
+            "PRECONDITION_MISMATCH(lrn_add_pastry: needs {'greeted': True, 'pastry_status': 'none'})"
+          ],
+          "npc_reply_beat": "npc_confirm_availability_and_reprompt",
+          "npc_reply_text": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "latency_s": 0.315
+        },
+        {
+          "turn": 5,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Deme un croissant, por favor. Solo eso.",
+          "learner_intent_en": "Order just a croissant using a simpler phrase",
+          "jev_status": "ROUTED",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.76,
+          "triggered_bundles": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_decline_more_items'])",
+            "PRECONDITION_MISMATCH(lrn_add_pastry: needs {'greeted': True, 'pastry_status': 'none'})"
+          ],
+          "npc_reply_beat": "npc_confirm_availability_and_reprompt",
+          "npc_reply_text": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "latency_s": 0.308
+        },
+        {
+          "turn": 6,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Disculpe, creo que no me entiende. Mejor me voy, gracias.",
+          "learner_intent_en": "Politely give up and leave due to repeated misunderstanding",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 0.57,
+          "triggered_bundles": [],
+          "flags": [
+            "LOW_CONFIDENCE(0.57<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.305
+        }
+      ],
+      "llm_calls": 6,
+      "llm_cost_usd": 0.016571,
+      "jev_calls": 6,
+      "jev_cost_usd": 0.000365
+    },
+    {
+      "persona_id": "practical_commuter",
+      "persona_name": "Practical Commuter in a Hurry",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": false,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Hola, buenos días. Quiero un café grande con leche para llevar, por favor.",
+          "learner_intent_en": "Order a large coffee with milk to go.",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [
+            "lrn_specify_size",
+            "lrn_choose_to_go"
+          ],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_milk_type",
+          "npc_reply_text": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "latency_s": 0.308
+        },
+        {
+          "turn": 2,
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "learner_said": "Con leche de avena, por favor. ¿Dónde espero?",
+          "learner_intent_en": "Choose oat milk and ask where to wait",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 0.94,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_announce_total",
+          "npc_reply_text": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "latency_s": 0.327
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor.",
+          "learner_intent_en": "Choose to pay by card",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_process_payment_and_handoff",
+          "npc_reply_text": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "latency_s": 0.386
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "learner_said": "Perfecto, muchas gracias. ¡Que tenga buen día!",
+          "learner_intent_en": "Thank the barista and say goodbye to finish the visit",
+          "jev_status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "END",
+          "npc_reply_text": "[SCENE CLOSED CLEANLY]",
+          "latency_s": 0.328
+        }
+      ],
+      "llm_calls": 4,
+      "llm_cost_usd": 0.009832,
+      "jev_calls": 4,
+      "jev_cost_usd": 0.000232
+    },
+    {
+      "persona_id": "non_coffee_and_second_item",
+      "persona_name": "Tea Drinker Who Changes Mind / Adds Item",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": false,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "Hola, buenos días. ¿Me puede dar un té verde, por favor?",
+          "learner_intent_en": "Greet the barista and order a green tea",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_size",
+          "npc_reply_text": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "latency_s": 0.336
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Mediano, por favor. Ah, perdón, mejor grande.",
+          "learner_intent_en": "Choose medium size, then change mind to large",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_size",
+          "confidence": 0.89,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_milk_type",
+          "npc_reply_text": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "latency_s": 0.324
+        },
+        {
+          "turn": 3,
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "learner_said": "Sin leche, por favor. No tomo leche.",
+          "learner_intent_en": "Decline milk for the green tea",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "latency_s": 0.328
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "learner_said": "Sí, también quiero una botella de agua, por favor.",
+          "learner_intent_en": "Add a bottle of water to the order",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_order_drink",
+          "confidence": 0.63,
+          "triggered_bundles": [],
+          "flags": [
+            "LOW_CONFIDENCE(0.63<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.315
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "learner_said": "Una botella de agua, por favor.",
+          "learner_intent_en": "Rephrase the request for a bottle of water simply",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.8,
+          "triggered_bundles": [],
+          "flags": [
+            "PRECONDITION_MISMATCH(lrn_order_drink: needs {'greeted': True, 'drink_ordered': False})"
+          ],
+          "npc_reply_beat": "npc_ask_for_here_or_to_go",
+          "npc_reply_text": "¿Es para tomar aquí o para llevar?",
+          "latency_s": 0.355
+        },
+        {
+          "turn": 6,
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "learner_said": "Para llevar, por favor.",
+          "learner_intent_en": "Say the order is to go",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_to_go",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_announce_total",
+          "npc_reply_text": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "latency_s": 0.343
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor.",
+          "learner_intent_en": "Pay by card for the order.",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_process_payment_and_handoff",
+          "npc_reply_text": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "latency_s": 0.341
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "learner_said": "Muchas gracias, ¡que tenga un buen día!",
+          "learner_intent_en": "Thank the barista and say goodbye",
+          "jev_status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "END",
+          "npc_reply_text": "[SCENE CLOSED CLEANLY]",
+          "latency_s": 0.323
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.017343,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.000472
+    },
+    {
+      "persona_id": "out_of_stock_and_extras",
+      "persona_name": "Out-of-Stock Complication + Counter Extras",
+      "opening_npc": {
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?"
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "confirmed",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "for_here",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "learner_said": "¡Buenos días! ¿Qué me recomienda hoy?",
+          "learner_intent_en": "Greet the barista and ask for a recommendation",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_confirm_availability_and_reprompt",
+          "npc_reply_text": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "latency_s": 0.316
+        },
+        {
+          "turn": 2,
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "learner_said": "Me da un café con leche y un croissant, por favor.",
+          "learner_intent_en": "Order a coffee with milk and a croissant",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.86,
+          "triggered_bundles": [
+            "lrn_add_pastry"
+          ],
+          "flags": [],
+          "npc_reply_beat": "npc_pastry_out_of_stock_offer_alt",
+          "npc_reply_text": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+          "latency_s": 0.299
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+          "learner_said": "Ah, está bien. Entonces me da un pan de banano con chocolate, por favor.",
+          "learner_intent_en": "Accept out-of-stock alternative and order banana bread",
+          "jev_status": "ROUTED",
+          "picked": "lrn_resolve_out_of_stock",
+          "confidence": 0.98,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_size",
+          "npc_reply_text": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "latency_s": 0.326
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "learner_said": "Mediano, por favor.",
+          "learner_intent_en": "Choose medium size for the coffee",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_size",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_milk_type",
+          "npc_reply_text": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "latency_s": 0.292
+        },
+        {
+          "turn": 5,
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "learner_said": "Con leche de avena, por favor.",
+          "learner_intent_en": "Choose oat milk for the coffee",
+          "jev_status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_for_here_or_to_go",
+          "npc_reply_text": "¿Es para tomar aquí o para llevar?",
+          "latency_s": 0.35
+        },
+        {
+          "turn": 6,
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "learner_said": "Para tomar aquí, por favor.",
+          "learner_intent_en": "Say the order is for here",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_for_here",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_announce_total",
+          "npc_reply_text": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "latency_s": 0.334
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor. ¿Y me puede dar unas servilletas?",
+          "learner_intent_en": "Pay by card and ask for some napkins",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 0.98,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "npc_process_payment_and_handoff",
+          "npc_reply_text": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "latency_s": 0.302
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "learner_said": "¡Muchas gracias! Que tenga un buen día.",
+          "learner_intent_en": "Thank the barista and say goodbye politely",
+          "jev_status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "flags": [],
+          "npc_reply_beat": "END",
+          "npc_reply_text": "[SCENE CLOSED CLEANLY]",
+          "latency_s": 0.306
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.019287,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.000471
+    }
+  ],
+  "phase1_blind_probes": {
+    "probes": [
+      {
+        "npc_beat_id": "npc_greet_and_prompt_order",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Buenos días. Un café con leche, por favor.",
+        "intent_en": "Place a standard initial drink order",
+        "picked": "lrn_order_drink",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_size] Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_greet_and_prompt_order",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Hola, ¿tienen leche de avena?",
+        "intent_en": "Ask about milk availability before ordering",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.49,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_greet_and_prompt_order",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Un momento, por favor, todavía estoy mirando el menú.",
+        "intent_en": "Ask for a moment to decide",
+        "picked": "none_fit",
+        "confidence": 0.99,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_greet_and_prompt_order",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Perdón, ¿qué me recomienda?",
+        "intent_en": "Ask the barista for a recommendation",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_availability_and_reprompt",
+        "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "learner_said": "Quiero un latte con leche de almendra y un croissant.",
+        "intent_en": "Order a drink with plant milk and a pastry",
+        "picked": "lrn_order_drink",
+        "confidence": 0.89,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_size] Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_availability_and_reprompt",
+        "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "learner_said": "¿Qué pastelería tienen hoy?",
+        "intent_en": "Ask for specific pastry options",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_availability_and_reprompt",
+        "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "learner_said": "Solo un té verde, gracias.",
+        "intent_en": "Order a simple drink without milk or pastry",
+        "picked": "lrn_order_drink",
+        "confidence": 0.95,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_size] Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_availability_and_reprompt",
+        "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "learner_said": "¿El pan de banano tiene nueces?",
+        "intent_en": "Ask about ingredients/allergens in a pastry",
+        "picked": "none_fit",
+        "confidence": 0.71,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_size",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "Mediano, por favor.",
+        "intent_en": "Select medium size",
+        "picked": "lrn_specify_size",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_milk_type] ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_size",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "¿Cuánto cuesta el grande?",
+        "intent_en": "Ask for the price of the large size",
+        "picked": "none_fit",
+        "confidence": 0.87,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_size",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "El más pequeño, por favor. Y con poco hielo.",
+        "intent_en": "Select small size and add a preparation modifier",
+        "picked": "lrn_specify_size",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_milk_type] ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_size",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "¿Cuál es la diferencia entre el mediano y el grande?",
+        "intent_en": "Ask for clarification on drink sizes",
+        "picked": "none_fit",
+        "confidence": 0.56,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_milk_type",
+        "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "learner_said": "De avena, por favor.",
+        "intent_en": "Select oat milk",
+        "picked": "lrn_specify_milk",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_pastry_out_of_stock_offer_alt] Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_milk_type",
+        "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "learner_said": "¿La leche de almendra tiene azúcar?",
+        "intent_en": "Ask if the almond milk is sweetened",
+        "picked": "lrn_specify_milk",
+        "confidence": 0.78,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_pastry_out_of_stock_offer_alt] Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_milk_type",
+        "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "learner_said": "Sin leche, solo negro.",
+        "intent_en": "Clarify that no milk is wanted",
+        "picked": "lrn_specify_milk",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_pastry_out_of_stock_offer_alt] Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_milk_type",
+        "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "learner_said": "¿Cobra extra por la leche de avena?",
+        "intent_en": "Ask if there is an upcharge for oat milk",
+        "picked": "none_fit",
+        "confidence": 0.58,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "No, eso es todo, gracias.",
+        "intent_en": "Decline additional items and finish ordering",
+        "picked": "lrn_decline_more_items",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_for_here_or_to_go] ¿Es para tomar aquí o para llevar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "Sí, quiero un croissant de mantequilla.",
+        "intent_en": "Add a pastry to the order",
+        "picked": "lrn_add_pastry",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_pastry_out_of_stock_offer_alt] Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "¿Tienen agua gratis?",
+        "intent_en": "Ask for a free cup of water",
+        "picked": "none_fit",
+        "confidence": 0.94,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "¿Cuánto es en total hasta ahora?",
+        "intent_en": "Check the current total before deciding",
+        "picked": "lrn_ask_total_price",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_announce_total] Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_pastry_out_of_stock_offer_alt",
+        "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "learner_said": "Bueno, dame el pan de banano con chocolate.",
+        "intent_en": "Accept one of the offered alternatives",
+        "picked": "lrn_resolve_out_of_stock",
+        "confidence": 0.94,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_for_here_or_to_go] ¿Es para tomar aquí o para llevar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_pastry_out_of_stock_offer_alt",
+        "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "learner_said": "No, gracias, entonces solo el café.",
+        "intent_en": "Decline alternatives and stick with the drink",
+        "picked": "lrn_decline_more_items",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_for_here_or_to_go] ¿Es para tomar aquí o para llevar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_pastry_out_of_stock_offer_alt",
+        "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "learner_said": "¿La empanada de queso está caliente?",
+        "intent_en": "Ask about the temperature of the alternative",
+        "picked": "none_fit",
+        "confidence": 0.6,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_pastry_out_of_stock_offer_alt",
+        "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "learner_said": "Mmm, ¿no tiene nada sin gluten?",
+        "intent_en": "Ask for a gluten-free alternative",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.5,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_for_here_or_to_go",
+        "barista_said": "¿Es para tomar aquí o para llevar?",
+        "learner_said": "Para llevar, por favor.",
+        "intent_en": "Request order to go",
+        "picked": "lrn_choose_to_go",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_announce_total] Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_for_here_or_to_go",
+        "barista_said": "¿Es para tomar aquí o para llevar?",
+        "learner_said": "Para tomar aquí.",
+        "intent_en": "Request order for here",
+        "picked": "lrn_choose_for_here",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_announce_total] Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_for_here_or_to_go",
+        "barista_said": "¿Es para tomar aquí o para llevar?",
+        "learner_said": "Para tomar aquí, ¿tienen wifi?",
+        "intent_en": "Select for here and ask about Wi-Fi",
+        "picked": "none_fit",
+        "confidence": 0.62,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_for_here_or_to_go",
+        "barista_said": "¿Es para tomar aquí o para llevar?",
+        "learner_said": "Para llevar, pero ¿me puede dar una servilleta?",
+        "intent_en": "Select to go and ask for a napkin",
+        "picked": "lrn_choose_to_go",
+        "confidence": 0.8,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_announce_total] Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_announce_total",
+        "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "learner_said": "Con tarjeta, por favor.",
+        "intent_en": "Choose to pay by card",
+        "picked": "lrn_pay_by_card",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_process_payment_and_handoff] Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_announce_total",
+        "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "learner_said": "En efectivo. Aquí tiene diez dólares.",
+        "intent_en": "Pay with cash and hand over a bill",
+        "picked": "lrn_pay_with_cash",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_process_payment_and_handoff] Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_announce_total",
+        "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "learner_said": "¿Aceptan Apple Pay?",
+        "intent_en": "Ask if contactless mobile payment is accepted",
+        "picked": "lrn_pay_by_card",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_process_payment_and_handoff] Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_announce_total",
+        "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+        "learner_said": "Perdón, ¿puedo agregar una botella de agua?",
+        "intent_en": "Make a last-minute addition to the order",
+        "picked": "none_fit",
+        "confidence": 0.83,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_process_payment_and_handoff",
+        "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "learner_said": "Muchas gracias, hasta luego.",
+        "intent_en": "Thank the barista politely",
+        "picked": "lrn_thank_and_say_goodbye",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[SCENE CLOSED CLEANLY]",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_process_payment_and_handoff",
+        "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "learner_said": "¿Me puede dar un recibo, por favor?",
+        "intent_en": "Ask for a receipt",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_process_payment_and_handoff",
+        "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "learner_said": "Disculpe, ¿dónde está el baño?",
+        "intent_en": "Ask for the restroom location",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_process_payment_and_handoff",
+        "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "learner_said": "¿Tienen azúcar y cucharas allí en la barra?",
+        "intent_en": "Ask where sugar and spoons are located",
+        "picked": "none_fit",
+        "confidence": 0.97,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      }
+    ],
+    "llm_cost_usd": 0.034054,
+    "jev_calls": 36,
+    "jev_cost_usd": 0.001608
+  },
+  "phase2_judge": {
+    "judgment": {
+      "overall_assessment": "The current 13-learner-beat café scene handles linear 'happy-path' coffee-plus-milk transactions smoothly, but breaks down severely when A1-A2 learners ask natural side-questions, order food without a drink, or order non-milk beverages. Three systemic failure modes dominate: (1) missing non-advancing side-beats for everyday counter interactions (item prices, asking to speak slower, needing a moment to decide, receipts, restroom/Wi-Fi, and condiments), (2) dangerous or jarring silent misroutes where ingredient/allergen questions ('¿La leche de almendra tiene azúcar?', '¿tienen comida sin gluten?') and payment inquiries ('¿Aceptan Apple Pay?') prematurely advance the transaction without answering the learner, and (3) rigid blackboard preconditions (`drink_ordered: true` gating the entire scene and mandatory `milk_decided` prompts even for green tea) that cause infinite loops for pastry-only orders.",
+      "silent_misroutes": [
+        {
+          "source": "dietary_customizer turn 3",
+          "learner_said": "Perdón, ¿tienen comida sin gluten?",
+          "routed_to": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.76,
+          "barista_reply": "[npc_ask_anything_else] Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "why_broken": "The learner asked an explicit dietary/allergen question about gluten-free food after ordering a drink. Because `lrn_ask_availability_or_recommendation` failed its `drink_ordered: false` precondition, the runtime ignored the question completely and replied 'Perfect, noted. Would you like anything else?'"
+        },
+        {
+          "source": "pastry_only_and_mind_changer turn 4",
+          "learner_said": "Un croissant, por favor. ¿Puedo pagar en efectivo?",
+          "routed_to": "lrn_add_pastry",
+          "confidence": 0.71,
+          "barista_reply": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "why_broken": "The learner clearly ordered a croissant and asked to pay in cash, but because `drink_ordered` was still false and `pastry_status` was already `'requested'`, the barista ignored both the order and the cash question and asked what they would like to order."
+        },
+        {
+          "source": "pastry_only_and_mind_changer turn 5",
+          "learner_said": "Deme un croissant, por favor. Solo eso.",
+          "routed_to": "lrn_add_pastry",
+          "confidence": 0.76,
+          "barista_reply": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "why_broken": "Repeated deadlock: Jev routed with 0.76 confidence to `lrn_add_pastry`, failed the `pastry_status: 'none'` precondition, and played the generic availability reprompt again, driving the learner to abandon the café on turn 6."
+        },
+        {
+          "source": "practical_commuter turn 2",
+          "learner_said": "Con leche de avena, por favor. ¿Dónde espero?",
+          "routed_to": "lrn_specify_milk",
+          "confidence": 0.94,
+          "barista_reply": "[npc_announce_total] Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "why_broken": "Jev captured the milk choice at 0.94 confidence and jumped straight to announcing the total (because `order_complete` had already been set prematurely in turn 1), completely ignoring the customer's question about where to wait."
+        },
+        {
+          "source": "non_coffee_and_second_item turn 2",
+          "learner_said": "Mediano, por favor. Ah, perdón, mejor grande.",
+          "routed_to": "lrn_specify_size",
+          "confidence": 0.89,
+          "barista_reply": "[npc_ask_milk_type] ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "why_broken": "The customer ordered a green tea (`té verde`) in turn 1; routing size cleanly triggered `npc_ask_milk_type`, awkwardly asking what kind of milk they want in their green tea."
+        },
+        {
+          "source": "non_coffee_and_second_item turn 5",
+          "learner_said": "Una botella de agua, por favor.",
+          "routed_to": "lrn_order_drink",
+          "confidence": 0.8,
+          "barista_reply": "[npc_ask_for_here_or_to_go] ¿Es para tomar aquí o para llevar?",
+          "why_broken": "In response to 'Would you like anything else to eat or drink?', the learner added a bottle of water. Jev routed to `lrn_order_drink` (failing `drink_ordered: false`), so the barista neither acknowledged the water nor updated the order before asking for-here or to-go."
+        },
+        {
+          "source": "out_of_stock_and_extras turn 1 (and probe 4)",
+          "learner_said": "¡Buenos días! ¿Qué me recomienda hoy?",
+          "routed_to": "lrn_ask_availability_or_recommendation",
+          "confidence": 1.0,
+          "barista_reply": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "why_broken": "Answering an open WH-question ('What do you recommend today?') with '¡Sí, claro!' ('Yes, of course!') and listing plant milks instead of recommending a concrete drink or pastry is pragmatically unnatural."
+        },
+        {
+          "source": "out_of_stock_and_extras turn 7 (and probe 28)",
+          "learner_said": "Con tarjeta, por favor. ¿Y me puede dar unas servilletas?",
+          "routed_to": "lrn_pay_by_card",
+          "confidence": 0.98,
+          "barista_reply": "[npc_process_payment_and_handoff] Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "why_broken": "The transaction advanced cleanly on the card payment, but the barista completely ignored the polite request for napkins (same issue in probe 28 when paired with `lrn_choose_to_go` at 0.80 confidence)."
+        },
+        {
+          "source": "dietary_customizer turn 4",
+          "learner_said": "No, gracias, eso es todo. ¿Cuánto es, por favor?",
+          "routed_to": "lrn_ask_total_price",
+          "confidence": 0.88,
+          "barista_reply": "[npc_ask_for_here_or_to_go] ¿Es para tomar aquí o para llevar?",
+          "why_broken": "Although Jev routed to `lrn_ask_total_price`, `npc_ask_for_here_or_to_go` took priority over `npc_announce_total` because `dining_mode` was still `'undecided'`, leaving the customer's direct price question unanswered."
+        },
+        {
+          "source": "probe 6 (npc_confirm_availability_and_reprompt)",
+          "learner_said": "¿Qué pastelería tienen hoy?",
+          "routed_to": "lrn_ask_availability_or_recommendation",
+          "confidence": 1.0,
+          "barista_reply": "[npc_confirm_availability_and_reprompt] ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "why_broken": "After the barista just said 'Tenemos leches vegetales y pastelería recién horneada', the learner asked specifically which pastries they have today, and the barista repeated the exact same generic sentence verbatim without naming a single pastry."
+        },
+        {
+          "source": "probe 14 (npc_ask_milk_type)",
+          "learner_said": "¿La leche de almendra tiene azúcar?",
+          "routed_to": "lrn_specify_milk",
+          "confidence": 0.78,
+          "barista_reply": "[npc_pastry_out_of_stock_offer_alt] Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+          "why_broken": "Critical dietary/pragmatic misroute: the learner asked whether the almond milk contains sugar, not to select it. Jev falsely committed `milk_decided: true`, never answered the sugar question, and abruptly apologized for a sold-out pastry."
+        },
+        {
+          "source": "probe 31 (npc_announce_total)",
+          "learner_said": "¿Aceptan Apple Pay?",
+          "routed_to": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "barista_reply": "[npc_process_payment_and_handoff] Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "why_broken": "The learner only asked if Apple Pay is accepted, yet `lrn_pay_by_card` fired `npc_process_payment_and_handoff` ('Done, the payment went through!') before the customer ever tapped or paid."
+        }
+      ],
+      "state_machine_bugs": [
+        {
+          "bug_id": "pastry_only_order_deadlock",
+          "evidence": "pastry_only_and_mind_changer turns 1-6: learner orders 'Quiero un croissant para llevar, por favor' and gets trapped in an infinite loop of `npc_confirm_availability_and_reprompt` until giving up.",
+          "root_cause": "Every downstream NPC progression beat (`npc_pastry_out_of_stock_offer_alt`, `npc_ask_for_here_or_to_go`, `npc_announce_total`) hard-requires `drink_ordered: true`, while `npc_confirm_availability_and_reprompt` remains eligible whenever `drink_ordered: false`. Additionally, `lrn_add_pastry` sets `pastry_status: 'requested'` on turn 1, blocking re-entry on turns 2-5 (`pastry_status: 'none'`).",
+          "recommended_fix": "Introduce an `item_ordered: true` slot (or allow `pastry_status != 'none'` to satisfy order progression without `drink_ordered: true`), and remove `drink_ordered: true` from `npc_pastry_out_of_stock_offer_alt`, `npc_ask_for_here_or_to_go`, `npc_announce_total`, `lrn_decline_more_items`, and payment beats."
+        },
+        {
+          "bug_id": "precondition_mismatch_silent_state_drop",
+          "evidence": "dietary_customizer turn 3 (`lrn_ask_availability_or_recommendation` matched with `drink_ordered: true`) and non_coffee_and_second_item turn 5 (`lrn_order_drink` matched with `drink_ordered: true`).",
+          "root_cause": "Jev classifies against the scene's beat list without filtering out beats whose preconditions are already invalidated, and when a `PRECONDITION_MISMATCH` occurs, the runtime drops the learner's intent and fires whatever NPC beat currently matches blackboard state.",
+          "recommended_fix": "Convert side-inquiries (`lrn_ask_item_availability`, `lrn_ask_menu_options_or_recommendation`) into true `non_advancing_side_beat`s without `drink_ordered: false` locks, and add a dedicated `lrn_add_extra_drink_or_water` beat for post-initial-order beverage additions."
+        },
+        {
+          "bug_id": "forced_milk_question_on_non_milk_drinks",
+          "evidence": "non_coffee_and_second_item turns 1-2: ordering 'un té verde' sets `drink_ordered: true` with `milk_decided: false`, forcing `npc_ask_milk_type`.",
+          "root_cause": "`lrn_order_drink` treats espresso/milk drinks and plain teas/americanos/water identically, leaving `milk_decided: false` for all beverages.",
+          "recommended_fix": "Split initial ordering or add `lrn_order_non_milk_drink` (covering plain tea, black coffee/americano, juice, bottled water) that sets both `drink_ordered: true` and `milk_decided: true` so the barista skips asking milk type."
+        },
+        {
+          "bug_id": "premature_order_complete_on_dining_mode_bundle",
+          "evidence": "practical_commuter turns 1-2: bundling `lrn_choose_to_go` on turn 1 sets `order_complete: true` immediately, skipping `npc_ask_anything_else` on turn 2 and jumping straight to `npc_announce_total`.",
+          "root_cause": "`lrn_choose_for_here` and `lrn_choose_to_go` mutate `order_complete: true` as a side effect, conflating dining mode with finishing item selection.",
+          "recommended_fix": "Remove `order_complete: true` from `lrn_choose_for_here` and `lrn_choose_to_go` when bundled before `npc_ask_anything_else`, or gate `npc_ask_for_here_or_to_go` on `order_complete: true` so item selection finishes before dining mode and total announcement."
+        },
+        {
+          "bug_id": "stateless_availability_loop_and_wh_mismatch",
+          "evidence": "Probe 6 ('¿Qué pastelería tienen hoy?' after `npc_confirm_availability_and_reprompt`) repeats the exact same generic NPC line; out_of_stock_and_extras turn 1 answers '¿Qué me recomienda hoy?' with '¡Sí, claro!'.",
+          "root_cause": "`lrn_ask_availability_or_recommendation` conflates yes/no availability checks with open WH-questions about menu items/recommendations, and `npc_confirm_availability_and_reprompt` neither names specific items nor updates state.",
+          "recommended_fix": "Split yes/no item availability (`lrn_ask_item_availability`) from menu/recommendation WH-questions (`lrn_ask_menu_options_or_recommendation`) and have the NPC response name concrete items on the counter (croissant, pan de banano con chocolate, empanada de queso, café con leche)."
+        }
+      ],
+      "triaged_proposals": [
+        {
+          "proposal_id": "prop_01_ask_item_or_upcharge_price",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_item_or_modifier_price",
+          "interaction_title": "Menu Browsing & Side Inquiries",
+          "intent_label": "Ask the price of a specific menu item, drink size, or milk/modifier upcharge before paying (NOT asking the final total for the whole order)",
+          "preconditions": {
+            "greeted": true,
+            "paid": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "El café pequeño cuesta tres dólares, el mediano tres cincuenta y el grande cuatro; las leches vegetales cuestan cincuenta centavos extra.",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Hola, buenos días. Un momento, por favor. ¿Cuánto cuesta un capuchino?"
+            },
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Perdón, ¿cuánto cuesta el capuchino?"
+            },
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "¿Cuánto cuesta el grande?"
+            },
+            {
+              "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+              "learner_said": "¿Cobra extra por la leche de avena?"
+            }
+          ],
+          "rationale": "Unit-price and upcharge questions were the #1 blocker for `hesitant_beginner` and failed probes 10 and 16. Drawing a sharp boundary between single-item/modifier pricing (`lrn_ask_item_or_modifier_price`) and final checkout total (`lrn_ask_total_price`) prevents Jev confusion."
+        },
+        {
+          "proposal_id": "prop_02_ask_repeat_or_speak_slowly",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_repeat_or_speak_slowly",
+          "interaction_title": "Conversational Repair",
+          "intent_label": "Ask the barista to speak more slowly, repeat what they just said, or clarify a word they did not understand",
+          "preconditions": {
+            "greeted": true,
+            "closed": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Claro, perdón! Le hablo más despacio. ¿Qué le gustaría pedir o de qué tamaño prefiere su bebida?",
+          "evidence_utterances": [
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "Perdón, ¿puede hablar más despacio, por favor?"
+            }
+          ],
+          "rationale": "Essential survival repair move for A1-A2 learners; returning `FALLBACK_UNHANDLED` ('I didn't understand, can you repeat that?') when a beginner asks the barista to speak slower is deeply frustrating."
+        },
+        {
+          "proposal_id": "prop_03_ask_moment_to_decide",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_moment_to_decide",
+          "interaction_title": "Counter Greeting & Initial Order",
+          "intent_label": "Ask for a moment or a little time to look at the menu and decide before placing an order",
+          "preconditions": {
+            "greeted": true,
+            "order_complete": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Sí, claro, tómese su tiempo. Avíseme cuando esté listo para pedir.",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Un momento, por favor, todavía estoy mirando el menú."
+            }
+          ],
+          "rationale": "Hit 0.99 `none_fit` in probe 3 and is a high-frequency real-world café opener when learners need a beat to orient themselves."
+        },
+        {
+          "proposal_id": "prop_04_allergen_and_dietary_deflection",
+          "verdict": "SAFE_DEFLECTION",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_allergens_or_dietary_ingredients",
+          "interaction_title": "Dietary & Ingredient Inquiries",
+          "intent_label": "Ask whether food or drinks contain specific allergens or dietary ingredients such as gluten, nuts, dairy, or added sugar (NOT selecting a milk or ordering an item)",
+          "preconditions": {
+            "greeted": true,
+            "closed": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Nuestras leches de avena y almendra no tienen azúcar añadida, pero toda la pastelería se prepara en la misma cocina con gluten y nueces, así que por seguridad no podemos garantizar que sea libre de alérgenos.",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "¡Hola, buenos días! ¿Tienen algo sin gluten? También quiero un café helado con leche de avena, por favor."
+            },
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "Mediano, por favor. ¿Y tienen algún pan o pastel sin gluten?"
+            },
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "Perdón, ¿tienen comida sin gluten?"
+            },
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "¿El pan de banano tiene nueces?"
+            },
+            {
+              "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+              "learner_said": "¿La leche de almendra tiene azúcar?"
+            },
+            {
+              "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+              "learner_said": "Mmm, ¿no tiene nada sin gluten?"
+            }
+          ],
+          "rationale": "Currently, dietary/allergen questions either misroute to `lrn_specify_milk` (probe 14) or get ignored (`dietary_customizer` turns 1-3). A dedicated safe-deflection side-beat gives a truthful, allergy-safe response at any point in the order without falsely committing item choices."
+        },
+        {
+          "proposal_id": "prop_05_split_recommendations_from_yes_no_availability",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_menu_options_or_recommendation",
+          "interaction_title": "Menu Browsing & Side Inquiries",
+          "intent_label": "Ask an open question about what pastries, snacks, or drinks the café has today, or ask the barista what they recommend",
+          "preconditions": {
+            "greeted": true,
+            "order_complete": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Le recomiendo mucho nuestro café con leche de la casa, y para comer hoy nos queda pan de banano con chocolate y empanadas de queso recién horneadas.",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "¡Buenos días! ¿Qué me recomienda hoy?"
+            },
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Perdón, ¿qué me recomienda?"
+            },
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "¿Qué pastelería tienen hoy?"
+            }
+          ],
+          "rationale": "Separating open WH-menu/recommendation requests from yes/no item availability eliminates the unnatural '¡Sí, claro!' answer to '¿Qué me recomienda?' and stops probe 6 from looping a generic line that names zero pastries."
+        },
+        {
+          "proposal_id": "prop_06_narrow_yes_no_item_availability",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_availability_or_recommendation",
+          "interaction_title": "Counter Greeting & Initial Order",
+          "intent_label": "Ask a yes/no question about whether the café carries a specific drink, milk type, or free cup of water (excluding allergen/gluten/sugar questions and open recommendation requests)",
+          "preconditions": {
+            "greeted": true,
+            "order_complete": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Sí, claro! Contamos con leches vegetales, café, té y también le podemos dar un vaso de agua sin costo. ¿Qué le sirvo?",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Hola, ¿tienen leche de avena?"
+            },
+            {
+              "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "learner_said": "¿Tienen agua gratis?"
+            }
+          ],
+          "rationale": "Target beat `lrn_ask_availability_or_recommendation`: update `intent_label` to focus crisply on yes/no availability checks (fixing low 0.49 confidence on probe 2 and covering probe 19 '¿Tienen agua gratis?'), and relax `preconditions` from `drink_ordered: false` to `order_complete: false` so mid-order availability questions do not suffer `PRECONDITION_MISMATCH`."
+        },
+        {
+          "proposal_id": "prop_07_fix_pastry_only_and_dining_mode_schema",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_add_pastry",
+          "interaction_title": "Drink Details, Pastry Add-On & Stock Complication",
+          "intent_label": "Order or request a pastry, bakery item, or snack (either by itself as a food-only order or alongside a drink)",
+          "preconditions": {
+            "greeted": true,
+            "out_of_stock_resolved": false
+          },
+          "state_effects": {
+            "pastry_status": "requested"
+          },
+          "sample_npc_reply_es": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Buenos días. Quiero un croissant para llevar, por favor."
+            },
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "Solo un croissant para llevar, por favor. Nada más."
+            },
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "Deme un croissant, por favor. Solo eso."
+            }
+          ],
+          "rationale": "Schema & criteria fix for `lrn_add_pastry` and downstream NPC preconditions: (1) explicitly include food-only initial orders in `lrn_add_pastry`'s `intent_label`, (2) change its precondition from `pastry_status: 'none'` to `out_of_stock_resolved: false`, (3) replace `drink_ordered: true` on `npc_pastry_out_of_stock_offer_alt`, `npc_ask_for_here_or_to_go`, `npc_announce_total`, `lrn_decline_more_items`, and payment beats with an `item_ordered: true` slot set by BOTH `lrn_order_drink` and `lrn_add_pastry`, and (4) remove `order_complete: true` from `lrn_choose_to_go` / `lrn_choose_for_here` and require `order_complete: true` on `npc_ask_for_here_or_to_go`."
+        },
+        {
+          "proposal_id": "prop_08_order_non_milk_drink_and_water_addon",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_order_non_milk_drink_or_water",
+          "interaction_title": "Counter Greeting & Initial Order",
+          "intent_label": "Order a plain non-milk beverage such as herbal/green tea, black americano/espresso, juice, or a bottle/cup of water (either as the main drink or as an extra drink added to the order)",
+          "preconditions": {
+            "greeted": true,
+            "paid": false
+          },
+          "state_effects": {
+            "drink_ordered": true,
+            "milk_decided": true
+          },
+          "sample_npc_reply_es": "¡Con mucho gusto! Ya se lo agrego al pedido. ¿Le gustaría algo más?",
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+              "learner_said": "Hola, buenos días. ¿Me puede dar un té verde, por favor?"
+            },
+            {
+              "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "learner_said": "Sí, también quiero una botella de agua, por favor."
+            },
+            {
+              "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+              "learner_said": "Una botella de agua, por favor."
+            },
+            {
+              "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+              "learner_said": "Perdón, ¿puedo agregar una botella de agua?"
+            }
+          ],
+          "rationale": "Solves two live transcript bugs simultaneously: ordering green tea will automatically set `milk_decided: true` (preventing `npc_ask_milk_type` from asking what milk they want in green tea), and relaxing preconditions to `paid: false` allows adding bottled water mid-order (`non_coffee_and_second_item` turns 4-5) or at checkout (probe 32)."
+        },
+        {
+          "proposal_id": "prop_09_tighten_milk_and_size_criteria",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_specify_size",
+          "interaction_title": "Drink Details, Pastry Add-On & Stock Complication",
+          "intent_label": "State or change the chosen drink size (small, medium, or large), including when the customer repeats the drink name with the size (e.g., 'un capuchino mediano') — NOT asking size prices or size differences",
+          "preconditions": {
+            "greeted": true,
+            "size_decided": false
+          },
+          "state_effects": {
+            "size_decided": true
+          },
+          "sample_npc_reply_es": null,
+          "evidence_utterances": [
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "Un capuchino mediano, por favor."
+            },
+            {
+              "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+              "learner_said": "¿La leche de almendra tiene azúcar?"
+            }
+          ],
+          "rationale": "Target beats `lrn_specify_size` and `lrn_specify_milk`: updating `lrn_specify_size` to explicitly include noun phrases that repeat the already-ordered beverage ('Un capuchino mediano') fixes the 0.58 low-confidence drop in `hesitant_beginner` turn 5. Likewise, update `lrn_specify_milk`'s `intent_label` to 'Select a milk option for the drink (whole, skim, lactose-free, oat, almond) or state no milk/black — NOT asking whether a milk has sugar or costs extra' to block probe 14 misroutes."
+        },
+        {
+          "proposal_id": "prop_10_ask_payment_method_accepted",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_payment_method_accepted",
+          "interaction_title": "Payment & Polite Wrap-Up",
+          "intent_label": "Ask whether a specific payment method (Apple Pay, contactless, credit card, or cash) is accepted before actually paying",
+          "preconditions": {
+            "greeted": true,
+            "paid": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Sí, claro, aceptamos efectivo, tarjetas y pago sin contacto como Apple Pay. ¿Cómo prefiere pagar?",
+          "evidence_utterances": [
+            {
+              "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+              "learner_said": "¿Aceptan Apple Pay?"
+            },
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "Un croissant, por favor. ¿Puedo pagar en efectivo?"
+            }
+          ],
+          "rationale": "Prevents `lrn_pay_by_card` from prematurely completing payment (`paid: true`) when the learner only asks *if* Apple Pay is accepted (probe 31). Pair with tightening `lrn_pay_by_card` to 'Commit to paying now by card or contactless mobile wallet (NOT merely asking if Apple Pay or cards are accepted)'."
+        },
+        {
+          "proposal_id": "prop_11_ask_prep_or_size_details",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_prep_or_size_details",
+          "interaction_title": "Drink Details, Pastry Add-On & Stock Complication",
+          "intent_label": "Ask about preparation details such as whether a food item is served warm/hot or can be heated, or how big the drink sizes are",
+          "preconditions": {
+            "greeted": true,
+            "paid": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "El mediano es de doce onzas y el grande de dieciséis, y si pide algo de pastelería o empanada se lo podemos calentar con gusto.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+              "learner_said": "¿Cuál es la diferencia entre el mediano y el grande?"
+            },
+            {
+              "barista_said": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+              "learner_said": "¿La empanada de queso está caliente?"
+            }
+          ],
+          "rationale": "Both probe 12 and probe 23 failed as `none_fit` when learners asked natural clarifying questions before committing to a size or out-of-stock substitute."
+        },
+        {
+          "proposal_id": "prop_12_request_receipt",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_request_receipt",
+          "interaction_title": "Payment & Polite Wrap-Up",
+          "intent_label": "Ask for a printed receipt or proof of purchase",
+          "preconditions": {
+            "total_announced": true,
+            "closed": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Por supuesto! Aquí tiene su recibo.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+              "learner_said": "¿Me puede dar un recibo, por favor?"
+            }
+          ],
+          "rationale": "Probe 34 hit 1.00 `none_fit`; asking for a receipt right after paying is a textbook A1-A2 survival phrase with zero semantic overlap with other beats."
+        },
+        {
+          "proposal_id": "prop_13_request_napkins_or_condiments",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_request_napkins_or_condiments",
+          "interaction_title": "Payment & Polite Wrap-Up",
+          "intent_label": "Ask for napkins, utensils, straws, or where sugar/sweetener and stirrers are located",
+          "preconditions": {
+            "greeted": true,
+            "closed": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Claro que sí! Aquí tiene servilletas, y al final de la barra encuentra azúcar, endulzante y cucharas.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+              "learner_said": "Con tarjeta, por favor. ¿Y me puede dar unas servilletas?"
+            },
+            {
+              "barista_said": "¿Es para tomar aquí o para llevar?",
+              "learner_said": "Para llevar, pero ¿me puede dar una servilleta?"
+            },
+            {
+              "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+              "learner_said": "¿Tienen azúcar y cucharas allí en la barra?"
+            }
+          ],
+          "rationale": "Covers standalone condiment/utensil questions (probe 36, 0.97 `none_fit`) and gives Jev a clean side-beat target for napkin requests (`out_of_stock_and_extras` turn 7, probe 28)."
+        },
+        {
+          "proposal_id": "prop_14_ask_cafe_amenities_or_pickup",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_amenities_or_pickup_spot",
+          "interaction_title": "For Here vs. To Go & Checking the Total",
+          "intent_label": "Ask about café facilities and logistics: where the restroom is, whether there is Wi-Fi/the Wi-Fi password, or where to wait to pick up the order",
+          "preconditions": {
+            "greeted": true,
+            "closed": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Sí tenemos wifi gratis, la clave está en el mostrador; el baño queda al fondo a la derecha y su pedido sale al final de la barra.",
+          "evidence_utterances": [
+            {
+              "barista_said": "¿Es para tomar aquí o para llevar?",
+              "learner_said": "Para tomar aquí, ¿tienen wifi?"
+            },
+            {
+              "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+              "learner_said": "Disculpe, ¿dónde está el baño?"
+            },
+            {
+              "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+              "learner_said": "Con leche de avena, por favor. ¿Dónde espero?"
+            }
+          ],
+          "rationale": "Restroom and Wi-Fi questions are classic A1 café roleplay moves that hit 1.00 and 0.62 `none_fit` in probes 35 and 27 (and pickup location in `practical_commuter` turn 2). Note: if desired, restroom/Wi-Fi (`lrn_ask_restroom_or_wifi`) and pickup spot (`lrn_ask_where_to_wait`) can even be split into two micro side-beats for tailored one-clause answers."
+        },
+        {
+          "proposal_id": "prop_15_reject_frustrated_walkout_beat",
+          "verdict": "REJECT",
+          "priority": "low",
+          "beat_type": "n/a",
+          "proposed_beat_id": null,
+          "interaction_title": "Counter Greeting & Initial Order",
+          "intent_label": "Complain that the barista does not understand and walk out of the café without ordering",
+          "preconditions": {},
+          "state_effects": {},
+          "sample_npc_reply_es": null,
+          "evidence_utterances": [
+            {
+              "barista_said": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+              "learner_said": "Disculpe, creo que no me entiende. Mejor me voy, gracias."
+            }
+          ],
+          "rationale": "This utterance in `pastry_only_and_mind_changer` turn 6 was purely an artifact of the `pastry_only_order_deadlock` state-machine bug. Adding a premature 'walk out mid-scene' closing beat would risk colliding with `lrn_decline_more_items` or `lrn_thank_and_say_goodbye` and short-circuiting the curriculum goal; fixing the pastry-only deadlock eliminates the trigger."
+        }
+      ]
+    },
+    "elapsed_s": 167.5,
+    "usage": {
+      "prompt_tokens": 18196,
+      "completion_tokens": 15912,
+      "total_tokens": 34108,
+      "cost": 0.19355688
+    }
+  },
+  "phase3_shadow_verification": {
+    "baseline_node_count": 13,
+    "shadow_node_count": 24,
+    "added_beats": [
+      "lrn_ask_item_or_modifier_price",
+      "lrn_ask_repeat_or_speak_slowly",
+      "lrn_ask_moment_to_decide",
+      "lrn_ask_allergens_or_dietary_ingredients",
+      "lrn_ask_menu_options_or_recommendation",
+      "lrn_order_non_milk_drink_or_water",
+      "lrn_ask_payment_method_accepted",
+      "lrn_ask_prep_or_size_details",
+      "lrn_request_receipt",
+      "lrn_request_napkins_or_condiments",
+      "lrn_ask_amenities_or_pickup_spot"
+    ],
+    "modified_beats": [
+      "lrn_ask_availability_or_recommendation",
+      "lrn_add_pastry",
+      "lrn_specify_size"
+    ],
+    "original_regression": {
+      "passed": 25,
+      "total": 26,
+      "pct": 96.2,
+      "failures": [
+        {
+          "expected": "lrn_ask_availability_or_recommendation",
+          "learner_said": "Hola, ¿tienen algo dulce para comer hoy?",
+          "picked": "lrn_ask_menu_options_or_recommendation",
+          "confidence": 0.94,
+          "ok": false
+        }
+      ]
+    },
+    "gap_closure": {
+      "closed": 30,
+      "total": 37,
+      "pct": 81.1,
+      "results": [
+        {
+          "expected": "lrn_ask_item_or_modifier_price",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Hola, buenos días. Un momento, por favor. ¿Cuánto cuesta un capuchino?",
+          "picked": "lrn_ask_item_or_modifier_price",
+          "confidence": 0.97,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_item_or_modifier_price",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Perdón, ¿cuánto cuesta el capuchino?",
+          "picked": "lrn_ask_item_or_modifier_price",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_item_or_modifier_price",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Cuánto cuesta el grande?",
+          "picked": "lrn_ask_item_or_modifier_price",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_item_or_modifier_price",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Cobra extra por la leche de avena?",
+          "picked": "lrn_ask_item_or_modifier_price",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_repeat_or_speak_slowly",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Perdón, ¿puede hablar más despacio, por favor?",
+          "picked": "lrn_ask_repeat_or_speak_slowly",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_moment_to_decide",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Un momento, por favor, todavía estoy mirando el menú.",
+          "picked": "lrn_ask_moment_to_decide",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "¡Hola, buenos días! ¿Tienen algo sin gluten? También quiero un café helado con leche de avena, por favor.",
+          "picked": "lrn_order_drink",
+          "confidence": 0.62,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "Mediano, por favor. ¿Y tienen algún pan o pastel sin gluten?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 0.6,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "Perdón, ¿tienen comida sin gluten?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "¿El pan de banano tiene nueces?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "¿La leche de almendra tiene azúcar?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_allergens_or_dietary_ingredients",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "Mmm, ¿no tiene nada sin gluten?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_menu_options_or_recommendation",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¡Buenos días! ¿Qué me recomienda hoy?",
+          "picked": "lrn_ask_menu_options_or_recommendation",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_menu_options_or_recommendation",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Perdón, ¿qué me recomienda?",
+          "picked": "lrn_ask_menu_options_or_recommendation",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_menu_options_or_recommendation",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Qué pastelería tienen hoy?",
+          "picked": "lrn_ask_menu_options_or_recommendation",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_availability_or_recommendation",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Hola, ¿tienen leche de avena?",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.93,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_availability_or_recommendation",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "¿Tienen agua gratis?",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.99,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_add_pastry",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Buenos días. Quiero un croissant para llevar, por favor.",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.92,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_add_pastry",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Solo un croissant para llevar, por favor. Nada más.",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.85,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_add_pastry",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Deme un croissant, por favor. Solo eso.",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.97,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_order_non_milk_drink_or_water",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Hola, buenos días. ¿Me puede dar un té verde, por favor?",
+          "picked": "lrn_order_non_milk_drink_or_water",
+          "confidence": 0.96,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_order_non_milk_drink_or_water",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Sí, también quiero una botella de agua, por favor.",
+          "picked": "lrn_order_non_milk_drink_or_water",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_order_non_milk_drink_or_water",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Una botella de agua, por favor.",
+          "picked": "lrn_order_non_milk_drink_or_water",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_order_non_milk_drink_or_water",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Perdón, ¿puedo agregar una botella de agua?",
+          "picked": "lrn_order_non_milk_drink_or_water",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_specify_size",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Un capuchino mediano, por favor.",
+          "picked": "lrn_specify_size",
+          "confidence": 0.88,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_specify_size",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "¿La leche de almendra tiene azúcar?",
+          "picked": "lrn_ask_allergens_or_dietary_ingredients",
+          "confidence": 1.0,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_ask_payment_method_accepted",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Aceptan Apple Pay?",
+          "picked": "lrn_ask_payment_method_accepted",
+          "confidence": 0.97,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_payment_method_accepted",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Un croissant, por favor. ¿Puedo pagar en efectivo?",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.51,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_ask_prep_or_size_details",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Cuál es la diferencia entre el mediano y el grande?",
+          "picked": "lrn_ask_prep_or_size_details",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_prep_or_size_details",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿La empanada de queso está caliente?",
+          "picked": "lrn_ask_prep_or_size_details",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_request_receipt",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Me puede dar un recibo, por favor?",
+          "picked": "lrn_request_receipt",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_request_napkins_or_condiments",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Con tarjeta, por favor. ¿Y me puede dar unas servilletas?",
+          "picked": "lrn_pay_by_card",
+          "confidence": 0.92,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_request_napkins_or_condiments",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Para llevar, pero ¿me puede dar una servilleta?",
+          "picked": "lrn_choose_to_go",
+          "confidence": 0.52,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_request_napkins_or_condiments",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Tienen azúcar y cucharas allí en la barra?",
+          "picked": "lrn_request_napkins_or_condiments",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_amenities_or_pickup_spot",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Para tomar aquí, ¿tienen wifi?",
+          "picked": "lrn_ask_amenities_or_pickup_spot",
+          "confidence": 0.79,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_amenities_or_pickup_spot",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Disculpe, ¿dónde está el baño?",
+          "picked": "lrn_ask_amenities_or_pickup_spot",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_amenities_or_pickup_spot",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Con leche de avena, por favor. ¿Dónde espero?",
+          "picked": "lrn_specify_milk",
+          "confidence": 0.72,
+          "closed_cleanly": false
+        }
+      ]
+    },
+    "off_tree_controls": {
+      "passed": 3,
+      "total": 3,
+      "results": [
+        {
+          "learner_said": "¿A qué hora sale el tren al aeropuerto?",
+          "picked": "none_fit",
+          "confidence": 0.99,
+          "ok": true
+        },
+        {
+          "learner_said": "Mi perro se llama Max y tiene tres años.",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "ok": true
+        },
+        {
+          "learner_said": "¿Me puede recomendar un buen hotel barato cerca de aquí?",
+          "picked": "none_fit",
+          "confidence": 0.88,
+          "ok": true
+        }
+      ]
+    },
+    "jev_calls": 66,
+    "jev_median_ms": 353.0,
+    "jev_cost_usd": 0.004611
+  }
+}

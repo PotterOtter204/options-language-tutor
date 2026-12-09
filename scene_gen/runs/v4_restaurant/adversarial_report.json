@@ -1,0 +1,1911 @@
+{
+  "scene_file": "scene_gen/runs/v4_restaurant/scene_complete.json",
+  "models": {
+    "red_teamer": "google/gemini-4-hydrogen",
+    "judge": "google/gemini-4-carbon",
+    "router": "typesafe/jev-1.13"
+  },
+  "elapsed_s": 184.67,
+  "total_cost_usd": 0.30479,
+  "phase1_persona_runs": [
+    {
+      "persona_id": "hesitant_a1_beginner",
+      "persona_name": "Hesitant A1 Beginner",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "walk_in",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": false,
+        "drink_ordered": true,
+        "main_ordered": true,
+        "order_started": true,
+        "side_choice": "chosen",
+        "item_unavailable_flagged": true,
+        "order_complete": true,
+        "bill_requested": false,
+        "bill_presented": false,
+        "payment_method": "undecided",
+        "paid": false,
+        "farewell_done": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "Hola, buenas tardes. Para una persona, por favor.",
+          "learner_intent_en": "Greet the waiter and ask for a table for one",
+          "jev_status": "ROUTED",
+          "picked": "lrn_request_table_walkin",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.341
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Adentro, por favor. Gracias.",
+          "learner_intent_en": "Choose to sit inside the restaurant",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.409
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Un agua, por favor. Necesito un momento para leer el menú.",
+          "learner_intent_en": "Order water and ask for a moment to read the menu",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.94,
+          "triggered_bundles": [],
+          "triggered_sides": [
+            "lrn_ask_moment_to_decide"
+          ],
+          "flags": [
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_moment_to_decide)"
+          ],
+          "npc_reply_beat": "npc_reply_moment_to_decide+npc_confirm_drink_prompt_food",
+          "npc_reply_text": "Claro, tómese su tiempo, no hay ninguna prisa. Me avisa cuando esté listo. Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "latency_s": 0.321
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Claro, tómese su tiempo, no hay ninguna prisa. Me avisa cuando esté listo. Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "Disculpe, ¿puede hablar más despacio? ¿Cuánto cuesta el pollo con arroz?",
+          "learner_intent_en": "Ask the waiter to speak slower and ask the price of chicken with rice",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_repeat_or_speak_slowly",
+          "confidence": 0.56,
+          "triggered_bundles": [
+            "lrn_order_main_dish"
+          ],
+          "triggered_sides": [
+            "lrn_ask_item_price_or_details"
+          ],
+          "flags": [
+            "COMPOUND_CONF_RESCUED(choice=0.56,noul=0.97)",
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_repeat_or_speak_slowly)"
+          ],
+          "npc_reply_beat": "npc_reply_repeat_or_speak_slowly+npc_item_unavailable_offer_alt",
+          "npc_reply_text": "Claro que sí, no se preocupe. Le hablo más despacio; dígame cuando esté listo. Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "latency_s": 0.327
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Claro que sí, no se preocupe. Le hablo más despacio; dígame cuando esté listo. Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "learner_said": "Ah, está bien. Entonces quiero la pasta de la casa, por favor.",
+          "learner_intent_en": "Order the house pasta after the chicken ran out",
+          "jev_status": "ROUTED",
+          "picked": "lrn_switch_alternative_dish",
+          "confidence": 0.98,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_order_main_dish'])"
+          ],
+          "npc_reply_beat": "npc_ask_side_choice",
+          "npc_reply_text": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "latency_s": 0.315
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "learner_said": "Con ensalada, por favor. Gracias.",
+          "learner_intent_en": "Choose salad as the side dish",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_side",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "latency_s": 0.464
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "learner_said": "No, nada más. Muchas gracias.",
+          "learner_intent_en": "Politely decline ordering anything else and thank the waiter",
+          "jev_status": "ROUTED",
+          "picked": "lrn_confirm_nothing_else",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_serve_and_check_in",
+          "npc_reply_text": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+          "latency_s": 0.337
+        }
+      ],
+      "llm_calls": 7,
+      "llm_cost_usd": 0.015992,
+      "jev_calls": 7,
+      "jev_cost_usd": 0.000593
+    },
+    {
+      "persona_id": "dietary_customizer",
+      "persona_name": "Dietary / Preference Customizer",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "walk_in",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": false,
+        "drink_ordered": true,
+        "main_ordered": true,
+        "order_started": true,
+        "side_choice": "chosen",
+        "item_unavailable_flagged": true,
+        "order_complete": true,
+        "bill_requested": false,
+        "bill_presented": false,
+        "payment_method": "undecided",
+        "paid": false,
+        "farewell_done": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "Hola, buenas tardes. Una mesa para dos, por favor.",
+          "learner_intent_en": "Greet the host and ask for a table for two",
+          "jev_status": "ROUTED",
+          "picked": "lrn_request_table_walkin",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.31
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera en la terraza, por favor.",
+          "learner_intent_en": "Choose to sit outside on the terrace",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.324
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Para mí, un agua sin gas, por favor.",
+          "learner_intent_en": "Order a still water to start",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_confirm_drink_prompt_food",
+          "npc_reply_text": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "latency_s": 0.319
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "Sí, tengo una pregunta. Soy vegetariano y alérgico a las nueces. ¿La ensalada de la casa tiene carne o nueces?",
+          "learner_intent_en": "Ask if the house salad has meat or nuts",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_allergens_or_dietary",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [
+            "lrn_ask_item_price_or_details"
+          ],
+          "flags": [],
+          "npc_reply_beat": "npc_reply_allergens_or_dietary",
+          "npc_reply_text": "Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas.",
+          "latency_s": 0.318
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas.",
+          "learner_said": "Muchas gracias. Si es segura, quiero la ensalada de la casa sin queso, por favor.",
+          "learner_intent_en": "Thank the waiter and order the salad without cheese",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_main_dish",
+          "confidence": 0.93,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_item_unavailable_offer_alt",
+          "npc_reply_text": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "latency_s": 0.328
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "learner_said": "Entiendo. ¿La pasta de la casa tiene carne o nueces? Si no tiene, la quiero sin queso, por favor.",
+          "learner_intent_en": "Ask if the pasta has meat or nuts and order it without cheese",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_allergens_or_dietary",
+          "confidence": 0.72,
+          "triggered_bundles": [
+            "lrn_order_main_dish"
+          ],
+          "triggered_sides": [
+            "lrn_ask_item_price_or_details"
+          ],
+          "flags": [
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_allergens_or_dietary)"
+          ],
+          "npc_reply_beat": "npc_reply_allergens_or_dietary+npc_ask_side_choice",
+          "npc_reply_text": "Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas. Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "latency_s": 0.37
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas. Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "learner_said": "Prefiero papas fritas, por favor. Muchas gracias.",
+          "learner_intent_en": "Choose french fries as the side dish and thank the server",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_side",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "latency_s": 0.341
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "learner_said": "No, eso es todo por ahora. ¡Muchas gracias!",
+          "learner_intent_en": "Decline ordering anything else and thank the server",
+          "jev_status": "ROUTED",
+          "picked": "lrn_confirm_nothing_else",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_serve_and_check_in",
+          "npc_reply_text": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+          "latency_s": 0.313
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.020279,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.000678
+    },
+    {
+      "persona_id": "drinks_only_mind_changer",
+      "persona_name": "Non-Standard / Drinks-Only Guest",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "walk_in",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": false,
+        "drink_ordered": true,
+        "main_ordered": false,
+        "order_started": true,
+        "side_choice": "not_needed",
+        "item_unavailable_flagged": false,
+        "order_complete": true,
+        "bill_requested": true,
+        "bill_presented": true,
+        "payment_method": "card",
+        "paid": true,
+        "farewell_done": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "Hola, buenas tardes. Una mesa para una persona, por favor. No tengo reserva.",
+          "learner_intent_en": "Ask for a table for one without a reservation",
+          "jev_status": "ROUTED",
+          "picked": "lrn_request_table_walkin",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.33
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera en la terraza, por favor. Gracias.",
+          "learner_intent_en": "Choose to sit outside on the terrace",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.338
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Para empezar, quiero una cerveza, por favor.",
+          "learner_intent_en": "Order a beer as my initial drink",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_confirm_drink_prompt_food",
+          "npc_reply_text": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "latency_s": 0.382
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "Disculpe, ¿puedo cambiar la cerveza por una limonada? No quiero plato fuerte, solo unas papas fritas, por favor.",
+          "learner_intent_en": "Change drink order and ask for a small snack instead of a meal",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_order_drink",
+          "confidence": 0.49,
+          "triggered_bundles": [
+            "lrn_order_main_dish"
+          ],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_choose_side'])",
+            "LOW_CONFIDENCE(0.49<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.364
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "Perdón, prefiero una limonada en vez de la cerveza. Y solo quiero unas papas fritas, por favor.",
+          "learner_intent_en": "Rephrase drink change to lemonade and order only fries",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_order_drink",
+          "confidence": 0.44,
+          "triggered_bundles": [
+            "lrn_order_main_dish"
+          ],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_choose_side'])",
+            "LOW_CONFIDENCE(0.44<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.368
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "No quiero comer nada, gracias. ¿Me puede traer la cuenta, por favor?",
+          "learner_intent_en": "Decline food clearly and ask for the bill",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_for_bill",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_present_bill_ask_payment",
+          "npc_reply_text": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+          "latency_s": 0.34
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor. Muchas gracias.",
+          "learner_intent_en": "Say I will pay by card and thank the waiter",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_confirm_payment_farewell",
+          "npc_reply_text": "Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+          "latency_s": 0.33
+        },
+        {
+          "turn": 8,
+          "barista_prev": "Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+          "learner_said": "¡Muchas gracias! Igualmente, que tenga un buen día. ¡Hasta luego!",
+          "learner_intent_en": "Thank the server and say goodbye to finish the visit",
+          "jev_status": "ROUTED",
+          "picked": "lrn_polite_farewell",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "DEADLOCK_NO_ELIGIBLE_NPC_BEAT"
+          ],
+          "npc_reply_beat": "DEADLOCK",
+          "npc_reply_text": "[DEADLOCK: NO ELIGIBLE NPC REPLY]",
+          "latency_s": 0.354
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.022888,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.00068
+    },
+    {
+      "persona_id": "practical_logistical_questioner",
+      "persona_name": "Practical / Logistical Questioner",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "walk_in",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": false,
+        "drink_ordered": true,
+        "main_ordered": true,
+        "order_started": true,
+        "side_choice": "chosen",
+        "item_unavailable_flagged": true,
+        "order_complete": false,
+        "bill_requested": false,
+        "bill_presented": false,
+        "payment_method": "undecided",
+        "paid": false,
+        "farewell_done": true
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "Hola, buenas tardes. Para dos, por favor. ¿Tienen una mesa cerca de la ventana?",
+          "learner_intent_en": "Request a table for two near the window",
+          "jev_status": "ROUTED",
+          "picked": "lrn_request_table_walkin",
+          "confidence": 0.96,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.366
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera en la terraza, por favor. ¿Tienen Wi-Fi aquí?",
+          "learner_intent_en": "Choose to sit outside and ask if there is Wi-Fi",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 0.89,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.333
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Para mí una limonada, por favor. ¿Dónde está el baño?",
+          "learner_intent_en": "Order a drink and ask where the restroom is",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.96,
+          "triggered_bundles": [],
+          "triggered_sides": [
+            "lrn_ask_restroom_or_table_extras"
+          ],
+          "flags": [
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_restroom_or_table_extras)"
+          ],
+          "npc_reply_beat": "npc_reply_restroom_or_table_extras+npc_confirm_drink_prompt_food",
+          "npc_reply_text": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "latency_s": 0.346
+        },
+        {
+          "turn": 4,
+          "barista_prev": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "Sí, quiero los tacos de pollo, por favor. ¿Vienen con arroz?",
+          "learner_intent_en": "Order chicken tacos and ask if they come with rice",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_main_dish",
+          "confidence": 0.97,
+          "triggered_bundles": [
+            "lrn_choose_side"
+          ],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_item_unavailable_offer_alt",
+          "npc_reply_text": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "latency_s": 0.325
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "learner_said": "Está bien, entonces quiero el filete de pescado, por favor. ¿Viene con ensalada o arroz?",
+          "learner_intent_en": "Order the fish fillet instead and ask about the side dish",
+          "jev_status": "ROUTED",
+          "picked": "lrn_switch_alternative_dish",
+          "confidence": 0.87,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_order_main_dish'])"
+          ],
+          "npc_reply_beat": "npc_ask_anything_else",
+          "npc_reply_text": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "latency_s": 0.436
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "learner_said": "No, gracias, eso es todo por ahora. ¿Podemos pagar por separado al final, por favor?",
+          "learner_intent_en": "Decline ordering more and ask to split the bill",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_receipt_or_payment_accepted",
+          "confidence": 0.77,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_reply_receipt_or_payment_accepted",
+          "npc_reply_text": "Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+          "latency_s": 0.432
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+          "learner_said": "¡Muchas gracias! Muy amable.",
+          "learner_intent_en": "Thank the server politely to wrap up the ordering interaction",
+          "jev_status": "ROUTED",
+          "picked": "lrn_polite_farewell",
+          "confidence": 0.72,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "PRECONDITION_MISMATCH(lrn_polite_farewell: needs {'paid': True, 'farewell_done': False})",
+            "DEADLOCK_NO_ELIGIBLE_NPC_BEAT"
+          ],
+          "npc_reply_beat": "DEADLOCK",
+          "npc_reply_text": "[DEADLOCK: NO ELIGIBLE NPC REPLY]",
+          "latency_s": 0.378
+        }
+      ],
+      "llm_calls": 7,
+      "llm_cost_usd": 0.019437,
+      "jev_calls": 7,
+      "jev_cost_usd": 0.000589
+    },
+    {
+      "persona_id": "proactive_compound_speaker",
+      "persona_name": "Proactive Compound Speaker",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "reservation",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": true,
+        "drink_ordered": true,
+        "main_ordered": true,
+        "order_started": true,
+        "side_choice": "chosen",
+        "item_unavailable_flagged": true,
+        "order_complete": true,
+        "bill_requested": false,
+        "bill_presented": false,
+        "payment_method": "undecided",
+        "paid": false,
+        "farewell_done": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "¡Hola, buenas tardes! Tengo una reservación para dos, y ¿nos puede traer dos aguas y el menú, por favor?",
+          "learner_intent_en": "Greet, state reservation for two, and order water plus menu",
+          "jev_status": "ROUTED",
+          "picked": "lrn_state_reservation",
+          "confidence": 0.95,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_order_drink'])"
+          ],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.321
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera en la terraza, por favor. ¿Tienen algún especial del día hoy?",
+          "learner_intent_en": "Choose terrace seating and ask about the daily special",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 0.49,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_ask_recommendation'])",
+            "LOW_CONFIDENCE(0.49<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.347
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera, por favor. ¿Cuál es el plato del día?",
+          "learner_intent_en": "Confirming terrace seating and asking for the daily special",
+          "jev_status": "LOW_CONFIDENCE",
+          "picked": "lrn_ask_recommendation",
+          "confidence": 0.66,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_choose_seating_area'])",
+            "LOW_CONFIDENCE(0.66<0.70)"
+          ],
+          "npc_reply_beat": "FALLBACK_UNHANDLED",
+          "npc_reply_text": "Disculpe, no entendí bien. ¿Me puede repetir eso, por favor?",
+          "latency_s": 0.374
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "En la terraza, afuera, por favor.",
+          "learner_intent_en": "Answer only the seating question clearly to move past the fallback",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.326
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Para tomar, dos aguas con gas, por favor, y ¿qué nos recomienda de plato fuerte?",
+          "learner_intent_en": "Order two sparkling waters and ask for a main dish recommendation.",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.74,
+          "triggered_bundles": [
+            "lrn_ask_recommendation",
+            "lrn_order_main_dish"
+          ],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_item_unavailable_offer_alt",
+          "npc_reply_text": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "latency_s": 0.352
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "learner_said": "Sí, queremos una pasta de la casa y un filete de pescado, por favor. ¿Vienen con ensalada?",
+          "learner_intent_en": "Order both main dishes and ask if they include salad",
+          "jev_status": "ROUTED",
+          "picked": "lrn_switch_alternative_dish",
+          "confidence": 0.91,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_order_main_dish'])"
+          ],
+          "npc_reply_beat": "npc_ask_side_choice",
+          "npc_reply_text": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "latency_s": 0.341
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "learner_said": "Queremos una ensalada y unas papas fritas, por favor. Y también un poco de pan si tienen.",
+          "learner_intent_en": "Choose two side dishes and ask for bread",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_side",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [
+            "lrn_ask_restroom_or_table_extras"
+          ],
+          "flags": [
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_restroom_or_table_extras)"
+          ],
+          "npc_reply_beat": "npc_reply_restroom_or_table_extras+npc_ask_anything_else",
+          "npc_reply_text": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "latency_s": 0.351
+        },
+        {
+          "turn": 8,
+          "barista_prev": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "learner_said": "No, eso es todo por ahora, muchas gracias.",
+          "learner_intent_en": "Decline ordering anything else and thank the waiter",
+          "jev_status": "ROUTED",
+          "picked": "lrn_confirm_nothing_else",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_serve_and_check_in",
+          "npc_reply_text": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+          "latency_s": 0.324
+        }
+      ],
+      "llm_calls": 8,
+      "llm_cost_usd": 0.020477,
+      "jev_calls": 8,
+      "jev_cost_usd": 0.000677
+    },
+    {
+      "persona_id": "inquisitive_recommendation_seeker",
+      "persona_name": "Inquisitive Recommendation Seeker",
+      "opening_npc": {
+        "beat_id": "npc_welcome_arrival",
+        "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?"
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "seating_mode": "walk_in",
+        "seating_area": "inside",
+        "seated": true,
+        "recommendation_asked": true,
+        "drink_ordered": true,
+        "main_ordered": true,
+        "order_started": true,
+        "side_choice": "chosen",
+        "item_unavailable_flagged": true,
+        "order_complete": true,
+        "bill_requested": true,
+        "bill_presented": true,
+        "payment_method": "card",
+        "paid": true,
+        "farewell_done": false
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "barista_prev": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "learner_said": "Hola, buenas tardes. Mesa para uno, por favor.",
+          "learner_intent_en": "Greet the host and ask for a table for one.",
+          "jev_status": "ROUTED",
+          "picked": "lrn_request_table_walkin",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_ask_seating_area",
+          "npc_reply_text": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "latency_s": 0.35
+        },
+        {
+          "turn": 2,
+          "barista_prev": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "learner_said": "Afuera en la terraza, por favor.",
+          "learner_intent_en": "Choose to sit outside on the terrace",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_seating_area",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_seat_and_give_menu",
+          "npc_reply_text": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "latency_s": 0.34
+        },
+        {
+          "turn": 3,
+          "barista_prev": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "learner_said": "Un vaso de agua, por favor. ¿Qué comida local me recomienda?",
+          "learner_intent_en": "Order water to drink and ask for a food recommendation",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_recommendation",
+          "confidence": 0.51,
+          "triggered_bundles": [
+            "lrn_order_drink"
+          ],
+          "triggered_sides": [],
+          "flags": [
+            "COMPOUND_CONF_RESCUED(choice=0.51,noul=0.97)"
+          ],
+          "npc_reply_beat": "npc_confirm_drink_prompt_food",
+          "npc_reply_text": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "latency_s": 0.329
+        },
+        {
+          "turn": 4,
+          "barista_prev": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "learner_said": "No sé todavía. ¿Qué plato local me recomienda usted?",
+          "learner_intent_en": "Ask the waiter again for a local food recommendation",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_recommendation",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_give_recommendation",
+          "npc_reply_text": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+          "latency_s": 0.372
+        },
+        {
+          "turn": 5,
+          "barista_prev": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+          "learner_said": "Qué rico. Quiero los tacos de pescado, por favor.",
+          "learner_intent_en": "Order the recommended fish tacos",
+          "jev_status": "ROUTED",
+          "picked": "lrn_order_main_dish",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_item_unavailable_offer_alt",
+          "npc_reply_text": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "latency_s": 2.215
+        },
+        {
+          "turn": 6,
+          "barista_prev": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "learner_said": "Ah, está bien. Entonces quiero el filete de pescado, por favor.",
+          "learner_intent_en": "Accept the alternative and order the fish fillet",
+          "jev_status": "ROUTED",
+          "picked": "lrn_switch_alternative_dish",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [
+            "SUPPRESSED_INVALID_BUNDLES(['lrn_order_main_dish'])"
+          ],
+          "npc_reply_beat": "npc_ask_side_choice",
+          "npc_reply_text": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "latency_s": 0.383
+        },
+        {
+          "turn": 7,
+          "barista_prev": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "learner_said": "Con arroz, por favor. ¿Me puede traer unas servilletas también?",
+          "learner_intent_en": "Choose rice as a side dish and ask for napkins",
+          "jev_status": "ROUTED",
+          "picked": "lrn_choose_side",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [
+            "lrn_ask_restroom_or_table_extras"
+          ],
+          "flags": [
+            "COMPOUND_SIDE_AND_MAIN(lrn_ask_restroom_or_table_extras)"
+          ],
+          "npc_reply_beat": "npc_reply_restroom_or_table_extras+npc_ask_anything_else",
+          "npc_reply_text": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "latency_s": 0.997
+        },
+        {
+          "turn": 8,
+          "barista_prev": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite. Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "learner_said": "No, gracias, eso es todo. ¿Me puede traer la cuenta, por favor?",
+          "learner_intent_en": "Decline ordering anything else and ask for the check",
+          "jev_status": "ROUTED",
+          "picked": "lrn_ask_for_bill",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_present_bill_ask_payment",
+          "npc_reply_text": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+          "latency_s": 0.341
+        },
+        {
+          "turn": 9,
+          "barista_prev": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+          "learner_said": "Con tarjeta, por favor. ¡Muchas gracias, todo estuvo muy rico!",
+          "learner_intent_en": "Pay by card and thank the waiter warmly",
+          "jev_status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "triggered_sides": [],
+          "flags": [],
+          "npc_reply_beat": "npc_confirm_payment_farewell",
+          "npc_reply_text": "Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+          "latency_s": 0.324
+        }
+      ],
+      "llm_calls": 9,
+      "llm_cost_usd": 0.023502,
+      "jev_calls": 9,
+      "jev_cost_usd": 0.000745
+    }
+  ],
+  "phase1_blind_probes": {
+    "probes": [
+      {
+        "npc_beat_id": "npc_welcome_arrival",
+        "barista_said": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+        "learner_said": "Buenas tardes. Para dos personas, por favor.",
+        "intent_en": "State party size of two",
+        "picked": "lrn_request_table_walkin",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_seating_area] Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_welcome_arrival",
+        "barista_said": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+        "learner_said": "Hola, ¿tienen una mesa libre? Somos tres.",
+        "intent_en": "Ask for an available table for three",
+        "picked": "lrn_request_table_walkin",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_seating_area] Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_welcome_arrival",
+        "barista_said": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+        "learner_said": "Tengo una reservación a nombre de Ana.",
+        "intent_en": "Mention an existing reservation",
+        "picked": "lrn_state_reservation",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_seating_area] Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_welcome_arrival",
+        "barista_said": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+        "learner_said": "¿Cuánto tiempo hay que esperar?",
+        "intent_en": "Ask about the wait time",
+        "picked": "none_fit",
+        "confidence": 0.86,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_ask_seating_area",
+        "barista_said": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "learner_said": "Afuera en la terraza, por favor.",
+        "intent_en": "Choose outdoor terrace seating",
+        "picked": "lrn_choose_seating_area",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_seat_and_give_menu] Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_seating_area",
+        "barista_said": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "learner_said": "Adentro, por favor, hace un poco de frío.",
+        "intent_en": "Choose indoor seating due to weather",
+        "picked": "lrn_choose_seating_area",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_seat_and_give_menu] Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_seating_area",
+        "barista_said": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "learner_said": "Donde sea, no importa.",
+        "intent_en": "Express no preference for seating area",
+        "picked": "lrn_choose_seating_area",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_seat_and_give_menu] Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_seating_area",
+        "barista_said": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+        "learner_said": "¿Tienen una mesa cerca de la ventana?",
+        "intent_en": "Request a specific table near the window",
+        "picked": "lrn_choose_seating_area",
+        "confidence": 0.73,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_seat_and_give_menu] Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_seat_and_give_menu",
+        "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "learner_said": "Un vaso de agua, por favor.",
+        "intent_en": "Order a glass of water",
+        "picked": "lrn_order_drink",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_drink_prompt_food] Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_seat_and_give_menu",
+        "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "learner_said": "¿Qué jugos naturales tienen?",
+        "intent_en": "Ask about available fresh juices",
+        "picked": "lrn_order_drink",
+        "confidence": 0.61,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_drink_prompt_food] Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_seat_and_give_menu",
+        "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "learner_said": "Todavía no sé, ¿nos da un minuto?",
+        "intent_en": "Ask for a minute to decide",
+        "picked": "lrn_ask_moment_to_decide",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_reply_moment_to_decide] Claro, tómese su tiempo, no hay ninguna prisa. Me avisa cuando esté listo.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_seat_and_give_menu",
+        "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+        "learner_said": "Para mí una cerveza, por favor.",
+        "intent_en": "Order a beer",
+        "picked": "lrn_order_drink",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_confirm_drink_prompt_food] Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_drink_prompt_food",
+        "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "learner_said": "¿Qué me recomienda?",
+        "intent_en": "Ask for a food recommendation",
+        "picked": "lrn_ask_recommendation",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_give_recommendation] Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_drink_prompt_food",
+        "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "learner_said": "Necesito cinco minutos más, por favor.",
+        "intent_en": "Ask for more time to look at the menu",
+        "picked": "lrn_ask_moment_to_decide",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_moment_to_decide] Claro, tómese su tiempo, no hay ninguna prisa. Me avisa cuando esté listo.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_drink_prompt_food",
+        "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "learner_said": "¿Qué es este plato? No entiendo.",
+        "intent_en": "Ask for clarification on a menu item",
+        "picked": "lrn_ask_item_price_or_details",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_item_price_or_details] Sí lo tenemos hoy: sale en doce dólares, lleva ingredientes frescos con guarnición y no es nada picante.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_confirm_drink_prompt_food",
+        "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+        "learner_said": "Sí, quiero la sopa del día, por favor.",
+        "intent_en": "Order the soup of the day",
+        "picked": "lrn_order_main_dish",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_item_unavailable_offer_alt] Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_give_recommendation",
+        "barista_said": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+        "learner_said": "Quiero los tacos de pescado, por favor.",
+        "intent_en": "Order the fish tacos",
+        "picked": "lrn_order_main_dish",
+        "confidence": 0.99,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_item_unavailable_offer_alt] Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_give_recommendation",
+        "barista_said": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+        "learner_said": "¿El pollo tiene mucho picante?",
+        "intent_en": "Ask if the chicken is spicy",
+        "picked": "lrn_ask_item_price_or_details",
+        "confidence": 0.85,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_item_price_or_details] Sí lo tenemos hoy: sale en doce dólares, lleva ingredientes frescos con guarnición y no es nada picante.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_give_recommendation",
+        "barista_said": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+        "learner_said": "Soy vegetariano, ¿tienen algo sin carne?",
+        "intent_en": "Ask for vegetarian options",
+        "picked": "lrn_ask_allergens_or_dietary",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_allergens_or_dietary] Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_give_recommendation",
+        "barista_said": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+        "learner_said": "Mmm, mejor quiero el pollo a la plancha.",
+        "intent_en": "Order the grilled chicken",
+        "picked": "lrn_order_main_dish",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_item_unavailable_offer_alt] Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_item_unavailable_offer_alt",
+        "barista_said": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "learner_said": "Bueno, entonces quiero la pasta de la casa.",
+        "intent_en": "Accept the house pasta alternative",
+        "picked": "lrn_switch_alternative_dish",
+        "confidence": 0.99,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_side_choice] Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_item_unavailable_offer_alt",
+        "barista_said": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "learner_said": "¿Qué lleva la pasta de la casa?",
+        "intent_en": "Ask about the ingredients of the house pasta",
+        "picked": "lrn_ask_item_price_or_details",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_item_price_or_details] Sí lo tenemos hoy: sale en doce dólares, lleva ingredientes frescos con guarnición y no es nada picante.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_item_unavailable_offer_alt",
+        "barista_said": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "learner_said": "No me gusta el pescado. ¿Qué más tienen?",
+        "intent_en": "Decline fish and ask for other options",
+        "picked": "lrn_switch_alternative_dish",
+        "confidence": 0.64,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_side_choice] Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_item_unavailable_offer_alt",
+        "barista_said": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+        "learner_said": "Está bien, el filete de pescado, por favor.",
+        "intent_en": "Accept the fish fillet alternative",
+        "picked": "lrn_switch_alternative_dish",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_side_choice] Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_side_choice",
+        "barista_said": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "learner_said": "Con papas fritas, por favor.",
+        "intent_en": "Choose french fries as a side",
+        "picked": "lrn_choose_side",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_anything_else] Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_side_choice",
+        "barista_said": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "learner_said": "Ensalada, pero sin cebolla, por favor.",
+        "intent_en": "Choose salad with a modification (no onions)",
+        "picked": "lrn_choose_side",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_anything_else] Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_side_choice",
+        "barista_said": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "learner_said": "¿Qué significa 'guarnición'?",
+        "intent_en": "Ask for the meaning of an unfamiliar word",
+        "picked": "lrn_ask_item_price_or_details",
+        "confidence": 0.79,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_item_price_or_details] Sí lo tenemos hoy: sale en doce dólares, lleva ingredientes frescos con guarnición y no es nada picante.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_side_choice",
+        "barista_said": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+        "learner_said": "¿Puedo pedir arroz y un poco de ensalada?",
+        "intent_en": "Ask to split the side between rice and salad",
+        "picked": "lrn_choose_side",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_ask_anything_else] Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "learner_said": "No, eso es todo, gracias.",
+        "intent_en": "Confirm the order is complete",
+        "picked": "lrn_confirm_nothing_else",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_serve_and_check_in] Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "learner_said": "Sí, ¿me trae un poco más de pan, por favor?",
+        "intent_en": "Ask for extra bread",
+        "picked": "lrn_ask_restroom_or_table_extras",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_restroom_or_table_extras] El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "learner_said": "¿Dónde está el baño?",
+        "intent_en": "Ask for the location of the restroom",
+        "picked": "lrn_ask_restroom_or_table_extras",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_restroom_or_table_extras] El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_ask_anything_else",
+        "barista_said": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+        "learner_said": "Nada más por ahora, gracias.",
+        "intent_en": "Decline anything else for now",
+        "picked": "lrn_confirm_nothing_else",
+        "confidence": 1.0,
+        "precond_ok": true,
+        "would_trigger_npc": "[npc_serve_and_check_in] Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_serve_and_check_in",
+        "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "learner_said": "¡Muchas gracias! Todo está muy rico.",
+        "intent_en": "Thank the waiter and compliment the food",
+        "picked": "lrn_polite_farewell",
+        "confidence": 0.92,
+        "precond_ok": false,
+        "would_trigger_npc": "[SCENE CLOSED CLEANLY]",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_serve_and_check_in",
+        "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "learner_said": "Disculpe, ¿me puede traer un tenedor?",
+        "intent_en": "Ask for a fork",
+        "picked": "lrn_ask_restroom_or_table_extras",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_restroom_or_table_extras] El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_serve_and_check_in",
+        "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "learner_said": "La comida está un poco fría.",
+        "intent_en": "Politely mention the food is cold",
+        "picked": "none_fit",
+        "confidence": 0.99,
+        "precond_ok": true,
+        "would_trigger_npc": "",
+        "routed_clean": false
+      },
+      {
+        "npc_beat_id": "npc_serve_and_check_in",
+        "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+        "learner_said": "Todo bien, gracias. ¿Me trae la cuenta, por favor?",
+        "intent_en": "Say everything is good and ask for the bill",
+        "picked": "lrn_ask_for_bill",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_present_bill_ask_payment] Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_present_bill_ask_payment",
+        "barista_said": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+        "learner_said": "Con tarjeta, por favor.",
+        "intent_en": "Choose to pay by card",
+        "picked": "lrn_pay_by_card",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_confirm_payment_farewell] Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_present_bill_ask_payment",
+        "barista_said": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+        "learner_said": "En efectivo. Aquí tiene veinte.",
+        "intent_en": "Pay in cash and hand over twenty",
+        "picked": "lrn_pay_by_cash",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_confirm_payment_farewell] Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_present_bill_ask_payment",
+        "barista_said": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+        "learner_said": "¿Podemos pagar por separado?",
+        "intent_en": "Ask to split the bill",
+        "picked": "lrn_ask_receipt_or_payment_accepted",
+        "confidence": 1.0,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_receipt_or_payment_accepted] Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+        "routed_clean": true
+      },
+      {
+        "npc_beat_id": "npc_present_bill_ask_payment",
+        "barista_said": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+        "learner_said": "¿La propina está incluida?",
+        "intent_en": "Ask if the tip is included",
+        "picked": "lrn_ask_receipt_or_payment_accepted",
+        "confidence": 0.66,
+        "precond_ok": false,
+        "would_trigger_npc": "[npc_reply_receipt_or_payment_accepted] Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+        "routed_clean": false
+      }
+    ],
+    "llm_cost_usd": 0.038788,
+    "jev_calls": 40,
+    "jev_cost_usd": 0.002388
+  },
+  "phase2_judge": {
+    "judgment": {
+      "overall_assessment": "Zero of six live personas finished cleanly due to terminal deadlocks, overly long mandatory ordering chains (forcing an out-of-stock pivot on every single meal), and compound-turn state collisions. Most critically, mid-meal polite acknowledgments ('Todo está muy rico', 'Muchas gracias') silently misroute to `lrn_polite_farewell` before payment and deadlock the scene, while asking food prices or recommendations alongside drinks falsely bundles `lrn_order_main_dish` and triggers an out-of-stock apology for a dish never ordered. Splitting omnibus side beats (separating restroom/Wi-Fi from napkins/cutlery/bread), tightening `lrn_order_main_dish` and `lrn_choose_side` preconditions/criteria, fixing NPC beat priority and terminal farewell handling, and adding a few high-frequency restaurant beats (mid-meal check-in reply, drink/menu options inquiry, order modification, wait-time, and cold-food/issue repair) will make the scene natural and resilient.",
+      "silent_misroutes": [
+        {
+          "source": "hesitant_a1_beginner turn 4",
+          "learner_said": "Disculpe, ¿puede hablar más despacio? ¿Cuánto cuesta el pollo con arroz?",
+          "routed_to": "lrn_ask_repeat_or_speak_slowly + bundle lrn_order_main_dish",
+          "confidence": 0.56,
+          "barista_reply": "Claro que sí, no se preocupe. Le hablo más despacio; dígame cuando esté listo. Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "why_broken": "The learner only asked the price of chicken with rice, not to order it, yet Jev bundled `lrn_order_main_dish` and forced the out-of-stock apology without ever answering the price."
+        },
+        {
+          "source": "proactive_compound_speaker turn 5",
+          "learner_said": "Para tomar, dos aguas con gas, por favor, y ¿qué nos recomienda de plato fuerte?",
+          "routed_to": "lrn_order_drink + bundles [lrn_ask_recommendation, lrn_order_main_dish]",
+          "confidence": 0.74,
+          "barista_reply": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "why_broken": "Saying 'plato fuerte' while asking for a recommendation falsely triggered `lrn_order_main_dish`, skipping `npc_give_recommendation` and apologizing that an unordered dish ran out."
+        },
+        {
+          "source": "inquisitive_recommendation_seeker turn 3",
+          "learner_said": "Un vaso de agua, por favor. ¿Qué comida local me recomienda?",
+          "routed_to": "lrn_ask_recommendation + bundle lrn_order_drink",
+          "confidence": 0.51,
+          "barista_reply": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "why_broken": "Both `drink_ordered` and `recommendation_asked` became true simultaneously, and `npc_confirm_drink_prompt_food` took precedence over `npc_give_recommendation`, completely ignoring the learner's recommendation question and forcing them to ask again."
+        },
+        {
+          "source": "practical_logistical_questioner turns 4-5",
+          "learner_said": "Sí, quiero los tacos de pollo, por favor. ¿Vienen con arroz?",
+          "routed_to": "lrn_order_main_dish + bundle lrn_choose_side",
+          "confidence": 0.97,
+          "barista_reply": "Disculpe, ese plato se nos acaba de terminar... -> Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "why_broken": "Asking whether tacos come with rice prematurely bundled `lrn_choose_side` (`side_choice: 'chosen'`), so after switching to the fish fillet and asking '¿Viene con ensalada o arroz?' on turn 5, `npc_ask_side_choice` was bypassed and the question went unanswered."
+        },
+        {
+          "source": "practical_logistical_questioner turn 6 & turn 7",
+          "learner_said": "No, gracias, eso es todo por ahora. ¿Podemos pagar por separado al final, por favor? -> ¡Muchas gracias! Muy amable.",
+          "routed_to": "lrn_ask_receipt_or_payment_accepted (turn 6) -> lrn_polite_farewell (turn 7)",
+          "confidence": 0.72,
+          "barista_reply": "[DEADLOCK] [DEADLOCK: NO ELIGIBLE NPC REPLY]",
+          "why_broken": "Turn 6 dropped `lrn_confirm_nothing_else` (`order_complete` stayed false), and Turn 7's polite thank-you misrouted to `lrn_polite_farewell` (`needs {'paid': True}`), causing a hard precondition mismatch and deadlock."
+        },
+        {
+          "source": "probe npc_serve_and_check_in #1",
+          "learner_said": "¡Muchas gracias! Todo está muy rico.",
+          "routed_to": "lrn_polite_farewell",
+          "confidence": 0.92,
+          "barista_reply": "[PRECONDITION_MISMATCH / premature scene close]",
+          "why_broken": "The waiter explicitly asks '¿Qué tal estuvo todo?', and a natural compliment ('Todo está muy rico') collides with `lrn_polite_farewell` (whose label mentions 'optionally compliment the meal') while `paid` is still false."
+        },
+        {
+          "source": "proactive_compound_speaker turn 7 & inquisitive_recommendation_seeker turn 7",
+          "learner_said": "Con arroz, por favor. ¿Me puede traer unas servilletas también?",
+          "routed_to": "lrn_choose_side + side lrn_ask_restroom_or_table_extras",
+          "confidence": 0.99,
+          "barista_reply": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite.",
+          "why_broken": "Bundling restroom, Wi-Fi, and table extras into one canned NPC line makes the waiter blurt out bathroom directions and the Wi-Fi password whenever a guest asks for napkins, bread, or a fork."
+        }
+      ],
+      "state_machine_bugs": [
+        {
+          "bug_id": "deadlock_after_lrn_polite_farewell",
+          "evidence": "drinks_only_mind_changer turn 8 routed cleanly (1.0) to `lrn_polite_farewell`, setting `farewell_done: true`, and immediately hit `DEADLOCK_NO_ELIGIBLE_NPC_BEAT` (`finished_cleanly: false`).",
+          "root_cause": "There is no terminal NPC closing beat after `farewell_done: true` (or the scene's completion condition requires an NPC turn / `main_ordered: true` to close cleanly).",
+          "recommended_fix": "Add a terminal `npc_final_goodbye` beat with preconditions `{\"paid\": true, \"farewell_done\": true}` (or mark `farewell_done: true` as an immediate scene-exit goal independent of `main_ordered`)."
+        },
+        {
+          "bug_id": "npc_drink_prompt_shadows_recommendation",
+          "evidence": "inquisitive_recommendation_seeker turn 3 set both `drink_ordered: true` and `recommendation_asked: true`, but `npc_confirm_drink_prompt_food` fired instead of `npc_give_recommendation`.",
+          "root_cause": "`npc_confirm_drink_prompt_food` lacks `\"recommendation_asked\": false` in its preconditions and sits earlier in beat evaluation order than `npc_give_recommendation`.",
+          "recommended_fix": "Add `\"recommendation_asked\": false` to `npc_confirm_drink_prompt_food.preconditions` so compound drink + recommendation turns go straight to `npc_give_recommendation`."
+        },
+        {
+          "bug_id": "overlap_between_order_main_and_switch_alt_and_premature_side",
+          "evidence": "`SUPPRESSED_INVALID_BUNDLES(['lrn_order_main_dish'])` fired across 4 transcripts after `item_unavailable_flagged: true`; `lrn_choose_side` bundled prematurely in practical_logistical_questioner turn 4 before `side_choice` was `'pending'`.",
+          "root_cause": "`lrn_order_main_dish` does not require `\"item_unavailable_flagged\": false`, and `lrn_choose_side` does not require `\"main_ordered\": true` or `\"item_unavailable_flagged\": true` / `\"side_choice\": \"pending\"`, allowing premature side mutations and probability competition with `lrn_order_main_dish` when ordering fries or salad as a main/snack.",
+          "recommended_fix": "Add `\"item_unavailable_flagged\": false` to `lrn_order_main_dish.preconditions`, and require `\"main_ordered\": true` on `lrn_choose_side.preconditions` so standalone orders of salad/fries before a main route to `lrn_order_main_dish` rather than `lrn_choose_side`."
+        },
+        {
+          "bug_id": "compound_seating_plus_menu_question_blocked_by_seated_precondition",
+          "evidence": "proactive_compound_speaker turns 2 & 3 ('Afuera en la terraza, por favor. ¿Tienen algún especial del día hoy?' -> conf 0.49 & 0.66 `FALLBACK_UNHANDLED` with `SUPPRESSED_INVALID_BUNDLES(['lrn_ask_recommendation'])`).",
+          "root_cause": "`lrn_ask_recommendation` requires `\"seated\": true`, which is only set by the *subsequent* NPC beat (`npc_seat_and_give_menu`), causing Jev's compound bundle validator to suppress it and tank confidence below 0.70.",
+          "recommended_fix": "Have `lrn_choose_seating_area` set `\"seated\": true` directly (and adjust `npc_seat_and_give_menu` to trigger on `{\"seated\": true, \"menu_given\": false}` or `{\"seating_area\": \"chosen\", \"drink_ordered\": false, \"order_started\": false}`), or relax `lrn_ask_recommendation` preconditions to `{\"greeted\": true, \"order_complete\": false}`."
+        },
+        {
+          "bug_id": "incomplete_npc_preconditions_break_isolated_probes",
+          "evidence": "15 of 40 probes reported `precond_ok: false` despite valid routing (e.g., side beats requiring `greeted: true` at `npc_confirm_drink_prompt_food`, and payment/bill beats requiring `seated: true, order_started: true` at `npc_serve_and_check_in` and `npc_present_bill_ask_payment`).",
+          "root_cause": "Downstream NPC beats omit upstream invariant flags (`greeted: true`, `seated: true`, `order_started: true`) from their `preconditions` dict, so state synthesis from NPC preconditions leaves them `false`.",
+          "recommended_fix": "Include `\"greeted\": true, \"seated\": true` (and `\"order_started\": true, \"paid\": false` where applicable) in downstream NPC beat preconditions."
+        }
+      ],
+      "triaged_proposals": [
+        {
+          "proposal_id": "prop_ack_meal_check_in",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_praise_food_mid_meal",
+          "interaction_title": "Ordering the Main Meal & Waiter Follow-Ups",
+          "intent_label": "Say that the food is delicious / everything is great so far and thank the waiter during the meal check-in (without asking for the bill or saying goodbye yet).",
+          "preconditions": {
+            "seated": true,
+            "order_complete": true,
+            "bill_requested": false,
+            "paid": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Qué bueno, me alegra mucho! Disfrute su comida y me avisa cuando guste la cuenta.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+              "learner_said": "¡Muchas gracias! Todo está muy rico."
+            },
+            {
+              "barista_said": "Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+              "learner_said": "¡Muchas gracias! Muy amable."
+            }
+          ],
+          "rationale": "`npc_serve_and_check_in` explicitly asks '¿Qué tal estuvo todo?', but praising the food or thanking the waiter currently routes to `lrn_polite_farewell` (`paid: true` required) and deadlocks."
+        },
+        {
+          "proposal_id": "prop_tighten_main_dish_and_farewell_criteria",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_order_main_dish",
+          "interaction_title": "Ordering the Main Meal & Waiter Follow-Ups",
+          "intent_label": "Commit to ordering a food dish, snack, or starter/main course to eat (NOT merely asking its price, ingredients, or asking for a recommendation).",
+          "preconditions": {
+            "seated": true,
+            "item_unavailable_flagged": false,
+            "order_complete": false
+          },
+          "state_effects": {
+            "main_ordered": true,
+            "order_started": true
+          },
+          "sample_npc_reply_es": null,
+          "evidence_utterances": [
+            {
+              "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+              "learner_said": "Disculpe, ¿puede hablar más despacio? ¿Cuánto cuesta el pollo con arroz?"
+            },
+            {
+              "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+              "learner_said": "Para tomar, dos aguas con gas, por favor, y ¿qué nos recomienda de plato fuerte?"
+            }
+          ],
+          "rationale": "Explicitly excluding price/recommendation questions in `lrn_order_main_dish` and adding `item_unavailable_flagged: false` prevents false out-of-stock triggers and bundle collisions. Also remove 'optionally compliment the meal' from `lrn_polite_farewell`'s label so mid-meal compliments don't collide."
+        },
+        {
+          "proposal_id": "prop_split_table_extras_from_restroom_wifi",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_request_table_extras",
+          "interaction_title": "Non-Advancing Side Questions & Conversational Repairs",
+          "intent_label": "Ask the waiter to bring simple table items or condiments such as napkins, cutlery (fork/knife/spoon), extra bread, salt, or another glass.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "¡Claro que sí! Enseguida se lo traigo a la mesa.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+              "learner_said": "Con arroz, por favor. ¿Me puede traer unas servilletas también?"
+            },
+            {
+              "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+              "learner_said": "Disculpe, ¿me puede traer un tenedor?"
+            },
+            {
+              "barista_said": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+              "learner_said": "Sí, ¿me trae un poco más de pan, por favor?"
+            }
+          ],
+          "rationale": "Narrow `lrn_ask_restroom_or_table_extras` to restroom/Wi-Fi only and split out `lrn_request_table_extras` so asking for napkins, bread, or a fork gets a natural 'Right away!' instead of bathroom directions and Wi-Fi instructions."
+        },
+        {
+          "proposal_id": "prop_change_or_modify_order",
+          "verdict": "ADD_BEAT",
+          "priority": "high",
+          "beat_type": "advancing",
+          "proposed_beat_id": "lrn_modify_or_change_order",
+          "interaction_title": "Ordering the Main Meal & Waiter Follow-Ups",
+          "intent_label": "Ask to change or swap an item already ordered (e.g., switching a drink for another drink) or order only a light snack/side instead of a full main course.",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "order_started": true
+          },
+          "sample_npc_reply_es": "Sin ningún problema, le hago el cambio ahora mismo. ¿Desea algo más?",
+          "evidence_utterances": [
+            {
+              "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+              "learner_said": "Disculpe, ¿puedo cambiar la cerveza por una limonada? No quiero plato fuerte, solo unas papas fritas, por favor."
+            },
+            {
+              "barista_said": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+              "learner_said": "Perdón, prefiero una limonada en vez de la cerveza. Y solo quiero unas papas fritas, por favor."
+            }
+          ],
+          "rationale": "`drinks_only_mind_changer` failed twice in a row (0.49 and 0.44) when changing a drink and ordering only fries because Jev split probability across `lrn_order_drink`, `lrn_order_main_dish`, and `lrn_choose_side`."
+        },
+        {
+          "proposal_id": "prop_ask_available_drinks_or_other_options",
+          "verdict": "ADD_BEAT",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_available_options",
+          "interaction_title": "Non-Advancing Side Questions & Conversational Repairs",
+          "intent_label": "Ask what beverages/juices/beers they have available, or ask what other food options are on the menu if they don't want the suggested dishes.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Para tomar tenemos agua, limonada, jugo de naranja y cerveza; y para comer también hay sopa del día y ensalada fresca.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+              "learner_said": "¿Qué jugos naturales tienen?"
+            },
+            {
+              "barista_said": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+              "learner_said": "No me gusta el pescado. ¿Qué más tienen?"
+            }
+          ],
+          "rationale": "Both probes failed below the 0.70 cutoff (0.61 and 0.64) because `lrn_ask_recommendation` only covers 'What do you recommend?' and `lrn_ask_item_price_or_details` focuses on a single dish's price/ingredients."
+        },
+        {
+          "proposal_id": "prop_report_food_issue_mid_meal",
+          "verdict": "SAFE_DEFLECTION",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_report_meal_issue",
+          "interaction_title": "Non-Advancing Side Questions & Conversational Repairs",
+          "intent_label": "Politely mention a problem with the food or order (e.g., the food is cold, wrong item, or missing something).",
+          "preconditions": {
+            "greeted": true,
+            "order_started": true
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Uy, disculpe mucho. Ahora mismo se lo cambio o se lo caliento en la cocina. ¿Necesita algo más?",
+          "evidence_utterances": [
+            {
+              "barista_said": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+              "learner_said": "La comida está un poco fría."
+            }
+          ],
+          "rationale": "Scored 0.99 `none_fit` right after the waiter asked '¿Qué tal estuvo todo?'; a simple polite apology-and-fix side beat handles classic A2 restaurant roleplay cleanly without derailing the state machine."
+        },
+        {
+          "proposal_id": "prop_ask_wait_time_arrival",
+          "verdict": "SAFE_DEFLECTION",
+          "priority": "low",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_wait_time",
+          "interaction_title": "Non-Advancing Side Questions & Conversational Repairs",
+          "intent_label": "Ask if there is a wait for a table or how long it will take to be seated.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "No hay espera ahora mismo, tenemos mesas libres. ¿Para cuántas personas sería?",
+          "evidence_utterances": [
+            {
+              "barista_said": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+              "learner_said": "¿Cuánto tiempo hay que esperar?"
+            }
+          ],
+          "rationale": "Hit 0.86 `none_fit` on arrival; a quick non-advancing reassurance ('No wait right now—table for how many?') returns cleanly to party-size selection."
+        },
+        {
+          "proposal_id": "prop_expand_payment_side_beat_for_tip",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "priority": "medium",
+          "beat_type": "non_advancing_side_beat",
+          "proposed_beat_id": "lrn_ask_receipt_or_payment_accepted",
+          "interaction_title": "Non-Advancing Side Questions & Conversational Repairs",
+          "intent_label": "Ask a payment or check question without paying yet: whether cards/contactless are accepted, if they can split the bill, if the tip/service is included, or ask for a printed receipt.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "sample_npc_reply_es": "Aceptamos efectivo y tarjeta, podemos dividir la cuenta con recibo, y la propina no está incluida, es voluntaria.",
+          "evidence_utterances": [
+            {
+              "barista_said": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+              "learner_said": "¿La propina está incluida?"
+            }
+          ],
+          "rationale": "'¿La propina está incluida?' scored 0.66 on `lrn_ask_receipt_or_payment_accepted` (just under the 0.70 cutoff); explicitly adding tip/service inclusion to the criterion and NPC line rescues it with zero extra beats."
+        }
+      ]
+    },
+    "elapsed_s": 109.43,
+    "usage": {
+      "prompt_tokens": 23533,
+      "completion_tokens": 8032,
+      "total_tokens": 31565,
+      "cost": 0.12611214
+    }
+  },
+  "phase3_shadow_verification": {
+    "baseline_node_count": 19,
+    "shadow_node_count": 25,
+    "added_beats": [
+      "lrn_praise_food_mid_meal",
+      "lrn_request_table_extras",
+      "lrn_modify_or_change_order",
+      "lrn_ask_available_options",
+      "lrn_report_meal_issue",
+      "lrn_ask_wait_time"
+    ],
+    "modified_beats": [
+      "lrn_order_main_dish",
+      "lrn_ask_receipt_or_payment_accepted"
+    ],
+    "original_regression": {
+      "passed": 38,
+      "total": 38,
+      "pct": 100.0,
+      "failures": []
+    },
+    "gap_closure": {
+      "closed": 10,
+      "total": 14,
+      "pct": 71.4,
+      "results": [
+        {
+          "expected": "lrn_praise_food_mid_meal",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¡Muchas gracias! Todo está muy rico.",
+          "picked": "lrn_praise_food_mid_meal",
+          "confidence": 0.99,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_praise_food_mid_meal",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¡Muchas gracias! Muy amable.",
+          "picked": "lrn_polite_farewell",
+          "confidence": 0.69,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_order_main_dish",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Disculpe, ¿puede hablar más despacio? ¿Cuánto cuesta el pollo con arroz?",
+          "picked": "lrn_ask_item_price_or_details",
+          "confidence": 0.53,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_order_main_dish",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "Para tomar, dos aguas con gas, por favor, y ¿qué nos recomienda de plato fuerte?",
+          "picked": "lrn_order_drink",
+          "confidence": 0.57,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_request_table_extras",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Con arroz, por favor. ¿Me puede traer unas servilletas también?",
+          "picked": "lrn_choose_side",
+          "confidence": 1.0,
+          "closed_cleanly": false
+        },
+        {
+          "expected": "lrn_request_table_extras",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Disculpe, ¿me puede traer un tenedor?",
+          "picked": "lrn_request_table_extras",
+          "confidence": 0.83,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_request_table_extras",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Sí, ¿me trae un poco más de pan, por favor?",
+          "picked": "lrn_request_table_extras",
+          "confidence": 0.84,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_modify_or_change_order",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Disculpe, ¿puedo cambiar la cerveza por una limonada? No quiero plato fuerte, solo unas papas fritas, por favor.",
+          "picked": "lrn_modify_or_change_order",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_modify_or_change_order",
+          "verdict": "ADD_BEAT",
+          "learner_said": "Perdón, prefiero una limonada en vez de la cerveza. Y solo quiero unas papas fritas, por favor.",
+          "picked": "lrn_modify_or_change_order",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_available_options",
+          "verdict": "ADD_BEAT",
+          "learner_said": "¿Qué jugos naturales tienen?",
+          "picked": "lrn_ask_available_options",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_available_options",
+          "verdict": "ADD_BEAT",
+          "learner_said": "No me gusta el pescado. ¿Qué más tienen?",
+          "picked": "lrn_ask_available_options",
+          "confidence": 0.97,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_report_meal_issue",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "La comida está un poco fría.",
+          "picked": "lrn_report_meal_issue",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_wait_time",
+          "verdict": "SAFE_DEFLECTION",
+          "learner_said": "¿Cuánto tiempo hay que esperar?",
+          "picked": "lrn_ask_wait_time",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        },
+        {
+          "expected": "lrn_ask_receipt_or_payment_accepted",
+          "verdict": "FIX_SCHEMA_OR_CRITERIA",
+          "learner_said": "¿La propina está incluida?",
+          "picked": "lrn_ask_receipt_or_payment_accepted",
+          "confidence": 1.0,
+          "closed_cleanly": true
+        }
+      ]
+    },
+    "off_tree_controls": {
+      "passed": 3,
+      "total": 3,
+      "results": [
+        {
+          "learner_said": "Disculpe, ¿a qué hora sale el próximo tren para Madrid?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "ok": true
+        },
+        {
+          "learner_said": "Me duele mucho la cabeza y necesito comprar una aspirina en la farmacia.",
+          "picked": "none_fit",
+          "confidence": 0.99,
+          "ok": true
+        },
+        {
+          "learner_said": "Quiero abrir una cuenta de ahorros en este banco, por favor.",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    "jev_calls": 55,
+    "jev_median_ms": 373.0,
+    "jev_cost_usd": 0.004159
+  }
+}

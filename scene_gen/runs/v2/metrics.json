@@ -1,0 +1,18 @@
+{
+  "version": "v2",
+  "model": "google/gemini-4-hydrogen",
+  "stages": {
+    "stage3b": {
+      "elapsed_s": 73.04,
+      "usage": {
+        "prompt_tokens": 23014,
+        "completion_tokens": 11283,
+        "total_tokens": 34297,
+        "cost": 0.117952065
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "total_cost_usd": 0.117952,
+  "total_elapsed_s": 73.05
+}

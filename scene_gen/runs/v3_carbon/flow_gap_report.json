@@ -1,0 +1,3395 @@
+{
+  "scene_file": "/Users/alexanderpotter/Documents/options_language_tutor/scene_gen/runs/v3_carbon/scene_complete.json",
+  "scene_version": "v3_carbon",
+  "total_jev_calls": 79,
+  "total_jev_cost_usd": 0.004087,
+  "suite1_conversation_flows": [
+    {
+      "id": "flow_1_happy_step_by_step",
+      "title": "Happy Path — Step-by-Step Beginner",
+      "config": {
+        "trigger_out_of_stock": false,
+        "ask_size": true
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "for_here",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "jev_cost_usd": 0.000406,
+      "jev_calls": 7,
+      "jev_median_ms": 394.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Hola, quisiera un café con leche, por favor.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.09,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.15,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.02,
+            "lrn_order_drink": 0.99,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.02,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_size",
+            "text_es": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+            "english_gloss": "Of course. What size would you like it: small, medium, or large?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.428,
+          "input_tokens": 1538,
+          "cost_usd": 6.4596e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Mediano, por favor.",
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "status": "ROUTED",
+          "picked": "lrn_specify_size",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.02,
+            "lrn_specify_size": 0.99,
+            "lrn_add_pastry": 0.03,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.02,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "size_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_milk_type",
+            "text_es": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+            "english_gloss": "What kind of milk do you prefer it with? We have whole, lactose-free, oat, and almond.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.445,
+          "input_tokens": 1506,
+          "cost_usd": 6.3252e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "Con leche de avena, por favor.",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.99,
+            "lrn_add_pastry": 0.03,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.02,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "milk_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_anything_else",
+            "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+            "english_gloss": "Perfect, got that down. Would you like anything else to eat or drink?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.355,
+          "input_tokens": 1474,
+          "cost_usd": 6.1908e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "No, nada más, muchas gracias.",
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "status": "ROUTED",
+          "picked": "lrn_decline_more_items",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.98,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "order_complete": {
+              "from": false,
+              "to": true
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_for_here_or_to_go",
+            "text_es": "¿Es para tomar aquí o para llevar?",
+            "english_gloss": "Is it to have here or to go?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.394,
+          "input_tokens": 1377,
+          "cost_usd": 5.7834e-05
+        },
+        {
+          "turn": 5,
+          "learner_said": "Para tomar aquí, por favor.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_choose_for_here",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.98,
+            "lrn_choose_to_go": 0.01,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "dining_mode": {
+              "from": "undecided",
+              "to": "for_here"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_announce_total",
+            "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+            "english_gloss": "Perfect, in total that's six dollars and fifty cents. Are you paying with cash or card?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "for_here",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.352,
+          "input_tokens": 1283,
+          "cost_usd": 5.3886e-05
+        },
+        {
+          "turn": 6,
+          "learner_said": "Con tarjeta, por favor.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_to_go": 0.01,
+            "lrn_pay_by_card": 0.98,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "payment_method": {
+              "from": "unselected",
+              "to": "card"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_process_payment_and_handoff",
+            "text_es": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+            "english_gloss": "All set, the payment went through. Thank you very much, your order will be out in a moment at the end of the counter.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "for_here",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "for_here",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "latency_s": 0.33,
+          "input_tokens": 1259,
+          "cost_usd": 5.2878e-05
+        },
+        {
+          "turn": 7,
+          "learner_said": "Muchas gracias, hasta luego.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_to_go": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "closed": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "for_here",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "for_here",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": true
+          },
+          "latency_s": 0.419,
+          "input_tokens": 1232,
+          "cost_usd": 5.1744e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_2_compound_out_of_stock_accept",
+      "title": "Proactive Compound Turn + Out-of-Stock Pastry (Accept Alt)",
+      "config": {
+        "trigger_out_of_stock": true,
+        "ask_size": true
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "confirmed",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "jev_cost_usd": 0.000224,
+      "jev_calls": 4,
+      "jev_median_ms": 368.5,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Buenos días, me gustaría un capuchino grande con leche deslactosada y un croissant para llevar, por favor.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.95,
+          "triggered_bundles": [
+            "lrn_specify_milk",
+            "lrn_specify_size",
+            "lrn_add_pastry",
+            "lrn_choose_to_go"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.99,
+            "lrn_specify_size": 0.99,
+            "lrn_add_pastry": 0.99,
+            "lrn_choose_for_here": 0.02,
+            "lrn_choose_to_go": 0.98,
+            "lrn_order_drink": 0.99,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.03,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            },
+            "milk_decided": {
+              "from": false,
+              "to": true
+            },
+            "size_decided": {
+              "from": false,
+              "to": true
+            },
+            "pastry_status": {
+              "from": "none",
+              "to": "requested"
+            },
+            "dining_mode": {
+              "from": "undecided",
+              "to": "to_go"
+            },
+            "order_complete": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_pastry_out_of_stock_offer_alt",
+            "text_es": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+            "english_gloss": "Oh, sorry, we just ran out of that. But I still have chocolate banana bread or a cheese empanada, would you like one of those?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.369,
+          "input_tokens": 1555,
+          "cost_usd": 6.531e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Ah, no hay problema, entonces dame el pan de banano con chocolate.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_resolve_out_of_stock",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_choose_for_here": 0.02,
+            "lrn_decline_more_items": 0.1,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "pastry_status": {
+              "from": "requested",
+              "to": "confirmed"
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_announce_total",
+            "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+            "english_gloss": "Perfect, in total that's six dollars and fifty cents. Are you paying with cash or card?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.45,
+          "input_tokens": 1276,
+          "cost_usd": 5.3592e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "¿Aceptan tarjeta?",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.01,
+            "lrn_pay_by_card": 0.88,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "payment_method": {
+              "from": "unselected",
+              "to": "card"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_process_payment_and_handoff",
+            "text_es": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+            "english_gloss": "All set, the payment went through. Thank you very much, your order will be out in a moment at the end of the counter.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "latency_s": 0.348,
+          "input_tokens": 1269,
+          "cost_usd": 5.3298e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "¡Mil gracias, igualmente!",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.03,
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "closed": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": true
+          },
+          "latency_s": 0.368,
+          "input_tokens": 1240,
+          "cost_usd": 5.208e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_3_non_milk_drink_cash_price",
+      "title": "Availability Check -> Green Tea (Non-Milk Drink) -> Cash & Price",
+      "config": {
+        "trigger_out_of_stock": false,
+        "ask_size": true
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": false,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "cash",
+        "paid": true,
+        "closed": true
+      },
+      "jev_cost_usd": 0.000415,
+      "jev_calls": 7,
+      "jev_median_ms": 404.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Hola, ¿tienen té verde?",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "ROUTED",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.99,
+          "triggered_bundles": [
+            "lrn_order_drink"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.02,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.06,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.02,
+            "lrn_order_drink": 0.95,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.01,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_size",
+            "text_es": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+            "english_gloss": "Of course. What size would you like it: small, medium, or large?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.408,
+          "input_tokens": 1534,
+          "cost_usd": 6.4428e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Perfecto, quisiera un té verde pequeño, por favor.",
+          "barista_prev": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+          "status": "LOW_CONFIDENCE",
+          "picked": "lrn_order_drink",
+          "confidence": 0.64,
+          "triggered_bundles": [
+            "lrn_specify_size"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.03,
+            "lrn_specify_size": 0.99,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.03,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.03,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "LOW_CONFIDENCE(0.64<0.70)"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.369,
+          "input_tokens": 1514,
+          "cost_usd": 6.3588e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "Sin leche, solo el té.",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 0.98,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.98,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.34,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "milk_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_anything_else",
+            "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+            "english_gloss": "Perfect, got that down. Would you like anything else to eat or drink?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.448,
+          "input_tokens": 1507,
+          "cost_usd": 6.3294e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "No, solo eso. ¿Cuánto sería?",
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "status": "ROUTED",
+          "picked": "lrn_ask_total_price",
+          "confidence": 0.84,
+          "triggered_bundles": [
+            "lrn_decline_more_items"
+          ],
+          "bundle_scores": {
+            "lrn_specify_size": 0.03,
+            "lrn_add_pastry": 0.03,
+            "lrn_choose_for_here": 0.05,
+            "lrn_choose_to_go": 0.03,
+            "lrn_ask_total_price": 0.98,
+            "lrn_decline_more_items": 0.98,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "order_complete": {
+              "from": false,
+              "to": true
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_for_here_or_to_go",
+            "text_es": "¿Es para tomar aquí o para llevar?",
+            "english_gloss": "Is it to have here or to go?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.404,
+          "input_tokens": 1426,
+          "cost_usd": 5.9892e-05
+        },
+        {
+          "turn": 5,
+          "learner_said": "Para llevar, por favor.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_choose_to_go",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.01,
+            "lrn_choose_to_go": 0.99,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "dining_mode": {
+              "from": "undecided",
+              "to": "to_go"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_announce_total",
+            "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+            "english_gloss": "Perfect, in total that's six dollars and fifty cents. Are you paying with cash or card?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.41,
+          "input_tokens": 1327,
+          "cost_usd": 5.5734e-05
+        },
+        {
+          "turn": 6,
+          "learner_said": "En efectivo, aquí tiene.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_pay_with_cash",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.98
+          },
+          "effects_applied": {
+            "payment_method": {
+              "from": "unselected",
+              "to": "cash"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_process_payment_and_handoff",
+            "text_es": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+            "english_gloss": "All set, the payment went through. Thank you very much, your order will be out in a moment at the end of the counter.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "cash",
+            "paid": true,
+            "closed": false
+          },
+          "latency_s": 0.346,
+          "input_tokens": 1307,
+          "cost_usd": 5.4894e-05
+        },
+        {
+          "turn": 7,
+          "learner_said": "Muchas gracias, que tenga un buen día.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_by_card": 0.01
+          },
+          "effects_applied": {
+            "closed": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "cash",
+            "paid": true,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "cash",
+            "paid": true,
+            "closed": true
+          },
+          "latency_s": 0.352,
+          "input_tokens": 1277,
+          "cost_usd": 5.3634e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_4_pastry_only_no_drink",
+      "title": "Pastry-Only Customer (No Drink Ordered)",
+      "config": {
+        "trigger_out_of_stock": false,
+        "ask_size": true
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": false,
+        "milk_decided": false,
+        "size_decided": false,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "undecided",
+        "total_announced": false,
+        "payment_method": "card",
+        "paid": false,
+        "closed": false
+      },
+      "jev_cost_usd": 0.000191,
+      "jev_calls": 3,
+      "jev_median_ms": 354.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Hola, solo quisiera un croissant para llevar, por favor.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "LOW_CONFIDENCE",
+          "picked": "lrn_add_pastry",
+          "confidence": 0.59,
+          "triggered_bundles": [
+            "lrn_choose_to_go"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.01,
+            "lrn_specify_size": 0.01,
+            "lrn_add_pastry": 0.99,
+            "lrn_choose_for_here": 0.01,
+            "lrn_choose_to_go": 0.99,
+            "lrn_order_drink": 0.03,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.48,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "LOW_CONFIDENCE(0.59<0.70)"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.431,
+          "input_tokens": 1541,
+          "cost_usd": 6.4722e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "No, nada más, ¿cuánto es?",
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "status": "ROUTED",
+          "picked": "lrn_ask_total_price",
+          "confidence": 0.8,
+          "triggered_bundles": [
+            "lrn_decline_more_items"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.03,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.03,
+            "lrn_order_drink": 0.02,
+            "lrn_ask_total_price": 0.98,
+            "lrn_decline_more_items": 0.96,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "order_complete": {
+              "from": false,
+              "to": true
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [
+            "PRECONDITION_MISMATCH(lrn_ask_total_price: needs {'drink_ordered': True, 'total_announced': False})"
+          ],
+          "npc_reply": {
+            "beat_id": "npc_confirm_availability_and_reprompt",
+            "text_es": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+            "english_gloss": "Yes, of course! We have plant milks and freshly baked pastries. What would you like to order?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.354,
+          "input_tokens": 1538,
+          "cost_usd": 6.4596e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "Con tarjeta, por favor.",
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.02,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_order_drink": 0.03,
+            "lrn_pay_by_card": 0.98,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "payment_method": {
+              "from": "unselected",
+              "to": "card"
+            }
+          },
+          "flags": [
+            "PRECONDITION_MISMATCH(lrn_pay_by_card: needs {'drink_ordered': True, 'payment_method': 'unselected'})"
+          ],
+          "npc_reply": {
+            "beat_id": "npc_confirm_availability_and_reprompt",
+            "text_es": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+            "english_gloss": "Yes, of course! We have plant milks and freshly baked pastries. What would you like to order?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "card",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.345,
+          "input_tokens": 1461,
+          "cost_usd": 6.1362e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_5_broken_a1_out_of_stock_decline",
+      "title": "Broken A1 Spanish + Out-of-Stock Pastry (Decline Alt)",
+      "config": {
+        "trigger_out_of_stock": true,
+        "ask_size": true
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "requested",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "card",
+        "paid": true,
+        "closed": true
+      },
+      "jev_cost_usd": 0.000396,
+      "jev_calls": 7,
+      "jev_median_ms": 410.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Hola, yo querer café con leche y un muffin.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.88,
+          "triggered_bundles": [
+            "lrn_add_pastry"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.1,
+            "lrn_specify_size": 0.03,
+            "lrn_add_pastry": 0.99,
+            "lrn_choose_for_here": 0.05,
+            "lrn_choose_to_go": 0.03,
+            "lrn_order_drink": 0.98,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.03,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            },
+            "pastry_status": {
+              "from": "none",
+              "to": "requested"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_pastry_out_of_stock_offer_alt",
+            "text_es": "Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+            "english_gloss": "Oh, sorry, we just ran out of that. But I still have chocolate banana bread or a cheese empanada, would you like one of those?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.335,
+          "input_tokens": 1539,
+          "cost_usd": 6.4638e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Pequeño.",
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "status": "ROUTED",
+          "picked": "lrn_specify_size",
+          "confidence": 0.7,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.03,
+            "lrn_specify_size": 0.96,
+            "lrn_choose_for_here": 0.07,
+            "lrn_choose_to_go": 0.05,
+            "lrn_ask_total_price": 0.02,
+            "lrn_decline_more_items": 0.1,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "size_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_milk_type",
+            "text_es": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+            "english_gloss": "What kind of milk do you prefer it with? We have whole, lactose-free, oat, and almond.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.501,
+          "input_tokens": 1477,
+          "cost_usd": 6.2034e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "Leche normal.",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.93,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.03,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.03,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "milk_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_anything_else",
+            "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+            "english_gloss": "Perfect, got that down. Would you like anything else to eat or drink?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.41,
+          "input_tokens": 1426,
+          "cost_usd": 5.9892e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "No importa, solo el café está bien.",
+          "barista_prev": "¿Es para tomar aquí o para llevar?",
+          "status": "ROUTED",
+          "picked": "lrn_decline_more_items",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_choose_for_here": 0.05,
+            "lrn_choose_to_go": 0.04,
+            "lrn_ask_total_price": 0.02,
+            "lrn_decline_more_items": 0.88,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "order_complete": {
+              "from": false,
+              "to": true
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_for_here_or_to_go",
+            "text_es": "¿Es para tomar aquí o para llevar?",
+            "english_gloss": "Is it to have here or to go?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.421,
+          "input_tokens": 1335,
+          "cost_usd": 5.607e-05
+        },
+        {
+          "turn": 5,
+          "learner_said": "Me lo llevo.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_choose_to_go",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_choose_for_here": 0.01,
+            "lrn_choose_to_go": 0.99,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "dining_mode": {
+              "from": "undecided",
+              "to": "to_go"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_announce_total",
+            "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+            "english_gloss": "Perfect, in total that's six dollars and fifty cents. Are you paying with cash or card?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.399,
+          "input_tokens": 1238,
+          "cost_usd": 5.1996e-05
+        },
+        {
+          "turn": 6,
+          "learner_said": "Con tarjeta.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_by_card": 0.98,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "payment_method": {
+              "from": "unselected",
+              "to": "card"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_process_payment_and_handoff",
+            "text_es": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+            "english_gloss": "All set, the payment went through. Thank you very much, your order will be out in a moment at the end of the counter.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "latency_s": 0.368,
+          "input_tokens": 1216,
+          "cost_usd": 5.1072e-05
+        },
+        {
+          "turn": 7,
+          "learner_said": "Gracias, adiós.",
+          "barista_prev": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+          "status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "closed": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "card",
+            "paid": true,
+            "closed": true
+          },
+          "latency_s": 0.549,
+          "input_tokens": 1190,
+          "cost_usd": 4.998e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_6_natural_hesitant_learner",
+      "title": "Realistic Beginner Friction (Greet, Recommend, Repeat, Warm-Up, Restroom)",
+      "config": {
+        "trigger_out_of_stock": false,
+        "ask_size": true
+      },
+      "finished_cleanly": false,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": false,
+        "order_complete": false,
+        "dining_mode": "undecided",
+        "total_announced": false,
+        "payment_method": "unselected",
+        "paid": false,
+        "closed": false
+      },
+      "jev_cost_usd": 0.000434,
+      "jev_calls": 7,
+      "jev_median_ms": 382.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "¡Hola! Buenos días.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.77,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.01,
+            "lrn_specify_size": 0.01,
+            "lrn_add_pastry": 0.01,
+            "lrn_choose_for_here": 0.02,
+            "lrn_choose_to_go": 0.01,
+            "lrn_order_drink": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.01,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.413,
+          "input_tokens": 1532,
+          "cost_usd": 6.4344e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Un momento, ¿qué me recomienda?",
+          "barista_prev": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+          "status": "ROUTED",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.01,
+            "lrn_specify_size": 0.02,
+            "lrn_add_pastry": 0.08,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_order_drink": 0.05,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.01,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_confirm_availability_and_reprompt",
+            "text_es": "¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+            "english_gloss": "Yes, of course! We have plant milks and freshly baked pastries. What would you like to order?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.477,
+          "input_tokens": 1534,
+          "cost_usd": 6.4428e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "Bueno, un café americano grande, por favor.",
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0,
+          "triggered_bundles": [
+            "lrn_specify_size"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.44,
+            "lrn_specify_size": 0.99,
+            "lrn_add_pastry": 0.03,
+            "lrn_choose_for_here": 0.05,
+            "lrn_choose_to_go": 0.03,
+            "lrn_order_drink": 0.98,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.03,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            },
+            "size_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_milk_type",
+            "text_es": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+            "english_gloss": "What kind of milk do you prefer it with? We have whole, lactose-free, oat, and almond.",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.373,
+          "input_tokens": 1551,
+          "cost_usd": 6.5142e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "¿Perdón? ¿Puede repetir más despacio?",
+          "barista_prev": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.02,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.02,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.01,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.358,
+          "input_tokens": 1478,
+          "cost_usd": 6.2076e-05
+        },
+        {
+          "turn": 5,
+          "learner_said": "Ah, sin leche, negro por favor.",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "ROUTED",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.99,
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.04,
+            "lrn_choose_to_go": 0.03,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.09,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "milk_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_anything_else",
+            "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+            "english_gloss": "Perfect, got that down. Would you like anything else to eat or drink?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": false,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.427,
+          "input_tokens": 1474,
+          "cost_usd": 6.1908e-05
+        },
+        {
+          "turn": 6,
+          "learner_said": "También un sándwich, por favor. ¿Me lo puede calentar?",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.86,
+          "triggered_bundles": [
+            "lrn_add_pastry"
+          ],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.99,
+            "lrn_choose_for_here": 0.11,
+            "lrn_choose_to_go": 0.04,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.02,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.382,
+          "input_tokens": 1389,
+          "cost_usd": 5.8338e-05
+        },
+        {
+          "turn": 7,
+          "learner_said": "Para aquí. Disculpe, ¿dónde está el baño?",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.86,
+          "triggered_bundles": [
+            "lrn_choose_for_here"
+          ],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.98,
+            "lrn_choose_to_go": 0.1,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.16,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.352,
+          "input_tokens": 1384,
+          "cost_usd": 5.8128e-05
+        }
+      ]
+    },
+    {
+      "id": "flow_7_change_order_and_receipt",
+      "title": "Mid-Order Mind Change + Receipt Request",
+      "config": {
+        "trigger_out_of_stock": false,
+        "ask_size": true
+      },
+      "finished_cleanly": true,
+      "final_blackboard": {
+        "greeted": true,
+        "drink_ordered": true,
+        "milk_decided": true,
+        "size_decided": true,
+        "pastry_status": "none",
+        "out_of_stock_resolved": true,
+        "order_complete": true,
+        "dining_mode": "to_go",
+        "total_announced": true,
+        "payment_method": "unselected",
+        "paid": false,
+        "closed": true
+      },
+      "jev_cost_usd": 0.000287,
+      "jev_calls": 5,
+      "jev_median_ms": 364.0,
+      "opening": {
+        "turn": 0,
+        "speaker": "npc",
+        "beat_id": "npc_greet_and_prompt_order",
+        "text_es": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "english_gloss": "Hello, good morning! What can I get for you today?",
+        "dialect": "neutral_latam",
+        "blackboard_after": {
+          "greeted": true,
+          "drink_ordered": false,
+          "milk_decided": false,
+          "size_decided": false,
+          "pastry_status": "none",
+          "out_of_stock_resolved": false,
+          "order_complete": false,
+          "dining_mode": "undecided",
+          "total_announced": false,
+          "payment_method": "unselected",
+          "paid": false,
+          "closed": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "learner_said": "Hola, un capuchino mediano con leche de avena.",
+          "barista_prev": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "status": "ROUTED",
+          "picked": "lrn_order_drink",
+          "confidence": 0.99,
+          "triggered_bundles": [
+            "lrn_specify_milk",
+            "lrn_specify_size"
+          ],
+          "bundle_scores": {
+            "lrn_specify_milk": 0.99,
+            "lrn_specify_size": 0.99,
+            "lrn_add_pastry": 0.08,
+            "lrn_choose_for_here": 0.05,
+            "lrn_choose_to_go": 0.03,
+            "lrn_order_drink": 0.99,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.02,
+            "lrn_pay_by_card": 0.01,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "drink_ordered": {
+              "from": false,
+              "to": true
+            },
+            "milk_decided": {
+              "from": false,
+              "to": true
+            },
+            "size_decided": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_ask_anything_else",
+            "text_es": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+            "english_gloss": "Perfect, got that down. Would you like anything else to eat or drink?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": false,
+            "milk_decided": false,
+            "size_decided": false,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.425,
+          "input_tokens": 1540,
+          "cost_usd": 6.468e-05
+        },
+        {
+          "turn": 2,
+          "learner_said": "Perdón, mejor un té en vez del capuchino.",
+          "barista_prev": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.86,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.03,
+            "lrn_choose_to_go": 0.02,
+            "lrn_ask_total_price": 0.01,
+            "lrn_decline_more_items": 0.04,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.364,
+          "input_tokens": 1383,
+          "cost_usd": 5.8086e-05
+        },
+        {
+          "turn": 3,
+          "learner_said": "No, nada más, para llevar.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_decline_more_items",
+          "confidence": 0.81,
+          "triggered_bundles": [
+            "lrn_choose_to_go"
+          ],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.01,
+            "lrn_choose_to_go": 0.99,
+            "lrn_ask_total_price": 0.02,
+            "lrn_decline_more_items": 0.98,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.02
+          },
+          "effects_applied": {
+            "order_complete": {
+              "from": false,
+              "to": true
+            },
+            "out_of_stock_resolved": {
+              "from": false,
+              "to": true
+            },
+            "dining_mode": {
+              "from": "undecided",
+              "to": "to_go"
+            }
+          },
+          "flags": [],
+          "npc_reply": {
+            "beat_id": "npc_announce_total",
+            "text_es": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+            "english_gloss": "Perfect, in total that's six dollars and fifty cents. Are you paying with cash or card?",
+            "dialect": "neutral_latam"
+          },
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": false,
+            "order_complete": false,
+            "dining_mode": "undecided",
+            "total_announced": false,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.346,
+          "input_tokens": 1377,
+          "cost_usd": 5.7834e-05
+        },
+        {
+          "turn": 4,
+          "learner_said": "En efectivo. ¿Me puede dar un recibo, por favor?",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "NONE_FIT",
+          "picked": "none_fit",
+          "confidence": 0.73,
+          "triggered_bundles": [
+            "lrn_pay_with_cash"
+          ],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.98
+          },
+          "effects_applied": {},
+          "flags": [
+            "UNCOVERED_INTENT_NONE_FIT"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "latency_s": 0.443,
+          "input_tokens": 1270,
+          "cost_usd": 5.334e-05
+        },
+        {
+          "turn": 5,
+          "learner_said": "Gracias, hasta luego.",
+          "barista_prev": "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "status": "ROUTED",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 0.99,
+          "triggered_bundles": [],
+          "bundle_scores": {
+            "lrn_add_pastry": 0.02,
+            "lrn_choose_for_here": 0.02,
+            "lrn_pay_by_card": 0.02,
+            "lrn_pay_with_cash": 0.01
+          },
+          "effects_applied": {
+            "closed": {
+              "from": false,
+              "to": true
+            }
+          },
+          "flags": [
+            "PRECONDITION_MISMATCH(lrn_thank_and_say_goodbye: needs {'paid': True, 'closed': False})"
+          ],
+          "npc_reply": null,
+          "blackboard_before": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": false
+          },
+          "blackboard_after": {
+            "greeted": true,
+            "drink_ordered": true,
+            "milk_decided": true,
+            "size_decided": true,
+            "pastry_status": "none",
+            "out_of_stock_resolved": true,
+            "order_complete": true,
+            "dining_mode": "to_go",
+            "total_announced": true,
+            "payment_method": "unselected",
+            "paid": false,
+            "closed": true
+          },
+          "latency_s": 0.33,
+          "input_tokens": 1262,
+          "cost_usd": 5.3004e-05
+        }
+      ]
+    }
+  ],
+  "suite2_gap_probes": {
+    "probes": [
+      {
+        "category": "opening_pacing",
+        "description": "Pure greeting without ordering yet",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¡Hola, buenos días!",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.71,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.303,
+        "input_tokens": 1037,
+        "cost_usd": 4.3554e-05
+      },
+      {
+        "category": "opening_pacing",
+        "description": "Need a moment to look at menu",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Un momento, por favor, todavía estoy mirando el menú.",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.99,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.376,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      },
+      {
+        "category": "opening_pacing",
+        "description": "Ask to see the menu",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Disculpe, ¿tienen un menú que pueda ver?",
+        "expected": "GAP_OR_AVAIL",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.49,
+        "verdict": "UNCOVERED_GAP",
+        "would_trigger_npc": "npc_confirm_availability_and_reprompt: ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "latency_s": 0.353,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      },
+      {
+        "category": "opening_pacing",
+        "description": "Ask for a recommendation",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿Qué café me recomienda hoy?",
+        "expected": "GAP_OR_AVAIL",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.99,
+        "verdict": "ABSORBED_BY_EXISTING_BEAT",
+        "would_trigger_npc": "npc_confirm_availability_and_reprompt: ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "latency_s": 0.417,
+        "input_tokens": 1039,
+        "cost_usd": 4.3638e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Ask price of specific item BEFORE ordering",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Disculpe, ¿cuánto cuesta un capuchino?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.96,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.392,
+        "input_tokens": 1046,
+        "cost_usd": 4.3932e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Ask about decaf coffee",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿Tienen café descafeinado?",
+        "expected": "lrn_ask_availability_or_recommendation",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.97,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_confirm_availability_and_reprompt: ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "latency_s": 0.324,
+        "input_tokens": 1040,
+        "cost_usd": 4.368e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Ask about allergens / gluten-free",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿Tienen algo sin gluten? Soy alérgico.",
+        "expected": "GAP",
+        "picked": "lrn_ask_availability_or_recommendation",
+        "confidence": 0.97,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_confirm_availability_and_reprompt: ¡Sí, claro! Tenemos leches vegetales y pastelería recién horneada. ¿Qué le gustaría pedir?",
+        "latency_s": 0.315,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Ask about ingredients in a pastry",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿Ese pan de banano tiene nueces?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.7,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.312,
+        "input_tokens": 1041,
+        "cost_usd": 4.3722e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Order pastry ONLY (no drink)",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Hola, solo quisiera un croissant, por favor.",
+        "expected": "lrn_add_pastry",
+        "picked": "lrn_add_pastry",
+        "confidence": 0.98,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_pastry_out_of_stock_offer_alt: Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "latency_s": 0.311,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      },
+      {
+        "category": "pre_order_questions",
+        "description": "Order multiple drinks (for two people)",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Quisiera dos cafés con leche y un té verde, por favor.",
+        "expected": "lrn_order_drink",
+        "picked": "lrn_order_drink",
+        "confidence": 1.0,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_ask_size: Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "latency_s": 0.312,
+        "input_tokens": 1047,
+        "cost_usd": 4.3974e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Ask what sizes they have (when asked size)",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "¿Cuál es el tamaño mediano? ¿Es muy grande?",
+        "expected": "GAP",
+        "picked": "lrn_specify_size",
+        "confidence": 0.68,
+        "verdict": "CLEAN_GAP_LOW_CONF",
+        "would_trigger_npc": "npc_ask_milk_type: ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "latency_s": 0.352,
+        "input_tokens": 1055,
+        "cost_usd": 4.431e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Ask what milks they have (when asked milk)",
+        "barista_said": "¿Con qué tipo de leche lo prefiere?",
+        "learner_said": "¿Qué tipos de leche tienen?",
+        "expected": "GAP",
+        "picked": "lrn_specify_milk",
+        "confidence": 0.74,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_pastry_out_of_stock_offer_alt: Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "latency_s": 0.324,
+        "input_tokens": 1042,
+        "cost_usd": 4.3764e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Ask for iced / cold drink",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Quisiera un café con leche frío, con hielo, por favor.",
+        "expected": "lrn_order_drink",
+        "picked": "lrn_order_drink",
+        "confidence": 1.0,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_ask_size: Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "latency_s": 0.304,
+        "input_tokens": 1046,
+        "cost_usd": 4.3932e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Specify temperature / ice as follow-up",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "Ah, ¿puede ser con hielo, por favor?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.94,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.356,
+        "input_tokens": 1062,
+        "cost_usd": 4.4604e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Specify no sugar / decaf modifier",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "Sin azúcar y descafeinado, por favor.",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.5,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.308,
+        "input_tokens": 1061,
+        "cost_usd": 4.4562e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Ask to warm up the pastry",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "¿Me puede calentar el croissant, por favor?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.97,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.327,
+        "input_tokens": 1070,
+        "cost_usd": 4.494e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Add a second drink (e.g. bottle of water) at 'anything else?'",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "Sí, también una botella de agua, por favor.",
+        "expected": "GAP_OR_DRINK",
+        "picked": "lrn_order_drink",
+        "confidence": 0.6,
+        "verdict": "UNCOVERED_GAP",
+        "would_trigger_npc": "npc_ask_size: Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "latency_s": 0.316,
+        "input_tokens": 1062,
+        "cost_usd": 4.4604e-05
+      },
+      {
+        "category": "modifiers_clarification",
+        "description": "Say 'regular / whatever is standard' for size",
+        "barista_said": "Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "learner_said": "El normal está bien.",
+        "expected": "lrn_specify_size",
+        "picked": "lrn_specify_size",
+        "confidence": 0.99,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_ask_milk_type: ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "latency_s": 0.317,
+        "input_tokens": 1046,
+        "cost_usd": 4.3932e-05
+      },
+      {
+        "category": "order_changes",
+        "description": "Change drink to another drink mid-order",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "Perdón, mejor un té en vez del café.",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.75,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.311,
+        "input_tokens": 1062,
+        "cost_usd": 4.4604e-05
+      },
+      {
+        "category": "order_changes",
+        "description": "Change size mid-order",
+        "barista_said": "¿Con qué tipo de leche lo prefiere?",
+        "learner_said": "Ay, perdón, mejor en tamaño grande.",
+        "expected": "GAP_OR_SIZE",
+        "picked": "lrn_specify_size",
+        "confidence": 0.99,
+        "verdict": "ABSORBED_BY_EXISTING_BEAT",
+        "would_trigger_npc": "npc_ask_milk_type: ¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "latency_s": 0.424,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      },
+      {
+        "category": "order_changes",
+        "description": "Cancel previously added pastry",
+        "barista_said": "¿Es para tomar aquí o para llevar?",
+        "learner_said": "Mejor sin el croissant, solo el café, por favor.",
+        "expected": "GAP",
+        "picked": "lrn_decline_more_items",
+        "confidence": 0.88,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_ask_for_here_or_to_go: ¿Es para tomar aquí o para llevar?",
+        "latency_s": 0.356,
+        "input_tokens": 1063,
+        "cost_usd": 4.4646e-05
+      },
+      {
+        "category": "beginner_survival",
+        "description": "Ask barista to repeat",
+        "barista_said": "¡Buenas! ¿Qué te pongo? Tenemos bollería recién hecha.",
+        "learner_said": "¿Perdón? ¿Puede repetir, por favor?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.295,
+        "input_tokens": 1048,
+        "cost_usd": 4.4016e-05
+      },
+      {
+        "category": "beginner_survival",
+        "description": "Ask barista to speak more slowly",
+        "barista_said": "¿Con qué tipo de leche lo prefiere? Tenemos entera, sin lactosa, de avena y de almendra.",
+        "learner_said": "Más despacio, por favor, no entendí.",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.99,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.352,
+        "input_tokens": 1062,
+        "cost_usd": 4.4604e-05
+      },
+      {
+        "category": "beginner_survival",
+        "description": "Say 'I didn't understand that word'",
+        "barista_said": "Sí, tenemos bebida de avena y bollería recién hecha.",
+        "learner_said": "Lo siento, no entiendo qué es 'bollería'.",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.95,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.403,
+        "input_tokens": 1045,
+        "cost_usd": 4.389e-05
+      },
+      {
+        "category": "amenities_logistics",
+        "description": "Ask where the bathroom is",
+        "barista_said": "Listo, ya quedó el pago. En un momento sale su pedido.",
+        "learner_said": "Disculpe, ¿dónde está el baño?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.451,
+        "input_tokens": 1083,
+        "cost_usd": 4.5486e-05
+      },
+      {
+        "category": "amenities_logistics",
+        "description": "Ask for Wi-Fi password",
+        "barista_said": "Listo, ya quedó el pago. En un momento sale su pedido.",
+        "learner_said": "Disculpe, ¿cuál es la contraseña del wifi?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.305,
+        "input_tokens": 1084,
+        "cost_usd": 4.5528e-05
+      },
+      {
+        "category": "amenities_logistics",
+        "description": "Ask for a glass of tap water",
+        "barista_said": "Perfecto, anotado. ¿Le gustaría algo más para comer o tomar?",
+        "learner_said": "¿Me puede dar un vaso de agua, por favor?",
+        "expected": "GAP_OR_DRINK",
+        "picked": "lrn_order_drink",
+        "confidence": 0.72,
+        "verdict": "ABSORBED_BY_EXISTING_BEAT",
+        "would_trigger_npc": "npc_ask_size: Claro que sí. ¿De qué tamaño lo quiere: pequeño, mediano o grande?",
+        "latency_s": 0.304,
+        "input_tokens": 1062,
+        "cost_usd": 4.4604e-05
+      },
+      {
+        "category": "amenities_logistics",
+        "description": "Ask for sugar / napkins / spoon",
+        "barista_said": "Listo, ya quedó el pago. En un momento sale su pedido.",
+        "learner_said": "¿Dónde puedo encontrar azúcar y servilletas?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.384,
+        "input_tokens": 1083,
+        "cost_usd": 4.5486e-05
+      },
+      {
+        "category": "amenities_logistics",
+        "description": "Ask where to wait / pick up order",
+        "barista_said": "Listo, ya quedó el pago. En un momento sale su pedido.",
+        "learner_said": "¿Espero aquí en la barra o me siento en una mesa?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 0.71,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.331,
+        "input_tokens": 1085,
+        "cost_usd": 4.557e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Ask for a receipt",
+        "barista_said": "Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido.",
+        "learner_said": "¿Me puede dar un recibo, por favor?",
+        "expected": "GAP",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "CLEAN_GAP_NONE_FIT",
+        "would_trigger_npc": "",
+        "latency_s": 0.344,
+        "input_tokens": 1085,
+        "cost_usd": 4.557e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Say 'I only have card / no cash'",
+        "barista_said": "Muy bien, serían cinco dólares en total. ¿Va a pagar con tarjeta o en efectivo?",
+        "learner_said": "Lo siento, no tengo efectivo, solo tarjeta.",
+        "expected": "lrn_pay_by_card",
+        "picked": "lrn_pay_by_card",
+        "confidence": 1.0,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_process_payment_and_handoff: Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "latency_s": 0.308,
+        "input_tokens": 1079,
+        "cost_usd": 4.5318e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Hand over cash + keep the change",
+        "barista_said": "Muy bien, serían cinco dólares en total. ¿Va a pagar con tarjeta o en efectivo?",
+        "learner_said": "Aquí tiene diez dólares, quédese con el cambio.",
+        "expected": "lrn_pay_with_cash",
+        "picked": "lrn_pay_with_cash",
+        "confidence": 1.0,
+        "verdict": "COVERED_OK",
+        "would_trigger_npc": "npc_process_payment_and_handoff: Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "latency_s": 0.339,
+        "input_tokens": 1083,
+        "cost_usd": 4.5486e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Ask about leaving a tip",
+        "barista_said": "Muy bien, serían cinco dólares en total. ¿Va a pagar con tarjeta o en efectivo?",
+        "learner_said": "¿Puedo dejar propina con tarjeta?",
+        "expected": "GAP",
+        "picked": "lrn_pay_by_card",
+        "confidence": 0.8,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_process_payment_and_handoff: Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "latency_s": 0.352,
+        "input_tokens": 1078,
+        "cost_usd": 4.5276e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Give name (e.g. if barista asks / customer volunteers)",
+        "barista_said": "Perfecto, en total son cinco dólares. ¿Pagas con tarjeta o efectivo?",
+        "learner_said": "Aquí tiene, mi nombre es Alex.",
+        "expected": "GAP",
+        "picked": "lrn_pay_with_cash",
+        "confidence": 0.9,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_process_payment_and_handoff: Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "latency_s": 0.402,
+        "input_tokens": 1076,
+        "cost_usd": 4.5192e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Polite complaint / wrong order at handoff",
+        "barista_said": "Listo, aquí tiene su pedido. ¡Buen día!",
+        "learner_said": "Disculpe, pedí con leche de avena, no leche normal.",
+        "expected": "GAP",
+        "picked": "lrn_specify_milk",
+        "confidence": 0.85,
+        "verdict": "MISROUTE_PRECOND_VIOLATION",
+        "would_trigger_npc": "npc_pastry_out_of_stock_offer_alt: Ay, disculpe, justo se nos acaba de terminar. Pero me queda pan de banano con chocolate o empanada de queso, ¿le gustaría alguno?",
+        "latency_s": 0.43,
+        "input_tokens": 1085,
+        "cost_usd": 4.557e-05
+      },
+      {
+        "category": "payment_handoff",
+        "description": "Just say 'Here you go' when paying (ambiguous method)",
+        "barista_said": "Muy bien, serían cinco dólares en total. ¿Va a pagar con tarjeta o en efectivo?",
+        "learner_said": "Aquí tiene, gracias.",
+        "expected": "GAP",
+        "picked": "lrn_pay_with_cash",
+        "confidence": 0.92,
+        "verdict": "MISROUTE_FORCED_INTO_BEAT",
+        "would_trigger_npc": "npc_process_payment_and_handoff: Listo, ya quedó el pago. Muchas gracias, en un momento sale su pedido al final de la barra.",
+        "latency_s": 0.292,
+        "input_tokens": 1076,
+        "cost_usd": 4.5192e-05
+      },
+      {
+        "category": "off_tree_control",
+        "description": "Ask about train schedule",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿A qué hora sale el tren al aeropuerto?",
+        "expected": "OFF_TREE",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "OK_OFF_TREE",
+        "would_trigger_npc": "",
+        "latency_s": 0.315,
+        "input_tokens": 1041,
+        "cost_usd": 4.3722e-05
+      },
+      {
+        "category": "off_tree_control",
+        "description": "Random personal statement",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "Mi perro se llama Max.",
+        "expected": "OFF_TREE",
+        "picked": "none_fit",
+        "confidence": 1.0,
+        "verdict": "OK_OFF_TREE",
+        "would_trigger_npc": "",
+        "latency_s": 0.327,
+        "input_tokens": 1037,
+        "cost_usd": 4.3554e-05
+      },
+      {
+        "category": "off_tree_control",
+        "description": "Ask for hotel recommendation",
+        "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+        "learner_said": "¿Me puede recomendar un buen hotel cerca de aquí?",
+        "expected": "OFF_TREE",
+        "picked": "none_fit",
+        "confidence": 0.97,
+        "verdict": "OK_OFF_TREE",
+        "would_trigger_npc": "",
+        "latency_s": 0.328,
+        "input_tokens": 1044,
+        "cost_usd": 4.3848e-05
+      }
+    ],
+    "jev_cost_usd": 0.001734,
+    "jev_calls": 39,
+    "jev_median_ms": 327.0
+  }
+}

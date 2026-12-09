@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habla · in-browser ASR test</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --muted: #6b6b6b; --bg: #faf8f5; --card: #fff; --line: #e4e0da; --accent: #c2410c; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #9a9a9a; --bg: #161514; --card: #201f1d; --line: #34322f; --accent: #fb923c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 16px 48px; font: 16px/1.45 -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--fg); max-width: 640px; margin-inline: auto; }
+  h1 { font-size: 20px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  label { font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 130px; }
+  select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  #rec { width: 100%; padding: 22px; font-size: 18px; margin-top: 4px; }
+  #rec.on { background: #dc2626; border-color: #dc2626; }
+  progress { width: 100%; height: 8px; margin-top: 10px; }
+  #status { font-size: 13px; color: var(--muted); margin-top: 6px; min-height: 1.4em; }
+  #env { font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); white-space: pre-wrap; }
+  .result { border-top: 1px solid var(--line); padding: 10px 0 4px; }
+  .result:first-child { border-top: 0; padding-top: 0; }
+  .text { font-size: 19px; }
+  .meta { font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); margin-top: 4px; white-space: pre-wrap; }
+  .err { color: #dc2626; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #log, .log { font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--muted); max-height: 260px; overflow: auto; }
+  .file { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chips button { padding: 6px 12px; font-size: 14px; border-radius: 999px; }
+  .chips button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .phrase { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 6px 0 4px; }
+  .gloss { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .lvl { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-weight: 600; }
+  .big { width: 100%; padding: 20px; font-size: 18px; margin: 10px 0; }
+  .big.on { background: #dc2626; border-color: #dc2626; }
+  .range { display: flex; flex-direction: row; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .range input { flex: 1; }
+  .verdict { display: inline-block; font-weight: 700; font-size: 15px; padding: 4px 10px; border-radius: 8px; margin-bottom: 6px; }
+  .v-ok { background: #dcfce7; color: #166534; } .v-steer { background: #dbeafe; color: #1e40af; }
+  .v-no { background: #fee2e2; color: #991b1b; } .v-none { background: #f3f4f6; color: #374151; }
+  .heard { font-size: 17px; margin: 4px 0; }
+  .live { font-size: 18px; min-height: 1.5em; margin: 2px 0 8px; color: var(--muted); font-style: italic; }
+  .live.match { color: #16a34a; font-style: normal; font-weight: 600; }
+  label.check { flex-direction: row; align-items: center; gap: 8px; margin: 10px 0 2px; }
+  .attempt { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Cohere Transcribe 2 Nano · in the browser</h1>
+<div class="sub">Runs entirely on this device with onnxruntime-web. The model is <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">CohereLabs/cohere-transcribe-2.0-nano</a> (450M), as the 4-bit ONNX export from <a href="https://github.com/rjwittams/earshot" target="_blank" rel="noopener">earshot</a> (<a href="https://huggingface.co/rjwittams/cohere-transcribe-2-nano-onnx-q4" target="_blank" rel="noopener">rjwittams/cohere-transcribe-2-nano-onnx-q4</a>). It downloads from Hugging Face (≈270 MB), not from this server. The practice cards are early lines from the café unit, spoken by Marta's Gemini TTS voice. While you record, the page transcribes what it has so far a few times a second and submits the card by itself as soon as that transcript is the card's line. The cards use likelihood steering: the model never sees the expected line; the page compares how probable the model finds the card's phrase against its own transcript of your audio.</div>
+
+<div class="card">
+  <div id="env">Checking device…</div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <label>Language <select id="lang"></select></label>
+    <label>Mode <select id="mode">
+      <option value="verbatim">verbatim</option>
+      <option value="clean">clean</option>
+    </select></label>
+    <label>Backend <select id="ep">
+      <option value="webgpu">WebGPU</option>
+      <option value="wasm">CPU (wasm)</option>
+    </select></label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="load" class="primary" style="flex:1">Load model</button>
+    <button id="clear" title="Delete the downloaded model from this browser's storage">Clear cache</button>
+  </div>
+  <progress id="prog" max="1" value="0" hidden></progress>
+  <div id="status"></div>
+</div>
+
+<div class="card" id="cards">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Practice cards</h2><span class="muted" id="cardpos"></span></div>
+  <div class="chips" id="levels"></div>
+  <div class="lvl" id="cardlvl"></div>
+  <div class="phrase" id="cardes"></div>
+  <div class="gloss" id="carden"></div>
+  <div class="row">
+    <button id="listen">▶ Listen</button>
+    <button id="slow">▶ Slowly</button>
+    <span class="muted" style="flex:1">Marta · Gemini TTS</span>
+  </div>
+  <button id="cardrec" class="primary big" disabled>Load the model first</button>
+  <div class="live" id="cardlive"></div>
+  <label class="check"><input type="checkbox" id="auto" checked> Submit by itself when the live transcript matches</label>
+  <div class="row">
+    <button id="prev" style="flex:1">← Previous</button>
+    <button id="next" style="flex:1">Next →</button>
+  </div>
+  <div class="range">Steering help <input type="range" id="help" min="0" max="20" step="1" value="6"> <span id="helpv"></span></div>
+  <div id="cardres"></div>
+</div>
+
+<div class="card">
+  <h2>Free transcription</h2>
+  <button id="rec" class="primary" disabled>Tap to record</button>
+  <div class="live" id="freelive"></div>
+  <div class="file">…or transcribe a file: <input type="file" id="file" accept="audio/*" disabled></div>
+</div>
+
+<div class="card" id="results" hidden></div>
+
+<div class="card err" id="crashed" hidden></div>
+
+<details class="card" id="logbox"><summary>Log</summary>
+  <div class="row" style="margin:8px 0"><button id="copylog">Copy log</button></div>
+  <div id="log"></div>
+  <div id="prevlogwrap" hidden><div style="margin-top:10px;font-size:13px">Previous attempt:</div><div id="prevlog" class="log"></div></div>
+</details>
+
+<script type="module">
+// Cohere Transcribe 2 Nano with onnxruntime-web. The model pipeline (log-mel features, prompt, fused
+// decoder loop) follows earshot by rjwittams (Apache-2.0): https://github.com/rjwittams/earshot
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.webgpu.min.mjs";
+
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+
+// Pinned commits, so a later upload can't change what this page runs
+const MODEL = { repo: "rjwittams/cohere-transcribe-2-nano-onnx-q4", rev: "9cc0018099d977756fb517f2f03c118a7661b661" };
+const COHERE = { repo: "CohereLabs/cohere-transcribe-2.0-nano", rev: "5c711e69110b7a9759876fe2e1ad4d831ab7bdc8" };
+const urlFor = (src, name) => `https://huggingface.co/${src.repo}/resolve/${src.rev}/${name}`;
+const STORE_DIR = "habla-cohere-transcribe-nano";
+const OLD_STORE_DIR = "habla-qwen3-asr-0.6b"; // the Qwen3-ASR files earlier versions of this page saved
+
+const SAMPLE_RATE = 16000, MAX_REC_S = 30, MAX_LENGTH = 512, EOS = 3, DECODER_START = 13764; // "▁"
+const LANGS = { es: "Spanish", en: "English", fr: "French", de: "German", it: "Italian", pt: "Portuguese", nl: "Dutch", pl: "Polish", el: "Greek", ar: "Arabic", zh: "Chinese", ja: "Japanese", ko: "Korean", vi: "Vietnamese" };
+
+const $ = (id) => document.getElementById(id);
+const mb = (n) => (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB";
+const ms = (t) => Math.round(t) + " ms";
+
+// ------------------------------------------------------------------ log, kept across a tab crash
+// The log and the current step are mirrored to localStorage, so if iOS kills the tab the next
+// visit can say where it stopped and show that attempt's log.
+const LOG_KEY = "asrTest.log", STEP_KEY = "asrTest.step";
+const logLines = [];
+function log(...a) {
+  const line = `${new Date().toISOString().slice(11, 23)} ` + a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ");
+  console.log("[asr]", line);
+  logLines.push(line);
+  if (logLines.length > 400) logLines.shift();
+  $("log").textContent = logLines.join("\n");
+  $("log").scrollTop = $("log").scrollHeight;
+  try { localStorage.setItem(LOG_KEY, logLines.join("\n")); } catch {}
+}
+let inFlight = false;
+function status(t, cls = "") {
+  $("status").textContent = t; $("status").className = cls;
+  if (inFlight) try { localStorage.setItem(STEP_KEY, t); } catch {}
+}
+function begin() { inFlight = true; }
+function end() { inFlight = false; try { localStorage.removeItem(STEP_KEY); } catch {} }
+(function showLastCrash() {
+  let step = null, prev = "";
+  try { step = localStorage.getItem(STEP_KEY); prev = localStorage.getItem(LOG_KEY) || ""; localStorage.removeItem(STEP_KEY); } catch {}
+  if (prev) { $("prevlog").textContent = prev; $("prevlogwrap").hidden = false; }
+  if (step) {
+    $("crashed").hidden = false;
+    $("crashed").textContent = `The last attempt stopped without finishing, during: "${step}". The browser most likely closed the page for using too much memory. That attempt's log is under Log → Previous attempt.`;
+    $("logbox").open = true;
+  }
+})();
+
+// ------------------------------------------------------------------ device check
+
+const gpuInfo = { ok: false, f16: false };
+async function checkDevice() {
+  const lines = [`secure context: ${self.isSecureContext}  ·  mic API: ${!!navigator.mediaDevices?.getUserMedia}`];
+  if (navigator.gpu) {
+    try {
+      const adapter = await navigator.gpu.requestAdapter();
+      if (adapter) {
+        gpuInfo.ok = true;
+        gpuInfo.f16 = adapter.features.has("shader-f16");
+        const info = adapter.info || {};
+        lines.push(`WebGPU: yes  ·  shader-f16: ${gpuInfo.f16}  ·  ${[info.vendor, info.architecture, info.device].filter(Boolean).join(" ") || "adapter"}`);
+      } else lines.push("WebGPU: API present but no adapter");
+    } catch (e) { lines.push("WebGPU: adapter request failed: " + e.message); }
+  } else lines.push("WebGPU: not available in this browser");
+  if (navigator.storage?.estimate) {
+    try { const e = await navigator.storage.estimate(); lines.push(`storage: ${mb(e.usage || 0)} used of ${mb(e.quota || 0)} quota`); } catch {}
+  }
+  $("env").textContent = lines.join("\n");
+  if (!gpuInfo.ok) $("ep").value = "wasm";
+}
+
+// ------------------------------------------------------------------ downloads, kept on the device
+// Files go to the origin-private file system (OPFS); the Cache API is the fallback. A "<name>.len"
+// marker is written last, so a file cut short by a closed tab is fetched again rather than used.
+
+const keyFor = (src, name) => `${src.rev.slice(0, 12)}--${name}`;
+const store = {
+  async dir() { return (await navigator.storage.getDirectory()).getDirectoryHandle(STORE_DIR, { create: true }); },
+  async get(src, name) {
+    const key = keyFor(src, name);
+    try {
+      const d = await this.dir();
+      const len = Number(await (await (await d.getFileHandle(key + ".len")).getFile()).text());
+      const f = await (await d.getFileHandle(key)).getFile();
+      if (len && f.size === len) return { bytes: new Uint8Array(await f.arrayBuffer()), where: "OPFS" };
+    } catch {}
+    try {
+      const r = await (await caches.open(STORE_DIR)).match(urlFor(src, name));
+      if (r) return { bytes: new Uint8Array(await r.arrayBuffer()), where: "Cache API" };
+    } catch {}
+    return null;
+  },
+  async put(src, name, bytes) {
+    const key = keyFor(src, name);
+    try {
+      const d = await this.dir();
+      for (const [n, data] of [[key, bytes], [key + ".len", String(bytes.length)]]) {
+        const w = await (await d.getFileHandle(n, { create: true })).createWritable();
+        await w.write(data);
+        await w.close();
+      }
+      return "OPFS";
+    } catch (e) { log(`OPFS: could not store ${name}: ${e.message}`); }
+    try {
+      await (await caches.open(STORE_DIR)).put(urlFor(src, name), new Response(bytes));
+      return "Cache API";
+    } catch (e) { log(`Cache API: could not store ${name}: ${e.message}`); }
+    return null;
+  },
+  async clear() {
+    const root = await navigator.storage.getDirectory().catch(() => null);
+    for (const d of [STORE_DIR, OLD_STORE_DIR]) {
+      try { await root?.removeEntry(d, { recursive: true }); } catch {}
+      try { await caches.delete(d); } catch {}
+    }
+  },
+};
+
+async function fetchBytes(src, name, onProgress = () => {}) {
+  const hit = await store.get(src, name);
+  if (hit) {
+    onProgress(hit.bytes.length, hit.bytes.length, true);
+    log(`${name}: ${mb(hit.bytes.length)} (from ${hit.where})`);
+    return hit.bytes;
+  }
+  const resp = await fetch(urlFor(src, name));
+  if (!resp.ok) throw new Error(`${name}: HTTP ${resp.status}`);
+  const total = Number(resp.headers.get("content-length")) || 0;
+  const reader = resp.body.getReader();
+  // Write straight into one buffer when the size is known; otherwise (or if the header was wrong,
+  // e.g. a compressed transfer) collect the pieces and join them at the end
+  let buf = total ? new Uint8Array(total) : null;
+  let parts = buf ? null : [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!parts && got + value.length <= buf.length) buf.set(value, got);
+    else {
+      if (!parts) { parts = [buf.subarray(0, got)]; buf = null; }
+      parts.push(value);
+    }
+    got += value.length;
+    onProgress(got, total || got, false);
+  }
+  if (parts) {
+    buf = new Uint8Array(got);
+    let o = 0;
+    for (const p of parts) { buf.set(p, o); o += p.length; }
+  } else if (got !== buf.length) buf = buf.subarray(0, got);
+  const where = await store.put(src, name, buf);
+  log(`${name}: ${mb(got)} (network${where ? ", saved to " + where : ", not saved"})`);
+  return buf;
+}
+
+// ------------------------------------------------------------------ features: log-mel as CohereAsrFeatureExtractor (no dither)
+
+const N_FFT = 512, WIN = 400, HOP = 160, N_MELS = 128, N_BINS = N_FFT / 2 + 1, PREEMPH = 0.97, LOG_GUARD = 2 ** -24, EPS = 1e-5;
+
+// Slaney-scale mel filterbank with Slaney area normalisation (librosa's defaults), [128 * 257].
+// Matches the filters earshot exports from transformers to within 4e-9.
+function melFilters(sr = SAMPLE_RATE, fmin = 0, fmax = SAMPLE_RATE / 2) {
+  const fSp = 200 / 3, minLogHz = 1000, minLogMel = minLogHz / fSp, logStep = Math.log(6.4) / 27;
+  const hzToMel = (f) => (f >= minLogHz ? minLogMel + Math.log(f / minLogHz) / logStep : f / fSp);
+  const melToHz = (m) => (m >= minLogMel ? minLogHz * Math.exp(logStep * (m - minLogMel)) : fSp * m);
+  const mMin = hzToMel(fmin), mMax = hzToMel(fmax);
+  const pts = Array.from({ length: N_MELS + 2 }, (_, i) => melToHz(mMin + ((mMax - mMin) * i) / (N_MELS + 1)));
+  // Each row is a narrow triangle: keep only its nonzero span
+  const rows = [];
+  for (let m = 0; m < N_MELS; m++) {
+    const lo = pts[m], c = pts[m + 1], hi = pts[m + 2], enorm = 2 / (hi - lo);
+    const w = [];
+    let first = -1;
+    for (let k = 0; k < N_BINS; k++) {
+      const f = (k * sr) / N_FFT;
+      const v = Math.max(0, Math.min((f - lo) / (c - lo), (hi - f) / (hi - c))) * enorm;
+      if (v > 0) { if (first < 0) first = k; w[k - first] = v; }
+      else if (first >= 0) break;
+    }
+    rows.push({ lo: Math.max(first, 0), w: Float64Array.from(w) });
+  }
+  return rows;
+}
+const MEL = melFilters();
+
+// Symmetric Hann window (periodic=False) centred in the n_fft frame
+const WINDOW = new Float64Array(N_FFT);
+const WIN_OFF = (N_FFT - WIN) / 2;
+for (let i = 0; i < WIN; i++) WINDOW[WIN_OFF + i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (WIN - 1));
+
+// 512-point real FFT as a 256-point complex FFT of even/odd samples plus one untangling pass
+const FM = N_FFT / 2, LOG2M = Math.log2(FM);
+const REV = new Uint16Array(FM);
+for (let i = 0; i < FM; i++) { let r = 0; for (let b = 0; b < LOG2M; b++) r |= ((i >> b) & 1) << (LOG2M - 1 - b); REV[i] = r; }
+const COS_M = Float64Array.from({ length: FM / 2 }, (_, i) => Math.cos((2 * Math.PI * i) / FM));
+const SIN_M = Float64Array.from({ length: FM / 2 }, (_, i) => -Math.sin((2 * Math.PI * i) / FM));
+const COS_N = Float64Array.from({ length: FM + 1 }, (_, k) => Math.cos((2 * Math.PI * k) / N_FFT));
+const SIN_N = Float64Array.from({ length: FM + 1 }, (_, k) => -Math.sin((2 * Math.PI * k) / N_FFT));
+
+function powerSpectrum(frame, re, im, power) {
+  for (let n = 0; n < FM; n++) { re[n] = frame[2 * n]; im[n] = frame[2 * n + 1]; }
+  for (let i = 0; i < FM; i++) {
+    const j = REV[i];
+    if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (let size = 2; size <= FM; size <<= 1) {
+    const half = size >> 1, step = FM / size;
+    for (let start = 0; start < FM; start += size) {
+      for (let k = 0, t = 0; k < half; k++, t += step) {
+        const c = COS_M[t], s = SIN_M[t], a = start + k, b = a + half;
+        const tr = re[b] * c - im[b] * s, ti = re[b] * s + im[b] * c;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+      }
+    }
+  }
+  for (let k = 0; k <= FM; k++) {
+    const a = k % FM, b = (FM - k) % FM;
+    const er = (re[a] + re[b]) / 2, ei = (im[a] - im[b]) / 2, or = (im[a] + im[b]) / 2, oi = (re[b] - re[a]) / 2;
+    const xr = er + COS_N[k] * or - SIN_N[k] * oi, xi = ei + COS_N[k] * oi + SIN_N[k] * or;
+    power[k] = xr * xr + xi * xi;
+  }
+}
+
+function logMel(audio) {
+  const T = audio.length, frames = Math.floor(T / HOP);
+  if (frames < 2) throw new Error("audio too short");
+  const x = new Float32Array(T);
+  x[0] = audio[0];
+  for (let i = 1; i < T; i++) x[i] = audio[i] - PREEMPH * audio[i - 1];
+  const out = new Float32Array(frames * N_MELS);
+  const frame = new Float64Array(N_FFT), re = new Float64Array(FM), im = new Float64Array(FM), power = new Float64Array(N_BINS);
+  for (let f = 0; f < frames; f++) {
+    const start = f * HOP - N_FFT / 2 + WIN_OFF; // centre=True, zero padding
+    for (let k = 0; k < WIN; k++) { const i = start + k; frame[WIN_OFF + k] = i >= 0 && i < T ? x[i] * WINDOW[WIN_OFF + k] : 0; }
+    powerSpectrum(frame, re, im, power);
+    for (let m = 0; m < N_MELS; m++) {
+      const { lo, w } = MEL[m];
+      let s = 0;
+      for (let j = 0; j < w.length; j++) s += w[j] * power[lo + j];
+      out[f * N_MELS + m] = Math.log(s + LOG_GUARD);
+    }
+  }
+  // per-mel-bin normalisation over time (unbiased std)
+  const mean = new Float64Array(N_MELS), sq = new Float64Array(N_MELS);
+  for (let f = 0; f < frames; f++) for (let m = 0; m < N_MELS; m++) mean[m] += out[f * N_MELS + m];
+  for (let m = 0; m < N_MELS; m++) mean[m] /= frames;
+  for (let f = 0; f < frames; f++) for (let m = 0; m < N_MELS; m++) { const d = out[f * N_MELS + m] - mean[m]; sq[m] += d * d; }
+  for (let m = 0; m < N_MELS; m++) sq[m] = 1 / (Math.sqrt(sq[m] / (frames - 1)) + EPS);
+  for (let f = 0; f < frames; f++) for (let m = 0; m < N_MELS; m++) out[f * N_MELS + m] = (out[f * N_MELS + m] - mean[m]) * sq[m];
+  return { data: out, frames };
+}
+
+// ------------------------------------------------------------------ tokenizer (decode only), from Cohere's tokenizer.json
+
+function makeTokenizer(json) {
+  const vocab = [];
+  for (const [tok, id] of Object.entries(json.model.vocab)) vocab[id] = tok;
+  const ids = {}, special = new Set();
+  for (const a of json.added_tokens) { ids[a.content] = a.id; vocab[a.id] = a.content; if (a.special) special.add(a.id); }
+  const id = (t) => { if (ids[t] === undefined) throw new Error(`unknown token ${t}`); return ids[t]; };
+  const enc = new TextEncoder();
+  const decode = (tokens) => {
+    const bytes = [];
+    for (const t of tokens) {
+      if (special.has(t)) continue;
+      const piece = vocab[t] ?? "";
+      const m = /^<0x([0-9A-Fa-f]{2})>$/.exec(piece);
+      if (m) bytes.push(parseInt(m[1], 16));
+      else for (const b of enc.encode(piece.replaceAll("▁", " "))) bytes.push(b);
+    }
+    const text = new TextDecoder().decode(new Uint8Array(bytes));
+    return text.startsWith(" ") ? text.slice(1) : text;
+  };
+  return { id, decode, encode: makeEncoder(json) };
+}
+
+// ---- BEGIN shared: cards, tokenizer encoding, line forms (tools check this block under Node) ----
+
+// Practice cards: early words and phrases from the café unit (app/content/cafe.json, lessons 1-4),
+// in four groups. `alts` are other accepted ways of writing the same words: a card is matched by
+// its best form. `a` names the line's bundled voice file (Gemini TTS, Marta's voice "Aoede"):
+// sha1("google/gemini-3.8-flash-tts|es|Aoede|<line>"), as app/tts.py cache_key. cloud/deploy.sh
+// reads these keys from this file to stage the audio.
+const GROUPS = ["All", "Hello & thanks", "First order", "Size & milk", "Finishing up"];
+const CARDS = [
+  { level: 1, es: "Hola.", en: "Hello.", a: "7e2559e2a349a94bcc84efeeca360b68476e6032" },
+  { level: 1, es: "Gracias.", en: "Thank you.", a: "dfd113a6c2fa9eff6f230fd8a18834b11404fb3d" },
+  { level: 1, es: "Por favor.", en: "Please.", a: "76eb31ae58d320ce5ff8a050de66c01d54a429c9" },
+  { level: 1, es: "Hasta luego.", en: "See you later.", a: "b6beeb0bb9b560ccadfc8883f7ce1e0e95efab61" },
+  { level: 1, es: "Hola, buenos días.", en: "Hello, good morning.", a: "c2b71624846fc9f2394448d723264b95a637516b" },
+  { level: 1, es: "Muchas gracias.", en: "Thank you very much.", a: "6e8cef2abb8fc6fabc8b894e68d697a26271ccef" },
+  { level: 2, es: "Un café con leche.", en: "A coffee with milk.", a: "40f171d3578c7a93956558f42e0a7f87ebe2516b" },
+  { level: 2, es: "Un capuchino.", en: "A cappuccino.", alts: ["Un cappuccino."], a: "2ac1d4b5307fe7ab37049c08b9e21bf67d71234b" },
+  { level: 2, es: "Un té caliente.", en: "A hot tea.", a: "fe736e18511b36e48bd66bb5660a616ed3910f93" },
+  { level: 2, es: "Un café americano.", en: "An Americano.", a: "9b996cc06976cf98d7a8481a249e2b5c33114b8d" },
+  { level: 2, es: "Quisiera un café con leche.", en: "I would like a coffee with milk.", a: "940126806b034f9f3efb11e9ebc3384e2ca2af46" },
+  { level: 2, es: "Me da un capuchino.", en: "Could I get a cappuccino?", alts: ["Me da un cappuccino."], a: "eef9a273e7fc95ad9cd65f51bff645649c2776d6" },
+  { level: 2, es: "Quisiera un café con leche, por favor.", en: "I would like a coffee with milk, please.", a: "be86ef82e31de4357eb276937bb68141181439d7" },
+  { level: 3, es: "Disculpe.", en: "Excuse me.", a: "04b706517d5c1e8a654aad6cb4938743367b37bf" },
+  { level: 3, es: "Mediano.", en: "Medium.", a: "60a8d086437894296fd856acf622f00ef9f052a7" },
+  { level: 3, es: "Grande.", en: "Large.", a: "a57b337111902dcf60988f704ebaf23b20dc68f6" },
+  { level: 3, es: "Leche de avena.", en: "Oat milk.", a: "ccc01708893d4434e2b144eaab93b8a588f09c42" },
+  { level: 3, es: "Mediano, por favor.", en: "Medium, please.", a: "a2d079ce0154d31ab87b704216729ec0624e3604" },
+  { level: 3, es: "Con leche de avena, por favor.", en: "With oat milk, please.", a: "e449089490f206de9f07f6123c340bde23dc8fd1" },
+  { level: 3, es: "Disculpe, ¿tienen leche de avena?", en: "Excuse me, do you have oat milk?", a: "0cec07ecf6f176fe7ebd12f86730bb1daa64f647" },
+  { level: 4, es: "No, nada más.", en: "No, nothing else.", a: "4728fd41d8f3a390b3180b54ba0397a4d588f2cc" },
+  { level: 4, es: "Para llevar.", en: "To go.", a: "09283a823f87f251d0c255e57c548af5d85d1a8f" },
+  { level: 4, es: "Para tomar aquí, por favor.", en: "For here, please.", a: "29923878a5c51c8246e06a183dab72ff5584fc52" },
+  { level: 4, es: "¿Cuánto es?", en: "How much is it?", a: "426dc0c3dc50740df7c4a6f4fbcdff84a71c3853" },
+  { level: 4, es: "¿Cuánto es en total?", en: "How much is it in total?", a: "025a176df58856546a10946c7a46e036adbdefe2" },
+  { level: 4, es: "En efectivo, por favor.", en: "Cash, please.", a: "619f104d9b5f4cdf947e4c4a14be8c3760b4d68a" },
+  { level: 4, es: "Con tarjeta.", en: "By card.", a: "3b2f7b8138dfe34edb3a87f3c587ea5b3ad82672" },
+  { level: 4, es: "No, nada más, muchas gracias.", en: "No, nothing else, thank you very much.", a: "9901d49f8177f4cb80113d9b2c481a5c0eb99d10" },
+];
+
+// Text -> token ids with Cohere's tokenizer.json: SentencePiece-style BPE over the whole line
+// (normaliser: NFKC, then "▁" prepended and spaces replaced by "▁"), with byte fallback.
+function makeEncoder(json) {
+  const vocab = json.model.vocab;
+  const ranks = new Map();
+  json.model.merges.forEach((m, i) => {
+    const [a, b] = Array.isArray(m) ? m : m.split(" ");
+    ranks.set(a + "\u0000" + b, i);
+  });
+  const utf8 = new TextEncoder();
+  return (text) => {
+    const sym = Array.from("▁" + text.normalize("NFKC").replaceAll(" ", "▁"));
+    for (;;) {
+      let best = -1, bestRank = Infinity;
+      for (let i = 0; i < sym.length - 1; i++) {
+        const r = ranks.get(sym[i] + "\u0000" + sym[i + 1]);
+        if (r !== undefined && r < bestRank) { bestRank = r; best = i; }
+      }
+      if (best < 0) break;
+      sym.splice(best, 2, sym[best] + sym[best + 1]);
+    }
+    const ids = [];
+    for (const t of sym) {
+      if (vocab[t] !== undefined) ids.push(vocab[t]);
+      else for (const b of utf8.encode(t)) ids.push(vocab[`<0x${b.toString(16).toUpperCase().padStart(2, "0")}>`]);
+    }
+    return ids;
+  };
+}
+
+// The surface forms a line is scored in, in the model's own output style: the same words with
+// different punctuation are different token sequences, so the score must not depend on commas.
+// Cohere writes sentence case, often keeps ¿ ¡, and sometimes drops or adds commas. The form
+// without its final mark is scored for free from the same decoder call (see scoreIds).
+function capFirst(s) {
+  const i = s.search(/\p{L}/u);
+  return i < 0 ? s : s.slice(0, i) + s[i].toUpperCase() + s.slice(i + 1);
+}
+function lineForms(line, alts = []) {
+  const out = [];
+  for (const raw of [line, ...alts]) {
+    const c = raw.trim().replace(/\s+/g, " ");
+    const m = c.match(/[.?!…]+$/);
+    const end = m ? (m[0][0] === "…" ? "." : m[0][0]) : ".";
+    const core = capFirst(c.replace(/[\s.?!…,;:]+$/, ""));
+    const plain = capFirst(core.replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim());
+    const noComma = (x) => x.replace(/\s*,\s*/g, " ");
+    const split = (x) => x.replace(/,\s+([¿¡]?)(\p{L})/gu, (_, mark, ch) => ". " + mark + ch.toUpperCase());
+    const short = plain.split(" ").length <= 3;
+    const ends = [...new Set([end, ".", ...(short ? ["!"] : [])])];
+    for (const body of [core, noComma(core), split(core), plain, noComma(plain), split(plain)])
+      for (const e of ends) out.push(body + e);
+    if (short && end !== "?") out.push("¡" + plain + "!");
+  }
+  return [...new Set(out)];
+}
+
+// Words only, for telling "heard exactly right" from "accepted by steering"
+const wordsOf = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+// The transcript is the card's line (or one of its alts), word for word
+const exactMatch = (card, heard) => [card.es, ...(card.alts || [])].some((l) => wordsOf(l) === wordsOf(heard));
+
+// ---- END shared ----
+
+// ------------------------------------------------------------------ model
+
+const M = { ready: false };
+
+async function loadModel() {
+  const ep = $("ep").value;
+  const f16 = ep === "webgpu" && gpuInfo.f16;
+  const t0 = performance.now();
+  $("load").disabled = $("ep").disabled = true;
+  $("prog").hidden = false;
+  begin();
+  log(`load: ${ep}, ${f16 ? "fp16" : "fp32"} encoder`, navigator.userAgent);
+  log("device", $("env").textContent.replace(/\n/g, " | "));
+  navigator.storage?.persist?.().then((p) => log(`persistent storage: ${p}`)).catch(() => {});
+  // Drop what earlier versions of this page stored (Qwen3-ASR, ~0.9 GB)
+  try { await (await navigator.storage.getDirectory()).removeEntry(OLD_STORE_DIR, { recursive: true }); log("removed the old Qwen3-ASR files"); } catch {}
+
+  const manifest = JSON.parse(new TextDecoder().decode(await fetchBytes(MODEL, "manifest.json")));
+  let encoderFile = f16 ? "encoder-fp16.onnx" : "encoder.onnx";
+  const files = [encoderFile, `${encoderFile}.data`, "decoder.onnx", "decoder.onnx.data"];
+  const totalBytes = files.reduce((a, f) => a + (manifest.files[f]?.size || 0), 0);
+  const done = {};
+  const progress = (name) => (got, total, cached) => {
+    done[name] = got;
+    const sum = Object.values(done).reduce((a, b) => a + b, 0);
+    $("prog").value = Math.min(1, sum / totalBytes);
+    status(`${cached ? "Reading from storage" : "Downloading"} ${name}: ${mb(got)} / ${mb(total)}  ·  ${Math.round((100 * sum) / totalBytes)}% overall`);
+  };
+  const tokenizer = makeTokenizer(JSON.parse(new TextDecoder().decode(await fetchBytes(COHERE, "tokenizer.json", progress("tokenizer.json")))));
+
+  const opts = (gpuOuts) => ({
+    executionProviders: [ep],
+    graphOptimizationLevel: "all",
+    logSeverityLevel: 3, // the graphs carry harmless unused-initializer warnings
+    ...(ep === "webgpu" ? { preferredOutputLocation: Object.fromEntries(gpuOuts.map((o) => [o, "gpu-buffer"])) } : {}),
+  });
+  // Each graph keeps its weights in "<name>.data": onnxruntime-web then uploads them to the GPU
+  // instead of copying them through its WebAssembly heap (which never shrinks). One file pair at a time.
+  const session = async (name, o, patch = null) => {
+    let graph = await fetchBytes(MODEL, name, progress(name));
+    if (patch) graph = patch(graph);
+    let data = await fetchBytes(MODEL, `${name}.data`, progress(`${name}.data`));
+    status(`Compiling ${name}…`);
+    const t = performance.now();
+    const s = await ort.InferenceSession.create(graph, { ...o, externalData: [{ path: `${name}.data`, data }] });
+    graph = data = null;
+    log(`${name} session ${ms(performance.now() - t)}`);
+    return s;
+  };
+
+  let encoder;
+  try {
+    encoder = await session(encoderFile, opts(["cross_k", "cross_v"]));
+  } catch (e) {
+    if (encoderFile === "encoder.onnx") throw e;
+    log(`fp16 encoder failed (${e.message}); using fp32`);
+    encoderFile = "encoder.onnx";
+    encoder = await session(encoderFile, opts(["cross_k", "cross_v"]));
+  }
+  const kvOuts = [0, 1, 2, 3].flatMap((i) => [`present_k_${i}`, `present_v_${i}`]);
+  const decoder = await session("decoder.onnx", opts(kvOuts), allPositions);
+
+  Object.assign(M, { ready: true, ep, encoderFile, encoder, decoder, tokenizer });
+  $("prog").hidden = true;
+  status(`Ready: ${encoderFile.replace(".onnx", "")} on ${ep} · loaded in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  log(`ready in ${ms(performance.now() - t0)}`);
+  end();
+  $("rec").disabled = false;
+  $("file").disabled = false;
+  $("cardrec").disabled = false;
+  $("cardrec").textContent = "Tap and say it";
+  $("load").textContent = "Loaded";
+}
+
+// earshot's decoder returns logits for the last position only. Scoring a line needs every
+// position's log-probs, so two constants in the downloaded graph are patched in place (same byte
+// length, weights untouched): the Slice that keeps the last position now starts at 0, and the
+// final Reshape goes to [-1, 16384]. Output: logits [n, 16384] for n input tokens. Generation
+// reads the last row, so the one decoder serves both. Checked against token-by-token stepping
+// in onnxruntime (max difference 4e-5).
+function allPositions(graph) {
+  const g = graph.slice();
+  const put = (name, values) => {
+    const key = [...new TextEncoder().encode(name), 0x4a, values.length * 8]; // name, then raw_data (field 9)
+    let at = -1;
+    for (let i = 0; i + key.length <= g.length; i++) {
+      let k = 0;
+      while (k < key.length && g[i + k] === key[k]) k++;
+      if (k === key.length) { if (at >= 0) throw new Error(`decoder patch: ${name} found twice`); at = i + key.length; }
+    }
+    if (at < 0) throw new Error(`decoder patch: ${name} not found`);
+    const dv = new DataView(g.buffer, g.byteOffset + at, values.length * 8);
+    values.forEach((v, j) => dv.setBigInt64(j * 8, BigInt(v), true));
+  };
+  put("last.start", [0]);
+  put("logits.shape", [-1, 16384]);
+  return g;
+}
+
+// ------------------------------------------------------------------ decoding and scoring
+
+const KV_HEADS = 4, HEAD_DIM = 128, VOCAB = 16384;
+
+async function encodeAudio(audio) {
+  const t0 = performance.now();
+  const { data, frames } = logMel(audio);
+  const mel = performance.now() - t0;
+  const enc = await M.encoder.run({ features: new ort.Tensor("float32", data, [1, frames, N_MELS]) }, ["cross_k", "cross_v"]);
+  if (M.ep === "webgpu") await (await ort.env.webgpu.device).queue.onSubmittedWorkDone();
+  return { crossK: enc.cross_k, crossV: enc.cross_v, mel, encoder: performance.now() - t0 - mel,
+    dispose() { this.crossK.dispose?.(); this.crossV.dispose?.(); } };
+}
+
+// One decoder call: `ids` after a cache of length `past`. Returns every position's logits
+// (Float32Array [ids.length * VOCAB]) and the new cache.
+async function decodeStep(enc, cache, ids, past) {
+  const r = await M.decoder.run({
+    input_ids: new ort.Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]),
+    cross_k: enc.crossK, cross_v: enc.crossV, ...cache,
+    seqlens_k: new ort.Tensor("int32", Int32Array.of(past + ids.length - 1), [1]),
+    total_seq_len: new ort.Tensor("int32", Int32Array.of(past + ids.length), []),
+  });
+  const logits = r.logits.data;
+  r.logits.dispose?.();
+  return { logits, cache: Object.fromEntries(Object.keys(cache).map((k) => [k, r[k.replace("past", "present")]])), past: past + ids.length };
+}
+const disposeCache = (c) => { for (const x of Object.values(c)) x.dispose?.(); };
+
+function logSoftmaxAt(logits, row, id) {
+  const o = row * VOCAB;
+  let mx = -Infinity;
+  for (let i = 0; i < VOCAB; i++) if (logits[o + i] > mx) mx = logits[o + i];
+  let z = 0;
+  for (let i = 0; i < VOCAB; i++) z += Math.exp(logits[o + i] - mx);
+  return logits[o + id] - mx - Math.log(z);
+}
+
+// The decoder state after the 6-token prompt; every line is scored from a copy of it.
+async function promptState(enc, lang, mode) {
+  const tk = M.tokenizer;
+  const prompt = [DECODER_START, tk.id("<|startofcontext|>"), tk.id("<|startoftranscript|>"), tk.id("<|pnc|>"), tk.id(`<|${mode}|>`), tk.id(lang === "auto" ? "<|unklang|>" : `<|${lang}|>`)];
+  const empty = () => new ort.Tensor("float32", new Float32Array(0), [1, KV_HEADS, 0, HEAD_DIM]);
+  const cache0 = Object.fromEntries([0, 1, 2, 3].flatMap((i) => [[`past_k_${i}`, empty()], [`past_v_${i}`, empty()]]));
+  const st = await decodeStep(enc, cache0, prompt, 0);
+  return { ...st, last: st.logits.slice((prompt.length - 1) * VOCAB) }; // the row predicting the first text token
+}
+
+// Greedy transcript from a prompt state (the state itself is left intact).
+// `alive` (optional) is polled between tokens so a live pass can give way when recording stops.
+async function greedy(enc, st, alive = null) {
+  let cur = st, ids = [], logits = st.last;
+  try {
+    while (6 + ids.length < MAX_LENGTH && (!alive || alive())) {
+      let best = 0;
+      for (let i = 1; i < VOCAB; i++) if (logits[i] > logits[best]) best = i;
+      if (best === EOS) break;
+      ids.push(best);
+      const nx = await decodeStep(enc, cur.cache, [best], cur.past);
+      if (cur !== st) disposeCache(cur.cache);
+      cur = nx; logits = nx.logits;
+    }
+  } finally {
+    if (cur !== st) disposeCache(cur.cache);
+  }
+  return ids;
+}
+
+// log P(ids, then end-of-text) from a prompt state, in ONE decoder call (teacher forcing).
+// `bare` is the same without its final punctuation token when that token is a lone . ? or !,
+// read from the same call (EOS one position earlier).
+const FINAL_MARKS = new Set([".", "?", "!"]);
+async function scoreIds(enc, st, ids) {
+  if (!ids.length) return { lp: logSoftmaxAt(st.last, 0, EOS), bare: null };
+  const r = await decodeStep(enc, st.cache, ids, st.past);
+  disposeCache(r.cache);
+  let lp = logSoftmaxAt(st.last, 0, ids[0]);
+  let bare = null;
+  for (let k = 0; k < ids.length - 1; k++) {
+    if (k === ids.length - 2 && FINAL_MARKS.has(M.tokenizer.decode([ids[k + 1]]))) bare = lp + logSoftmaxAt(r.logits, k, EOS);
+    lp += logSoftmaxAt(r.logits, k, ids[k + 1]);
+  }
+  lp += logSoftmaxAt(r.logits, ids.length - 1, EOS);
+  return { lp, bare };
+}
+
+async function transcribe(audio, lang, mode, alive = null) {
+  const tk = M.tokenizer;
+  const enc = await encodeAudio(audio);
+  const tm = { mel: enc.mel, encoder: enc.encoder };
+  const t = performance.now();
+  try {
+    const st = await promptState(enc, lang, mode);
+    tm.prefill = performance.now() - t;
+    const out = await greedy(enc, st, alive);
+    disposeCache(st.cache);
+    tm.decode = performance.now() - t;
+    return { text: tk.decode(out).trim(), tokens: out.length, seconds: audio.length / SAMPLE_RATE, tm };
+  } finally {
+    enc.dispose();
+  }
+}
+
+// ------------------------------------------------------------------ steering
+// Likelihood steering (steering_method.txt), with Cohere's language tag as the language lock:
+// 1. free transcript: greedy under <|es|>, from the prompt state
+// 2. the free transcript's own ids and every surface form of the card's line are teacher-forced
+//    from copies of that same state, end-of-text included (a line that is only the start of what
+//    was said must not score as well as the whole utterance)
+// 3. gap = log P(best form) - log P(free transcript). Accept the card's line when gap >= -allowed.
+//    The allowance grows with the line's length: accent errors add up word by word, while one
+//    wrong word costs about the same in any sentence. Calibration (180 synthetic clips, 30 cards:
+//    two native voices, English- and German-accented voices, a one-word near miss, the English
+//    gloss): at 1.25 nats/word, 82% of the accented clips were accepted and 10% of the near
+//    misses; a flat 6 nats accepted 65% / 10%.
+// 4. translation guard: before accepting a short line the model did not itself write, the line
+//    is re-scored under <|en|> against the model's own <|en|> transcript. English speech has an
+//    English reading the line cannot match there (gap 8.6-24.7 nats worse); accented Spanish
+//    mostly does not. Only short lines need it: an English sentence of 5+ words was 30-120 nats
+//    behind its Spanish card, far outside any allowance, while the guard costs accented clips.
+//    Same calibration, help 6: native 98%, accented 78%, near misses 10%, English 0% accepted;
+//    English stays at 0% up to help 15 (3% at 20).
+const HELP_NATS_PER_WORD = 0.2; // allowed gap = help x this x words (at least 2): help 6 = 1.2 nats per word
+const GUARD_DROP = 8.0;         // reject when the gap gets this much worse under <|en|>
+const GUARD_MAX_WORDS = 4;      // lines longer than this skip the guard
+const allowedFor = (help, line) => help * HELP_NATS_PER_WORD * Math.max(2, line.trim().split(/\s+/).length);
+
+async function steerCard(audio, card, help, mode = "verbatim") {
+  const tk = M.tokenizer, tm = {};
+  const enc = await encodeAudio(audio);
+  tm.encoder = enc.mel + enc.encoder;
+  let t = performance.now();
+  const st = await promptState(enc, "es", mode);
+  let stEn = null;
+  try {
+    const free = await greedy(enc, st);
+    tm.transcript = performance.now() - t;
+    const heard = tk.decode(free).trim();
+    t = performance.now();
+    const allowed = allowedFor(help, card.es);
+    const res = { card, heard, allowed, help, forms: 0 };
+    if (!free.length || !wordsOf(heard)) { res.verdict = "none"; tm.scoring = 0; res.tm = tm; return res; }
+    const freeLp = (await scoreIds(enc, st, free)).lp;
+    let best = null;
+    const forms = lineForms(card.es, card.alts);
+    res.forms = forms.length;
+    for (const f of forms) {
+      const ids = tk.encode(f);
+      const sc = await scoreIds(enc, st, ids);
+      if (!best || sc.lp > best.lp) best = { lp: sc.lp, text: f, ids };
+      if (sc.bare !== null && sc.bare > best.lp) best = { lp: sc.bare, text: f.slice(0, -1), ids: ids.slice(0, -1) };
+    }
+    res.freeLp = freeLp;
+    res.lineLp = best.lp;
+    res.best = best.text;
+    res.gap = best.lp - freeLp;
+    if (exactMatch(card, heard)) res.verdict = "ok";
+    else if (res.gap >= -allowed && card.es.trim().split(/\s+/).length > GUARD_MAX_WORDS) res.verdict = "steer";
+    else if (res.gap >= -allowed) {
+      stEn = await promptState(enc, "en", mode);
+      const freeEn = await greedy(enc, stEn);
+      res.heardEn = tk.decode(freeEn).trim();
+      const gEn = (await scoreIds(enc, stEn, best.ids)).lp - (await scoreIds(enc, stEn, freeEn)).lp;
+      res.gapEn = gEn;
+      res.verdict = gEn < res.gap - GUARD_DROP ? "guard" : "steer";
+    } else res.verdict = "no";
+    tm.scoring = performance.now() - t;
+    res.tm = tm;
+    return res;
+  } finally {
+    disposeCache(st.cache);
+    if (stEn) disposeCache(stEn.cache);
+    enc.dispose();
+  }
+}
+
+// ------------------------------------------------------------------ audio in
+
+async function resampleTo16k(samples, rate) {
+  if (rate === SAMPLE_RATE) return samples;
+  const len = Math.ceil((samples.length * SAMPLE_RATE) / rate);
+  try {
+    const off = new OfflineAudioContext(1, len, SAMPLE_RATE);
+    const buf = off.createBuffer(1, samples.length, rate);
+    buf.copyToChannel(samples, 0);
+    const src = off.createBufferSource();
+    src.buffer = buf; src.connect(off.destination); src.start();
+    return (await off.startRendering()).getChannelData(0).slice();
+  } catch (e) {
+    log("OfflineAudioContext resample failed, using linear: " + e.message);
+    const out = new Float32Array(len), r = rate / SAMPLE_RATE;
+    for (let i = 0; i < len; i++) { const x = i * r, i0 = Math.floor(x), f = x - i0; out[i] = (samples[i0] || 0) * (1 - f) + (samples[i0 + 1] || 0) * f; }
+    return out;
+  }
+}
+
+// ------------------------------------------------------------------ recording, with a live transcript
+// While the mic is open, liveLoop() transcribes everything recorded so far, again and again (each
+// pass starts once the last has finished and there is 0.3 s of new audio), and shows the text.
+// On a card, the first pass whose transcript is the card's line stops the recording and submits
+// exactly the audio that pass heard. Passes and the final run never overlap: stopRecording()
+// waits for the pass in flight, which gives way at its next token.
+// No pass runs until 0.3 s after the first buffer louder than room silence (`loud`, its sample
+// position): on silence, or the first few milliseconds of a word, the model makes up words.
+const LIVE_MIN_S = 0.5, LIVE_STEP_S = 0.3, LIVE_GATE_RMS = 0.01, LIVE_ONSET_S = 0.3;
+const sleep = (t) => new Promise((r) => setTimeout(r, t));
+const joined = (r) => {
+  const all = new Float32Array(r.n);
+  let o = 0;
+  for (const c of r.chunks) { if (o + c.length > all.length) break; all.set(c, o); o += c.length; }
+  return all;
+};
+function showLive(el, text, cls = "") { el.textContent = text; el.className = "live " + cls; }
+
+async function liveLoop(r) {
+  const rate = r.ctx.sampleRate, alive = () => rec === r;
+  let seen = 0, passes = 0;
+  while (alive()) {
+    if (!M.ready || !r.loud || r.n - r.loud < LIVE_ONSET_S * rate || r.n < LIVE_MIN_S * rate || r.n - seen < LIVE_STEP_S * rate) { await sleep(60); continue; }
+    seen = r.n;
+    try {
+      const audio = await resampleTo16k(joined(r), rate);
+      if (!alive()) break;
+      const t0 = performance.now();
+      const t = await transcribe(audio, r.card ? "es" : $("lang").value, $("mode").value, alive);
+      if (!alive()) break; // stopped during the pass: its text may be cut short, the final run decides
+      passes++;
+      r.livePasses = passes; r.liveMs = performance.now() - t0;
+      showLive(r.liveEl, t.text || "…");
+      if (r.card && $("auto").checked && t.text && exactMatch(r.card, t.text)) {
+        r.auto = { audio, seconds: audio.length / SAMPLE_RATE };
+        showLive(r.liveEl, t.text, "match");
+        log(`live: matched after ${r.auto.seconds.toFixed(2)} s (pass ${passes}, ${ms(r.liveMs)})`);
+        break;
+      }
+    } catch (e) { log("live pass failed: " + e.message); break; }
+  }
+}
+
+let rec = null, stopping = false;
+async function startRecording(target = "free") {
+  const btn = target === "card" ? $("cardrec") : $("rec");
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  await ctx.resume();
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(2048, 1, 1);
+  const chunks = [];
+  let n = 0;
+  proc.onaudioprocess = (e) => {
+    const c = e.inputBuffer.getChannelData(0);
+    chunks.push(new Float32Array(c)); n += c.length;
+    if (!rec?.loud) { let e = 0; for (let i = 0; i < c.length; i++) e += c[i] * c[i]; if (rec && Math.sqrt(e / c.length) > LIVE_GATE_RMS) rec.loud = n; }
+    const s = n / ctx.sampleRate;
+    btn.textContent = `Recording… ${s.toFixed(1)} s (tap to stop)`;
+    if (s >= MAX_REC_S) stopRecording();
+  };
+  src.connect(proc); proc.connect(ctx.destination);
+  const liveEl = target === "card" ? $("cardlive") : $("freelive");
+  rec = { stream, ctx, src, proc, chunks, target, btn, liveEl, card: target === "card" ? CARDS[cardIdx] : null, get n() { return n; } };
+  btn.classList.add("on");
+  showLive(liveEl, "Listening…");
+  const r = rec;
+  r.live = liveLoop(r);
+  r.live.then(() => { if (r.auto && rec === r) stopRecording(); });
+}
+
+async function stopRecording() {
+  if (!rec) return;
+  const r = rec; rec = null;
+  stopping = true;
+  try {
+    r.proc.onaudioprocess = null;
+    r.src.disconnect(); r.proc.disconnect();
+    r.stream.getTracks().forEach((t) => t.stop());
+    const rate = r.ctx.sampleRate;
+    const all = joined(r);
+    await r.ctx.close();
+    r.btn.classList.remove("on");
+    r.btn.textContent = r.target === "card" ? "Tap and say it" : "Tap to record";
+    await r.live; // the live pass in flight, if any
+    log(`recorded ${(all.length / rate).toFixed(2)} s at ${rate} Hz · ${r.livePasses || 0} live passes${r.livePasses ? `, last ${ms(r.liveMs)}` : ""}`);
+    const audio = r.auto ? r.auto.audio : await resampleTo16k(all, rate);
+    const source = r.auto ? `mic · submitted by itself at ${r.auto.seconds.toFixed(1)} s` : "mic";
+    if (r.target === "card") await runCard(audio, source, r.card);
+    else await runOn(audio, source);
+    if (!r.auto) showLive(r.liveEl, "");
+  } finally { stopping = false; }
+}
+
+async function decodeFile(arrayBuffer) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const buf = await ctx.decodeAudioData(arrayBuffer);
+  await ctx.close();
+  const mono = new Float32Array(buf.length);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i++) mono[i] += d[i] / buf.numberOfChannels; }
+  return resampleTo16k(mono, buf.sampleRate);
+}
+
+let busy = false;
+async function runOn(audio16k, source) {
+  if (audio16k.length < SAMPLE_RATE * 0.3) { status("Too short: record at least half a second.", "err"); return; }
+  busy = true;
+  begin();
+  $("rec").disabled = true;
+  const lang = $("lang").value, mode = $("mode").value;
+  status(`Transcribing ${(audio16k.length / SAMPLE_RATE).toFixed(1)} s (${lang}, ${mode})…`);
+  try {
+    const t0 = performance.now();
+    const r = await transcribe(audio16k, lang, mode);
+    const total = performance.now() - t0;
+    const perTok = r.tokens ? (r.tm.decode - r.tm.prefill) / r.tokens : 0;
+    log("result", { ...r, tm: Object.fromEntries(Object.entries(r.tm).map(([k, v]) => [k, Math.round(v)])), total: Math.round(total) });
+    const div = document.createElement("div");
+    div.className = "result";
+    div.innerHTML = `<div class="text"></div><div class="meta"></div>`;
+    div.querySelector(".text").textContent = r.text || "(nothing)";
+    div.querySelector(".meta").textContent =
+      `${source} · ${r.seconds.toFixed(1)} s audio · ${lang === "auto" ? "auto-detect" : LANGS[lang]} · total ${ms(total)} · RTF ${(total / 1000 / r.seconds).toFixed(2)}\n` +
+      `mel ${ms(r.tm.mel)} · encoder ${ms(r.tm.encoder)} · first token ${ms(r.tm.prefill)} · decode ${ms(r.tm.decode)} (${r.tokens} tok, ${perTok.toFixed(0)} ms/tok)`;
+    $("results").hidden = false;
+    $("results").prepend(div);
+    status(`Done in ${ms(total)}.`);
+    return r;
+  } catch (e) {
+    console.error(e);
+    log("error: " + (e.stack || e.message));
+    status("Error: " + e.message, "err");
+  } finally {
+    busy = false;
+    end();
+    $("rec").disabled = false;
+  }
+}
+
+// ------------------------------------------------------------------ cards
+
+let cardIdx = Number(localStorage.getItem("asrCard")) || 0;
+let levelFilter = Number(localStorage.getItem("asrLevel")) || 0; // 0 = all groups
+if (!(levelFilter >= 0 && levelFilter < GROUPS.length)) levelFilter = 0;
+const cardResults = new Map();
+const visible = () => CARDS.map((c, i) => i).filter((i) => !levelFilter || CARDS[i].level === levelFilter);
+
+function renderCard() {
+  const list = visible();
+  if (!list.includes(cardIdx)) cardIdx = list[0];
+  const c = CARDS[cardIdx];
+  localStorage.setItem("asrCard", cardIdx);
+  $("cardlvl").textContent = `Café · ${GROUPS[c.level]}`;
+  $("cardes").textContent = c.es;
+  $("carden").textContent = c.en;
+  $("cardpos").textContent = `${list.indexOf(cardIdx) + 1} / ${list.length}`;
+  $("levels").querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.level) === levelFilter));
+  $("cardres").innerHTML = "";
+  if (!rec) showLive($("cardlive"), "");
+  for (const r of (cardResults.get(cardIdx) || []).slice().reverse()) $("cardres").append(resultEl(r));
+}
+
+const VERDICTS = {
+  ok: ["v-ok", "✓ Heard exactly"],
+  steer: ["v-steer", "✓ Accepted by steering"],
+  no: ["v-no", "✗ Not accepted"],
+  guard: ["v-no", "✗ Sounded like another language"],
+  none: ["v-none", "No speech heard"],
+};
+function resultEl(r) {
+  const div = document.createElement("div");
+  div.className = "attempt";
+  const [cls, label] = VERDICTS[r.verdict];
+  const fmt = (x) => (x >= 0 ? "+" : "") + x.toFixed(1);
+  const lines = [];
+  if (r.gap !== undefined) {
+    lines.push(`gap ${fmt(r.gap)} nats (allowed −${r.allowed.toFixed(1)}) · best form “${r.best}” · ${r.forms} forms`);
+    if (r.gapEn !== undefined) lines.push(`under <|en|> (heard “${r.heardEn}”): gap ${fmt(r.gapEn)} (guard rejects below ${fmt(r.gap - GUARD_DROP)})`);
+  }
+  lines.push(`${r.source} · ${r.seconds.toFixed(1)} s · encoder ${ms(r.tm.encoder)} · transcript ${ms(r.tm.transcript || 0)} · scoring ${ms(r.tm.scoring || 0)} · total ${ms(r.total)}`);
+  div.innerHTML = `<span class="verdict ${cls}"></span><div class="heard"></div><div class="meta"></div>`;
+  div.querySelector(".verdict").textContent = label;
+  div.querySelector(".heard").textContent = r.verdict === "none" ? "" : `Model heard: “${r.heard}”`;
+  div.querySelector(".meta").textContent = lines.join("\n");
+  return div;
+}
+
+async function runCard(audio, source, card = CARDS[cardIdx]) {
+  if (audio.length < SAMPLE_RATE * 0.3) { status("Too short: record at least half a second.", "err"); return; }
+  const i = CARDS.indexOf(card);
+  busy = true;
+  begin();
+  $("cardrec").disabled = true;
+  status(`Scoring ${(audio.length / SAMPLE_RATE).toFixed(1)} s against card ${i + 1}…`);
+  try {
+    const t0 = performance.now();
+    const r = await steerCard(audio, card, Number($("help").value), $("mode").value);
+    r.total = performance.now() - t0;
+    r.source = source;
+    r.seconds = audio.length / SAMPLE_RATE;
+    log("card", { card: i + 1, verdict: r.verdict, heard: r.heard, gap: r.gap?.toFixed(2), gapEn: r.gapEn?.toFixed(2), best: r.best, tm: Object.fromEntries(Object.entries(r.tm).map(([k, v]) => [k, Math.round(v)])), total: Math.round(r.total) });
+    cardResults.set(i, [...(cardResults.get(i) || []), r].slice(-3));
+    if (i === cardIdx) renderCard();
+    status(`Done in ${ms(r.total)}.`);
+    return r;
+  } catch (e) {
+    console.error(e);
+    log("error: " + (e.stack || e.message));
+    status("Error: " + e.message, "err");
+  } finally {
+    busy = false;
+    end();
+    $("cardrec").disabled = false;
+  }
+}
+
+// Example audio: the café unit's bundled Gemini TTS takes, served next to this page. If a file
+// can't be played, the device's own Spanish voice reads the line instead.
+const player = new Audio();
+player.preservesPitch = true;
+const stopSpeaking = () => { player.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+async function speak(rate) {
+  const card = CARDS[cardIdx];
+  stopSpeaking();
+  try {
+    player.src = `/asr-test/voice/${card.a}.m4a`;
+    player.playbackRate = rate;
+    await player.play();
+  } catch (e) {
+    if (e.name === "AbortError") return; // another tap took over
+    log(`voice file for “${card.es}” did not play (${e.message}); using the device voice`);
+    if (!("speechSynthesis" in window)) { status("Could not play the example audio.", "err"); return; }
+    const u = new SpeechSynthesisUtterance(card.es);
+    u.lang = "es-ES"; u.rate = rate;
+    speechSynthesis.speak(u);
+  }
+}
+
+// ------------------------------------------------------------------ wiring
+
+$("lang").innerHTML = `<option value="auto">Auto-detect</option>` + Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+$("lang").value = LANGS[localStorage.getItem("asrLang")] ? localStorage.getItem("asrLang") : "es";
+$("lang").onchange = () => localStorage.setItem("asrLang", $("lang").value);
+
+$("load").onclick = () => loadModel().catch((e) => {
+  console.error(e);
+  log("load error: " + (e.stack || e.message));
+  status("Load failed: " + e.message, "err");
+  end();
+  $("load").disabled = $("ep").disabled = false;
+});
+$("copylog").onclick = async () => {
+  const text = `${$("env").textContent}\n\n--- this attempt\n${logLines.join("\n")}\n\n--- previous attempt\n${$("prevlog").textContent}`;
+  try { await navigator.clipboard.writeText(text); $("copylog").textContent = "Copied"; }
+  catch { $("copylog").textContent = "Copy failed"; }
+  setTimeout(() => ($("copylog").textContent = "Copy log"), 1500);
+};
+$("clear").onclick = async () => {
+  await store.clear();
+  status("Cleared the stored model files.");
+  checkDevice();
+};
+$("levels").innerHTML = GROUPS.map((g, l) => `<button data-level="${l}">${g}</button>`).join("");
+$("levels").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b || rec || stopping) return;
+  stopSpeaking();
+  levelFilter = Number(b.dataset.level);
+  localStorage.setItem("asrLevel", levelFilter);
+  renderCard();
+};
+const step = (d) => {
+  if (rec || stopping) return;
+  stopSpeaking();
+  const list = visible();
+  cardIdx = list[(list.indexOf(cardIdx) + d + list.length) % list.length];
+  renderCard();
+};
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("listen").onclick = () => speak(1);
+$("slow").onclick = () => speak(0.7);
+$("auto").checked = localStorage.getItem("asrAuto") !== "0";
+$("auto").onchange = () => localStorage.setItem("asrAuto", $("auto").checked ? "1" : "0");
+$("help").value = localStorage.getItem("asrHelp") || "6";
+const showHelp = () => ($("helpv").textContent = `${$("help").value} (≈${(Number($("help").value) * HELP_NATS_PER_WORD).toFixed(1)} nats per word)`);
+$("help").oninput = () => { localStorage.setItem("asrHelp", $("help").value); showHelp(); };
+showHelp();
+renderCard();
+$("cardrec").onclick = async () => {
+  if (busy || stopping) return;
+  if (rec && rec.target !== "card") return;
+  stopSpeaking();
+  try { rec ? await stopRecording() : await startRecording("card"); }
+  catch (e) { log("mic error: " + e.message); status("Microphone: " + e.message, "err"); }
+};
+$("rec").onclick = async () => {
+  if (busy || stopping) return;
+  if (rec && rec.target !== "free") return;
+  stopSpeaking();
+  try { rec ? await stopRecording() : await startRecording("free"); }
+  catch (e) { log("mic error: " + e.message); status("Microphone: " + e.message, "err"); }
+};
+$("file").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { await runOn(await decodeFile(await f.arrayBuffer()), f.name); }
+  catch (err) { status("Could not read that file: " + err.message, "err"); }
+  e.target.value = "";
+};
+
+// For scripted checks: await window.habla.transcribeUrl(url, "es")
+window.habla = {
+  load: loadModel,
+  transcribeUrl: async (url, lang) => { if (lang) $("lang").value = lang; return runOn(await decodeFile(await (await fetch(url)).arrayBuffer()), url.split("/").pop()); },
+  // await window.habla.steerUrl(url, cardIndex[, help]): score a clip against a card without the UI
+  steerUrl: async (url, i, help = Number($("help").value)) => steerCard(await decodeFile(await (await fetch(url)).arrayBuffer()), CARDS[i], help, $("mode").value),
+  // await window.habla.cardUrl(url): run a clip through the current card as if it were recorded
+  cardUrl: async (url) => runCard(await decodeFile(await (await fetch(url)).arrayBuffer()), url.split("/").pop()),
+  cards: CARDS,
+  model: M,
+};
+
+checkDevice();
+</script>
+</body>
+</html>

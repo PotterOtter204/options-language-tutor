@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habla — Mercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --cream:#FFF3DC; --mar:#FFB81C; --cob:#1F45D6; --tom:#EF4B2D; --mint:#7FD8B5;
+  --rosa:#FF8FB8; --lila:#B49AF5; --verde:#1FA36B;
+  --disp:'Lilita One','Rubik','Arial Rounded MT Bold','Helvetica Neue',sans-serif;
+  --sans:'Rubik','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#ECEAE6;color:#2a2a2a;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+.board{max-width:1500px;margin:0 auto;padding:56px 60px 90px}
+.board h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px;font-weight:700}
+.board .idea{font-size:19px;line-height:1.45;max-width:780px;margin:0 0 30px;color:#444}
+.spec{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-end;padding:24px 0 30px;border-top:1px solid #d3d0ca;border-bottom:1px solid #d3d0ca;margin-bottom:54px}
+.spec h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#777;margin:0 0 12px;font-weight:600}
+.sw{display:flex;gap:8px}
+.sw div{width:62px;font-size:10px;color:#666;line-height:1.5}
+.sw i{display:block;width:62px;height:62px;border-radius:14px;border:3px solid var(--ink);margin-bottom:6px}
+.sw.small div,.sw.small i{width:40px}.sw.small i{height:40px;border-radius:10px}
+.ty-d{font-family:var(--disp);font-size:54px;line-height:1;color:var(--ink)}
+.ty-s{font-family:var(--sans);font-size:17px;font-weight:600;color:var(--ink);margin-top:8px}
+.ty-n{font-size:11px;color:#777;margin-top:6px}
+.cast{display:flex;gap:10px}
+.cast div{width:96px;height:96px;border-radius:22px 22px 22px 4px;border:3px solid var(--ink);overflow:hidden;position:relative}
+.cast svg{position:absolute;left:-6px;top:4px;width:108px}
+.icon{width:96px;height:96px;border-radius:24px;background:var(--cob);border:3px solid var(--ink);position:relative;overflow:hidden}
+.grid{display:flex;flex-wrap:wrap;gap:50px 42px;align-items:flex-start}
+.fr{display:flex;flex-direction:column;align-items:flex-start}
+.fr>p{font-size:13px;line-height:1.4;color:#666;margin:14px 0 0 12px;max-width:392px}.fr.w>p{max-width:none}
+.fr>p b{color:#222;font-weight:600}
+.ph{padding:11px;background:#101010;border-radius:58px;box-shadow:0 0 0 1.5px #3b3b3b inset,0 24px 44px rgba(0,0,0,.14)}
+
+/* ---------- in-app ---------- */
+.scr{position:relative;width:390px;height:844px;border-radius:47px;overflow:hidden;background:var(--ink);font-family:var(--sans);color:var(--ink)}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;z-index:30;font:600 16px var(--sans)}
+.sb b{position:absolute;left:38px;top:17px;font-weight:600}
+.sb .isl{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px}
+.sb .bat{position:absolute;right:34px;top:20px;width:25px;height:12px;border:2px solid currentColor;border-radius:4px}
+.sb .bat:after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.mar{background:var(--mar)}.cob{background:var(--cob);color:var(--cream)}.tom{background:var(--tom)}.mint{background:var(--mint)}.crm{background:var(--cream)}
+.tile{position:absolute;left:0;right:0;top:0;bottom:74px;border-radius:0 0 40px 40px;overflow:hidden;z-index:3;box-shadow:0 5px 0 var(--ink)}
+.peek{position:absolute;border-radius:0 0 30px 30px;display:flex;align-items:flex-end;justify-content:center;gap:8px;font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 5px 0 var(--ink)}
+.p1{left:14px;right:14px;bottom:40px;height:90px;z-index:2;padding-bottom:8px;animation:bob 2.4s ease-in-out infinite}
+.p2{left:32px;right:32px;bottom:13px;height:80px;z-index:1;padding-bottom:5px;font-size:10px}
+.top{position:absolute;top:64px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.pill{display:inline-flex;gap:8px;align-items:center;height:36px;padding:0 14px 0 11px;border:3px solid var(--ink);border-radius:999px;background:var(--cream);color:var(--ink);font:800 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
+.pill i{width:14px;height:14px;border-radius:4px;border:2.5px solid var(--ink)}
+.sess{display:flex;gap:5px;align-items:center}
+.sess i{width:14px;height:14px;border:3px solid var(--ink);border-radius:4px}
+.sess .d{background:var(--ink)}.sess .c{background:var(--cream);width:20px;height:20px;border-radius:6px}
+.body{position:absolute;top:124px;left:22px;right:22px}
+.tag{display:inline-block;background:var(--ink);color:var(--cream);font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 11px 6px;border-radius:5px;transform:rotate(-2deg)}
+.es{font-family:var(--disp);font-size:68px;line-height:.98;margin:18px 0 0}
+.en{font:500 21px/1.25 var(--sans);margin:16px 0 0}
+.cue{font:700 21px/1.25 var(--sans);margin:16px 0 0}
+.hi{color:var(--mar)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.cbtn{width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--cream);color:var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;flex:none}
+.heard{display:inline-block;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:16px 16px 16px 3px;box-shadow:4px 4px 0 var(--ink);padding:10px 16px;font:600 21px var(--sans);transform:rotate(-1.5deg);margin-top:26px}
+.heard .cur{display:inline-block;width:11px;height:22px;background:var(--tom);vertical-align:-3px;margin-left:5px;animation:cur 1s steps(1) infinite}
+.heard s{text-decoration-thickness:3px;text-decoration-color:var(--tom)}
+.dock{position:absolute;left:50%;bottom:-180px;width:340px;height:340px;margin-left:-170px;border-radius:50%;background:var(--cream);border:4px solid var(--ink)}
+.mic{position:absolute;left:50%;margin-left:-52px;bottom:30px;width:104px;height:104px;border-radius:50%;background:var(--tom);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;color:var(--ink);z-index:5}
+.mic.on{background:var(--ink);color:var(--cream);transform:translateY(4px);box-shadow:0 3px 0 var(--ink)}
+.mic.on:before{content:"";position:absolute;inset:-13px;border:4px solid var(--ink);border-radius:50%;animation:ring 1.3s ease-out infinite}
+.mic.go{background:var(--mint)}
+.rst{position:absolute;left:50%;margin-left:-134px;bottom:36px;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:var(--cream);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;color:var(--ink);z-index:5}
+.lvl{position:absolute;left:50%;margin-left:84px;bottom:38px;width:50px;height:46px;display:flex;gap:5px;align-items:center;z-index:5}
+.lvl i{width:6px;height:6px;border-radius:3px;background:var(--ink)}
+.lvl.on i{animation:lv .7s ease-in-out infinite}
+.lvl.on i:nth-child(1){--h:22px;animation-delay:-.1s}.lvl.on i:nth-child(2){--h:40px;animation-delay:-.35s}.lvl.on i:nth-child(3){--h:30px;animation-delay:-.55s}.lvl.on i:nth-child(4){--h:44px;animation-delay:-.2s}.lvl.on i:nth-child(5){--h:18px;animation-delay:-.45s}
+.stamp{position:absolute;width:112px;height:112px;border-radius:50%;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;text-align:center;font:400 32px/1 var(--disp);color:var(--ink);animation:wob 2.2s ease-in-out infinite;z-index:6}
+.az{display:block}
+/* characters */
+.ch{display:block;overflow:visible}
+.ch .o{stroke:#141414;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.ch .l{fill:none;stroke:#141414;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.ch .bust{animation:breathe 3.6s ease-in-out infinite}
+.ch .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.ch .mouth{transform-box:fill-box;transform-origin:50% 0;animation:talk .62s ease-in-out infinite;animation-delay:-.2s}
+.ch .point{animation:poke 1.1s cubic-bezier(.5,1.8,.5,1) infinite}
+.chw{position:absolute;z-index:2}
+.say{position:absolute;left:24px;right:28px;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:24px 24px 24px 4px;box-shadow:5px 5px 0 var(--ink);padding:11px 16px 12px;font:400 36px/1.05 var(--disp);text-align:center;z-index:6}
+/* role-play */
+.awn{position:absolute;top:0;left:0;right:0;height:118px;background:repeating-linear-gradient(90deg,var(--mar) 0 39px,var(--cream) 39px 78px);border-bottom:4px solid var(--ink)}
+.scal{position:absolute;top:114px;left:0;right:0;display:flex;z-index:3}
+.scal i{flex:1;height:26px;border:4px solid var(--ink);border-left-width:2px;border-right-width:2px;border-radius:0 0 22px 22px;background:var(--mar)}
+.scal i:nth-child(even){background:var(--cream)}
+.chips{position:absolute;top:156px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:8}
+.chip{height:36px;padding:0 13px;border:3px solid var(--ink);border-radius:10px;background:var(--cream);font:700 14px var(--sans);display:flex;align-items:center;gap:7px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.chip.done{background:var(--ink);color:var(--cream);box-shadow:none}
+.chip u{width:12px;height:12px;border:2.5px solid var(--ink);border-radius:3px}
+.fruit{position:absolute;top:570px;left:-6px;right:-6px;display:flex;justify-content:center;z-index:3}
+.fruit i{width:40px;height:40px;border-radius:50%;border:4px solid var(--ink);margin:0 -2px;flex:none}
+.stall{position:absolute;left:0;right:0;top:596px;bottom:0;background:var(--mar);border-top:4px solid var(--ink);z-index:4}
+.help{position:absolute;top:56px;left:10px;right:10px;display:flex;gap:6px;justify-content:center}
+.help b{height:36px;padding:0 10px;border:3px solid var(--ink);border-radius:10px;background:var(--cream);font:700 12.5px var(--sans);display:flex;align-items:center;box-shadow:0 3px 0 var(--ink);white-space:nowrap}
+/* picker */
+.pick{position:absolute;inset:0;display:flex;flex-direction:column;gap:4px}
+.pick .hd{height:150px;background:var(--cream);padding:76px 22px 0;font:400 50px/1 var(--disp);flex:none}
+.srow{flex:1;display:flex;align-items:center;gap:14px;padding:0 20px}
+.srow .ic{width:56px;height:56px;border-radius:16px 16px 16px 4px;background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;flex:none;color:var(--ink)}
+.srow .ic svg{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.srow .nm{flex:1;font:400 29px/1 var(--disp)}
+.srow .bar{display:block;width:150px;height:12px;border:3px solid var(--ink);border-radius:6px;margin-top:9px;background:var(--cream);overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--ink)}
+.srow .ct{font:700 15px var(--sans);white-space:nowrap}
+.srow .ck{width:34px;height:34px;border-radius:9px;border:3px solid var(--ink);display:grid;place-items:center;flex:none;color:var(--cream)}
+.srow .ck.y{background:var(--ink)}
+/* progress */
+.pg{position:absolute;inset:0;background:var(--cream);padding:66px 22px 0}
+.big{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
+.big .n{font:400 124px/.8 var(--disp)}
+.big .t{font:700 19px/1.15 var(--sans);padding-bottom:2px;flex:1}
+.big .t small{display:block;font:500 15px var(--sans);margin-top:4px}
+.due{width:108px;height:108px;border-radius:26px 26px 4px 26px;background:var(--tom);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;flex:none}
+.due b{font:400 52px/.9 var(--disp);letter-spacing:0}
+.lab{font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:28px 0 10px;display:flex;justify-content:space-between}
+.lab span{font-weight:600;letter-spacing:.04em;text-transform:none}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;border-bottom:4px solid var(--ink);padding:0 4px}
+.chart i{flex:1;background:var(--cob);border:3px solid var(--ink);border-bottom:0;border-radius:9px 9px 0 0;position:relative}
+.chart i:last-child{background:var(--mar)}
+.chart i:last-child:after{content:"78%";position:absolute;top:-22px;left:-6px;right:-6px;text-align:center;font:800 13px var(--sans);font-style:normal}
+.mrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mrow b{width:92px;font:700 12px var(--sans);white-space:nowrap}
+.mrow .ms{display:grid;grid-template-columns:repeat(15,12px);gap:2px}
+.mrow .ms i{width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2.5px;background:var(--cream)}
+.mrow em{font:700 13px var(--sans);font-style:normal;margin-left:auto}
+.leg{display:flex;gap:16px;font:600 11px var(--sans);margin-top:20px;align-items:center}
+.leg i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2.5px;margin-right:5px;vertical-align:-2px}
+/* mac */
+.mac{width:1200px;height:760px;border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 30px 60px rgba(0,0,0,.2);position:relative;font-family:var(--sans);color:var(--ink)}
+.tb{height:52px;border-bottom:4px solid var(--ink);display:flex;align-items:center;padding:0 18px;position:relative;background:var(--cream)}
+.tb .li{display:flex;gap:8px}.tb .li i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 .5px rgba(0,0,0,.25) inset}
+.tb .ttl{position:absolute;left:0;right:0;text-align:center;font:700 14px var(--sans);pointer-events:none}
+.tb .sess{margin-left:auto}
+.mb{display:flex;height:708px}
+.side{width:216px;border-right:4px solid var(--ink);padding:18px 12px;position:relative;flex:none}
+.side h6{font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px 10px}
+.sr{display:flex;align-items:center;gap:8px;height:44px;padding:0 7px;border-radius:12px;font:700 14px var(--sans);border:3px solid transparent;margin-bottom:5px;white-space:nowrap}
+.sr i{width:22px;height:22px;border-radius:6px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;color:var(--ink)}
+.sr em{margin-left:auto;font:600 11.5px var(--sans);font-style:normal}
+.sr.sel{background:var(--mar);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.side .mini{position:absolute;left:14px;right:14px;bottom:16px;border-top:4px solid var(--ink);padding-top:12px;display:flex;gap:18px;font:600 12px var(--sans)}
+.side .mini b{display:block;font:400 34px/1 var(--disp)}
+.stage{width:476px;position:relative;border-right:4px solid var(--ink);overflow:hidden;flex:none;background:var(--cream)}
+.fc{flex:1;background:var(--ink);position:relative}
+.fc .tile{bottom:146px}
+.fc .body{top:30px;left:36px;right:36px}
+.fc .p1{left:16px;right:16px;bottom:78px;height:120px;padding-bottom:22px;font-size:12px}
+.fc .p2{left:36px;right:36px;bottom:14px;height:120px;padding-bottom:20px;font-size:12px}
+.key{float:right;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border:3px solid var(--ink);border-radius:9px;background:var(--cream);box-shadow:0 3px 0 var(--ink);font:700 12px var(--sans);letter-spacing:.06em}
+.alld{position:absolute;inset:0;background:var(--mint);display:flex;flex-direction:column;align-items:center;padding-top:170px}
+.alld .mo{border:4px solid var(--ink);border-radius:28px 28px 28px 6px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;line-height:0}
+.alld h3{font:400 62px/.98 var(--disp);margin:54px 0 0;text-align:center}
+.alld p{font:600 18px var(--sans);margin:18px 0 0}
+
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes talk{0%,100%{transform:scaleY(.3)}20%{transform:scaleY(1)}40%{transform:scaleY(.55)}60%{transform:scaleY(1.08)}80%{transform:scaleY(.22)}}
+@keyframes ring{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.2);opacity:0}}
+@keyframes lv{0%,100%{height:8px}50%{height:var(--h)}}
+@keyframes wob{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(5deg) scale(1.06)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes cur{50%{opacity:0}}
+@keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+
+<!-- shared defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="tA"><rect width="40" height="40" fill="#FFF3DC"/><g fill="#1F45D6" stroke="#141414" stroke-width="2"><circle cx="0" cy="0" r="15"/><circle cx="40" cy="0" r="15"/><circle cx="0" cy="40" r="15"/><circle cx="40" cy="40" r="15"/></g><path d="M20 8 32 20 20 32 8 20Z" fill="#EF4B2D" stroke="#141414" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#FFB81C" stroke="#141414" stroke-width="2"/><rect width="40" height="40" fill="none" stroke="#141414" stroke-width="2"/></g>
+    <g id="tB"><rect width="40" height="40" fill="#FFB81C"/><g fill="#FFF3DC" stroke="#141414" stroke-width="2"><path d="M0 0h18a18 18 0 0 1-18 18z"/><path d="M40 0v18a18 18 0 0 1-18-18z"/><path d="M0 40v-18a18 18 0 0 1 18 18z"/><path d="M40 40h-18a18 18 0 0 1 18-18z"/></g><circle cx="20" cy="20" r="9" fill="#1F45D6" stroke="#141414" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#EF4B2D"/><rect width="40" height="40" fill="none" stroke="#141414" stroke-width="2"/></g>
+    <pattern id="az" width="40" height="40" patternUnits="userSpaceOnUse"><use href="#tA"/></pattern>
+    <pattern id="azmix" width="80" height="80" patternUnits="userSpaceOnUse"><use href="#tA"/><use href="#tB" x="40"/><use href="#tB" y="40"/><use href="#tA" x="40" y="40"/></pattern>
+    <symbol id="i-mic" viewBox="0 0 48 48"><rect x="17" y="5" width="14" height="25" rx="7" fill="currentColor"/><path d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-rst" viewBox="0 0 24 24"><path d="M5.5 12.5a6.5 6.5 0 1 0 2-4.8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M4 4.5v5h5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spk" viewBox="0 0 24 24"><path d="M3.5 9h4l5-4.5v15L7.500 15h-4z" fill="currentColor"/><path d="M16 8.500a5 5 0 0 1 0 7M18.800 5.500a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4.500 12.500l5 5 10-11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 48 48"><path d="M24 8v30M10 25l14 14 14-14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- characters -->
+<template id="ch-lucia">
+<svg class="ch" viewBox="0 0 320 360"><g class="bust">
+  <circle class="o" cx="160" cy="50" r="38" fill="#EF4B2D"/>
+  <path class="o" d="M72 196C60 110 104 66 160 66s100 44 88 130c-2 26-18 40-34 44H106c-16-4-32-18-34-44Z" fill="#EF4B2D"/>
+  <path class="o" d="M30 366c0-68 54-98 130-98s130 30 130 98Z" fill="#FFF3DC"/>
+  <path class="o" d="M138 236h44v40a22 22 0 0 1-44 0Z" fill="#C9794A"/>
+  <path class="o" d="M112 366l6-60h84l6 60Z" fill="#1F45D6"/>
+  <path class="l" d="M118 306l14-33M202 306l-14-33"/>
+  <circle class="o" cx="94" cy="178" r="12" fill="#C9794A"/><circle class="o" cx="226" cy="178" r="12" fill="#C9794A"/>
+  <circle class="o" cx="91" cy="202" r="8" fill="#FFB81C"/><circle class="o" cx="229" cy="202" r="8" fill="#FFB81C"/>
+  <rect class="o" x="96" y="92" width="128" height="158" rx="62" fill="#C9794A"/>
+  <path class="o" d="M96 152c-4-46 28-68 64-68 38 0 68 20 64 68-20-4-40-20-50-44-14 28-46 44-78 44Z" fill="#EF4B2D"/>
+  <path class="l" d="M118 166q14-9 28-1M174 165q14-8 28 1"/>
+  <ellipse class="eye" cx="134" cy="184" rx="7" ry="9" fill="#141414"/><ellipse class="eye" cx="186" cy="184" rx="7" ry="9" fill="#141414"/>
+  <path class="l" d="M162 188q-10 20-3 22h8" stroke-width="5"/>
+  <circle cx="116" cy="212" r="11" fill="#E8603C"/><circle cx="204" cy="212" r="11" fill="#E8603C"/>
+  <g class="mouth"><path class="o" d="M142 222q18 26 36 0Z" fill="#141414"/><ellipse cx="160" cy="231" rx="7" ry="3.500" fill="#EF4B2D"/></g>
+</g></svg>
+</template>
+
+<template id="ch-chema">
+<svg class="ch" viewBox="0 0 320 360"><g class="bust">
+  <path class="o" d="M26 366c0-66 56-96 134-96s134 30 134 96Z" fill="#7FD8B5"/>
+  <path class="o" d="M138 232h44v36a22 22 0 0 1-44 0Z" fill="#E9A873"/>
+  <path class="o" d="M130 270l30 40-16 12-30-36Z" fill="#FFF3DC"/><path class="o" d="M190 270l-30 40 16 12 30-36Z" fill="#FFF3DC"/>
+  <circle class="o" cx="94" cy="174" r="13" fill="#E9A873"/><circle class="o" cx="226" cy="174" r="13" fill="#E9A873"/>
+  <rect class="o" x="96" y="84" width="128" height="162" rx="58" fill="#E9A873"/>
+  <path class="o" d="M96 128h16v30c0 8-16 8-16 0Z" fill="#FFF3DC"/><path class="o" d="M224 128h-16v30c0 8 16 8 16 0Z" fill="#FFF3DC"/>
+  <ellipse class="o" cx="160" cy="114" rx="130" ry="21" fill="#FFB81C"/>
+  <path class="o" d="M100 112c0-70 120-70 120 0-30 10-90 10-120 0Z" fill="#FFB81C"/>
+  <path class="o" d="M101 96c30 9 88 9 118 0l1 16c-30 10-90 10-120 0Z" fill="#1F45D6"/>
+  <path class="l" d="M114 158q15-9 30 0M176 158q15-9 30 0" stroke-width="8"/>
+  <ellipse class="eye" cx="131" cy="176" rx="6.500" ry="8" fill="#141414"/><ellipse class="eye" cx="189" cy="176" rx="6.500" ry="8" fill="#141414"/>
+  <circle cx="110" cy="204" r="11" fill="#EF7E5A"/><circle cx="210" cy="204" r="11" fill="#EF7E5A"/>
+  <g class="mouth"><path class="o" d="M146 222q14 24 28 0Z" fill="#141414"/></g>
+  <path class="o" d="M160 208c-16-8-42-2-54 20 22 6 44 0 54-10 10 10 32 16 54 10-12-22-38-28-54-20Z" fill="#FFF3DC"/>
+  <ellipse class="o" cx="160" cy="196" rx="15" ry="13" fill="#D98F5A"/>
+</g></svg>
+</template>
+
+<template id="ch-ines">
+<svg class="ch" viewBox="0 0 320 360"><g class="bust">
+  <path class="o" d="M76 252V150c0-54 36-88 84-88s84 34 84 88v102Z" fill="#141414"/>
+  <path class="o" d="M30 366c0-66 54-96 130-96s130 30 130 96Z" fill="#EF4B2D"/>
+  <path class="o" d="M138 236h44v34a22 22 0 0 1-44 0Z" fill="#A85C36"/>
+  <path class="o" d="M116 274c22 22 66 22 88 0l8 20c-26 28-78 28-104 0Z" fill="#FFB81C"/>
+  <rect class="o" x="98" y="92" width="124" height="158" rx="60" fill="#A85C36"/>
+  <path class="o" d="M98 154c-2-44 26-68 62-68s64 24 62 68c-22-12-102-12-124 0Z" fill="#141414"/>
+  <circle class="o" cx="133" cy="186" r="20" fill="#FFF3DC"/><circle class="o" cx="187" cy="186" r="20" fill="#FFF3DC"/>
+  <path class="l" d="M153 184h14" stroke-width="5"/>
+  <ellipse class="eye" cx="135" cy="187" rx="6.500" ry="8.500" fill="#141414"/><ellipse class="eye" cx="189" cy="187" rx="6.500" ry="8.500" fill="#141414"/>
+  <path class="l" d="M161 200q-6 12 0 14h6" stroke-width="5"/>
+  <circle cx="113" cy="218" r="9" fill="#D2553A"/><circle cx="207" cy="218" r="9" fill="#D2553A"/>
+  <g class="mouth"><path class="o" d="M144 224q16 24 32 0Z" fill="#141414"/><ellipse cx="160" cy="232" rx="6" ry="3" fill="#EF4B2D"/></g>
+  <g class="point">
+    <rect class="o" x="262" y="296" width="54" height="17" rx="8.500" fill="#A85C36"/>
+    <rect class="o" x="244" y="278" width="17" height="26" rx="8.500" fill="#A85C36"/>
+    <rect class="o" x="234" y="290" width="46" height="42" rx="15" fill="#A85C36"/>
+    <path class="o" d="M228 326h56l6 40h-70Z" fill="#EF4B2D"/>
+  </g>
+</g></svg>
+</template>
+
+<div class="board">
+  <h1>Mercado</h1>
+  <p class="idea">Habla as a hand-painted market: every scene owns one loud colour, every activity is a full-bleed block of it, and the feed is a stack of those tiles with the next ones peeking out underneath. Thick ink outlines, hard shadows, one big tactile mic, and almost nothing else on screen.</p>
+
+  <div class="spec">
+    <div><h2>Palette</h2>
+      <div class="sw">
+        <div><i style="background:var(--mar)"></i>Marigold<br>#FFB81C</div>
+        <div><i style="background:var(--cob)"></i>Cobalt<br>#1F45D6</div>
+        <div><i style="background:var(--tom)"></i>Tomato<br>#EF4B2D</div>
+        <div><i style="background:var(--mint)"></i>Mint<br>#7FD8B5</div>
+        <div><i style="background:var(--cream)"></i>Cream<br>#FFF3DC</div>
+        <div><i style="background:var(--ink)"></i>Ink<br>#141414</div>
+      </div>
+    </div>
+    <div><h2>Scene extras</h2>
+      <div class="sw small">
+        <div><i style="background:var(--rosa)"></i>Rosa</div>
+        <div><i style="background:var(--lila)"></i>Lila</div>
+        <div><i style="background:var(--verde)"></i>Verde</div>
+      </div>
+    </div>
+    <div><h2>Type</h2>
+      <div class="ty-d">¿Qué tal?</div>
+      <div class="ty-s">Rubik 500–800 · Ask for a large tea</div>
+      <div class="ty-n">Lilita One for Spanish · Rubik for everything else</div>
+    </div>
+    <div><h2>Tile</h2>
+      <svg width="96" height="96" viewBox="0 0 80 80" style="border-radius:8px;display:block"><rect width="80" height="80" fill="url(#azmix)"/></svg>
+    </div>
+    <div><h2>Cast</h2>
+      <div class="cast">
+        <div class="mar" data-ch="lucia"></div>
+        <div style="background:var(--tom)" data-ch="chema"></div>
+        <div style="background:var(--cob)" data-ch="ines"></div>
+      </div>
+    </div>
+    <div><h2>App icon</h2>
+      <div class="icon">
+        <svg viewBox="0 0 96 96" width="90" height="90"><circle cx="0" cy="96" r="50" fill="#EF4B2D" stroke="#141414" stroke-width="4"/><path d="M22 20h52a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H46L30 80V66h-8a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10Z" fill="#FFB81C" stroke="#141414" stroke-width="4" stroke-linejoin="round"/><text x="48" y="56" text-anchor="middle" font-family="Lilita One,Rubik,sans-serif" font-size="34" fill="#141414">¡h!</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 FEED HOME -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="tile mar">
+        <div class="top"><span class="pill"><i style="background:var(--mar)"></i>Café</span><span class="sess"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="tag">New phrase</span>
+          <div class="es" style="font-size:74px">Quisiera un&nbsp;café con&nbsp;leche</div>
+          <div class="en">I’d like a coffee with milk</div>
+          <div class="row"><span class="cbtn"><svg width="26" height="26"><use href="#i-spk"/></svg></span>
+            <svg class="az" width="108" height="36" viewBox="0 0 120 40"><rect width="120" height="40" fill="url(#az)"/></svg></div>
+        </div>
+        <div class="dock"></div>
+        <span class="rst"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+        <span class="mic"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+        <span class="lvl"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="peek p1 cob">Recall · Directions</div>
+      <div class="peek p2 tom">Listen · Market</div>
+    </div></div><p><b>1 · Feed — home.</b> Current tile fills the screen; next two peek below.</p></div>
+
+    <!-- 2 NEW PHRASE MID-UTTERANCE -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb" style="color:var(--cream)"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="tile cob">
+        <div class="top"><span class="pill"><i style="background:var(--cob)"></i>Directions</span><span class="sess"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="tag" style="background:var(--cream);color:var(--ink)">New phrase</span>
+          <div class="es"><span class="hi">¿Dónde está&nbsp;la</span> estación?</div>
+          <div class="en">Where is the station?</div>
+          <div class="heard">dónde está la<span class="cur"></span></div>
+        </div>
+        <div class="dock"></div>
+        <span class="rst"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+        <span class="mic on"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+        <span class="lvl on"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="peek p1 mar">Listen · Café</div>
+      <div class="peek p2 tom">Role-play · Market</div>
+    </div></div><p><b>2 · New phrase, mid-utterance.</b> Heard words turn marigold; live transcript.</p></div>
+
+    <!-- 3a RECALL RIGHT -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="tile mar">
+        <div class="top"><span class="pill"><i style="background:var(--mar)"></i>Café</span><span class="sess"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i></span></div>
+        <div class="body">
+          <span class="tag">Recall</span>
+          <div class="cue">Ask for a large tea</div>
+          <div class="es" style="font-size:64px">Un té grande, por&nbsp;favor</div>
+          <div class="heard" style="font-size:18px">un té grande, por favor</div>
+        </div>
+        <div class="stamp" style="background:var(--mint);right:22px;top:196px">¡Eso!</div>
+        <div class="dock"></div>
+        <span class="mic go"><svg width="52" height="52"><use href="#i-next"/></svg></span>
+      </div>
+      <div class="peek p1 tom">New phrase · Market</div>
+      <div class="peek p2 cob">Listen · Directions</div>
+    </div></div><p><b>3a · Recall — right.</b></p></div>
+
+    <!-- 3b RECALL MISSED -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="tile tom">
+        <div class="top"><span class="pill"><i style="background:var(--tom)"></i>Market</span><span class="sess"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></span></div>
+        <div class="body">
+          <span class="tag">Recall</span>
+          <div class="cue" style="font-size:19px;padding-right:100px">Ask for half a kilo of tomatoes</div>
+          <div class="heard" style="font-size:18px;margin-top:18px"><s>un kilo… tomate</s></div>
+          <div class="es" style="font-size:54px;color:var(--cream);margin-top:30px">Medio kilo de&nbsp;tomates, por&nbsp;favor</div>
+          <div class="row" style="margin-top:18px"><span class="cbtn"><svg width="26" height="26"><use href="#i-spk"/></svg></span></div>
+        </div>
+        <div class="stamp" style="background:var(--cream);right:18px;top:150px;width:96px;height:96px;font-size:24px">Otra<br>vez</div>
+        <div class="dock"></div>
+        <span class="rst"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+        <span class="mic" style="background:var(--mar)"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+        <span class="lvl"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="peek p1 mar">Listen · Café</div>
+      <div class="peek p2 tom"><svg width="13" height="13"><use href="#i-rst"/></svg>This one again</div>
+    </div></div><p><b>3b · Recall — missed.</b> Model line; the card re-enters the stack two down.</p></div>
+
+    <!-- 4 CHARACTER PRACTICE -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb" style="color:var(--cream)"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="tile cob">
+        <div style="position:absolute;left:45px;top:150px;width:300px;height:300px;border-radius:50%;background:var(--mar);border:4px solid var(--ink)"></div>
+        <svg style="position:absolute;left:292px;top:128px" width="92" height="400" viewBox="0 0 92 400"><rect x="38" y="30" width="12" height="370" fill="#141414"/><path d="M6 10h54l26 25-26 25H6Z" fill="#EF4B2D" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></svg>
+        <div class="chw" style="left:3px;top:92px;width:384px" data-ch="ines"></div>
+        <div style="position:absolute;left:0;right:0;top:516px;bottom:0;background:var(--mint);border-top:4px solid var(--ink);z-index:3"></div>
+        <div class="top"><span class="pill"><i style="background:var(--cob)"></i>Directions</span><span class="sess"><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="body" style="top:112px;z-index:6"><span class="tag" style="background:var(--cream);color:var(--ink)">Listen</span></div>
+        <div class="say" style="top:530px">Siga todo recto.</div>
+        <div class="dock" style="z-index:4"></div>
+        <span class="rst"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+        <span class="mic"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+        <span class="lvl"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="peek p1 mar">Recall · Café</div>
+      <div class="peek p2 tom">New phrase · Market</div>
+    </div></div><p><b>4 · Character practice (Listen).</b> Inés, one caption line, mic dock.</p></div>
+
+    <!-- 5 ROLE-PLAY -->
+    <div class="fr"><div class="ph"><div class="scr" style="background:var(--tom)">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="awn"></div>
+      <div class="scal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="top"><span class="pill"><i style="background:var(--tom)"></i>Market</span></div>
+      <div class="chips"><span class="chip done"><svg width="15" height="15"><use href="#i-ok"/></svg>Greet</span><span class="chip"><u></u>Ask the price</span><span class="chip"><u></u>Buy two</span></div>
+      <div class="chw" style="left:3px;top:172px;width:384px" data-ch="chema"></div>
+      <div class="fruit"><i style="background:var(--mar)"></i><i style="background:var(--mint)"></i><i style="background:var(--mar)"></i><i style="background:var(--cob)"></i><i style="background:var(--mint)"></i><i style="background:var(--mar)"></i><i style="background:var(--cream)"></i><i style="background:var(--mint)"></i><i style="background:var(--cob)"></i><i style="background:var(--mar)"></i><i style="background:var(--mint)"></i></div>
+      <div class="stall">
+        <svg class="az" width="390" height="38" viewBox="0 0 400 39"><rect width="400" height="40" fill="url(#az)"/></svg>
+        <div class="help"><b>Slower</b><b>Show text</b><b>Hint</b><b>Say it with me</b></div>
+        <span class="rst" style="bottom:28px"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+        <span class="mic" style="bottom:22px"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+        <span class="lvl" style="bottom:30px"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div></div><p><b>5 · Role-play.</b> Don Chema at his stall; goal chips; help ladder.</p></div>
+
+    <!-- 6 SCENE PICKER -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="pick" id="pick"><div class="hd">Scenes</div></div>
+    </div></div><p><b>6 · Scene picker.</b> One block per scene; ticked scenes feed the stack.</p></div>
+
+    <!-- 7 PROGRESS -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="pg">
+        <span class="tag">Progress</span>
+        <div class="big"><div class="n">86</div><div class="t">phrases known<small>of 210</small></div><div class="due"><b>14</b>due today</div></div>
+        <div class="lab">Memory strength <span>8 weeks</span></div>
+        <div class="chart"><i style="height:38%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:56%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:67%"></i><i style="height:78%"></i></div>
+        <div class="lab" style="margin-top:24px">By scene</div>
+        <div id="mos"></div>
+        <div class="leg"><span><i style="background:var(--ink)"></i>Strong</span><span><i style="background:linear-gradient(135deg,var(--ink) 50%,var(--cream) 50%)"></i>Fading</span><span><i></i>Not yet</span></div>
+      </div>
+    </div></div><p><b>7 · Progress.</b> One tile per phrase; each scene’s mosaic fills in.</p></div>
+
+    <!-- 9 ALL DONE -->
+    <div class="fr"><div class="ph"><div class="scr">
+      <div class="sb"><b>9:41</b><i class="isl"></i><span class="bat"></span></div>
+      <div class="alld">
+        <div class="mo"><svg width="256" height="256" viewBox="0 0 160 160"><rect width="160" height="160" fill="url(#azmix)"/></svg></div>
+        <h3>Listo<br>por hoy.</h3>
+        <p>9 due tomorrow</p>
+      </div>
+    </div></div><p><b>Extra · All done for today.</b> The session’s mosaic, complete.</p></div>
+
+    <!-- 8 MAC -->
+    <div class="fr w"><div class="mac">
+      <div class="tb"><div class="li"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="ttl">Habla</div><span class="sess"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="mb">
+        <div class="side"><h6>Scenes</h6><div id="side"></div>
+          <div class="mini"><div><b>86</b>known</div><div><b>14</b>due today</div></div></div>
+        <div class="stage">
+          <div style="position:absolute;left:38px;top:70px;width:400px;height:400px;border-radius:50%;background:var(--mar);border:4px solid var(--ink)"></div>
+          <div class="chw" style="left:22px;top:62px;width:432px" data-ch="lucia"></div>
+          <div style="position:absolute;left:0;right:0;top:544px;bottom:0;background:var(--tom);border-top:4px solid var(--ink);z-index:3">
+            <svg class="az" width="476" height="40" viewBox="0 0 476 40" style="margin-top:22px"><rect width="480" height="40" fill="url(#az)"/></svg>
+          </div>
+          <svg style="position:absolute;left:372px;top:492px;z-index:4" width="76" height="58" viewBox="0 0 76 58"><path d="M50 16h10a10 10 0 0 1 0 20H50" fill="none" stroke="#141414" stroke-width="5"/><path d="M6 6h46v26a20 20 0 0 1-20 20h-6A20 20 0 0 1 6 32Z" fill="#FFF3DC" stroke="#141414" stroke-width="5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="fc">
+          <div class="tile mar">
+            <div class="body">
+              <span class="tag">New phrase</span><span class="key"><svg width="16" height="16"><use href="#i-mic"/></svg>space</span>
+              <div class="es" style="font-size:70px;margin-top:26px">Para llevar, por&nbsp;favor</div>
+              <div class="en">To go, please</div>
+              <div class="heard">para llevar, por<span class="cur"></span></div>
+            </div>
+            <div class="dock"></div>
+            <span class="rst"><svg width="24" height="24"><use href="#i-rst"/></svg></span>
+            <span class="mic on"><svg width="50" height="50"><use href="#i-mic"/></svg></span>
+            <span class="lvl on"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="peek p1 cob">Recall · Directions</div>
+          <div class="peek p2 tom">Listen · Market</div>
+        </div>
+      </div>
+    </div><p><b>8 · Mac.</b> Scene sidebar, Lucía on the stage, the tile stack on the right; hold Space to talk.</p></div>
+
+  </div>
+</div>
+
+<script>
+// fake data + character stamping only
+var S=[["Café","--mar",24,1,'<path d="M7 13h21v9a10.500 10.500 0 0 1-21 0z"/><path d="M28 16h3a4 4 0 0 1 0 8h-3M5 35h25"/>'],
+["Directions","--cob",18,1,'<path d="M5 15h17V8l13 11-13 11v-7H5z"/>'],
+["Market","--tom",15,1,'<circle cx="19" cy="23" r="11"/><path d="M19 12c0-5 4-8 9-8 0 5-4 8-9 8z"/>'],
+["Restaurant","--rosa",12,0,'<circle cx="19" cy="19" r="14"/><circle cx="19" cy="19" r="6"/>'],
+["Hotel","--mint",9,0,'<circle cx="12" cy="19" r="7"/><path d="M19 19h16M29 19v7M35 19v5"/>'],
+["Meeting people","--lila",6,0,'<rect x="3" y="6" width="21" height="15" rx="5"/><rect x="14" y="18" width="21" height="15" rx="5" fill="#FFF3DC"/>'],
+["Transport","--verde",2,0,'<rect x="5" y="6" width="28" height="22" rx="5"/><path d="M5 17h28"/><circle cx="12" cy="31" r="3"/><circle cx="26" cy="31" r="3"/>']];
+var ok='<svg width="18" height="18"><use href="#i-ok"/></svg>',p='',m='',sd='';
+S.forEach(function(s,i){
+  var c='var('+s[1]+')',lt=s[1]=='--cob'?';color:var(--cream)':'';
+  p+='<div class="srow" style="background:'+c+lt+'"><span class="ic"><svg viewBox="0 0 38 38">'+s[4]+'</svg></span><div class="nm">'+s[0]+'<span class="bar"><i style="width:'+(s[2]/30*100)+'%"></i></span></div><span class="ct">'+s[2]+' / 30</span><span class="ck'+(s[3]?' y':'')+'">'+(s[3]?ok:'')+'</span></div>';
+  var t='',st=Math.round(s[2]*.7);
+  for(var k=0;k<30;k++)t+='<i'+(k<st?' style="background:'+c+'"':k<s[2]?' style="background:linear-gradient(135deg,'+c+' 50%,var(--cream) 50%)"':'')+'></i>';
+  m+='<div class="mrow"><b>'+s[0]+'</b><div class="ms">'+t+'</div><em>'+s[2]+'</em></div>';
+  sd+='<div class="sr'+(i==0?' sel':'')+'"><i style="background:'+c+'">'+(s[3]?'<svg width="12" height="12"><use href="#i-ok"/></svg>':'')+'</i>'+s[0]+'<em>'+s[2]+'/30</em></div>';
+});
+document.getElementById('pick').insertAdjacentHTML('beforeend',p);
+document.getElementById('mos').innerHTML=m;
+document.getElementById('side').innerHTML=sd;
+document.querySelectorAll('[data-ch]').forEach(function(e){e.appendChild(document.getElementById('ch-'+e.dataset.ch).content.cloneNode(true))});
+</script>
+</body>
+</html>

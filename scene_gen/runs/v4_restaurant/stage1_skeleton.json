@@ -1,0 +1,841 @@
+{
+  "scene_id": "restaurant_table_a1a2",
+  "title": "Arriving & Ordering at a Neighborhood Restaurant",
+  "blackboard_slots": [
+    {
+      "name": "greeted",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the host/waiter welcomes the learner at the entrance."
+    },
+    {
+      "name": "seating_mode",
+      "type": "enum",
+      "values": [
+        "undecided",
+        "walk_in",
+        "reservation"
+      ],
+      "initial": "undecided",
+      "description": "Whether the learner asked for a walk-in table or mentioned an existing reservation."
+    },
+    {
+      "name": "seating_area",
+      "type": "enum",
+      "values": [
+        "undecided",
+        "inside",
+        "outside",
+        "either"
+      ],
+      "initial": "undecided",
+      "description": "Indoor vs. outdoor patio seating preference, if asked or stated."
+    },
+    {
+      "name": "seated",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the waiter seats the learner and hands over the menu."
+    },
+    {
+      "name": "recommendation_asked",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True if the learner asked for a menu recommendation or today's specials."
+    },
+    {
+      "name": "drink_ordered",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True if the learner ordered a beverage (or explicitly declined a drink)."
+    },
+    {
+      "name": "main_ordered",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True if the learner ordered at least one food dish."
+    },
+    {
+      "name": "order_started",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True as soon as ANY drink or food item is ordered, preventing deadlocks if the learner skips drinks or only orders one category."
+    },
+    {
+      "name": "side_choice",
+      "type": "enum",
+      "values": [
+        "not_needed",
+        "pending",
+        "chosen"
+      ],
+      "initial": "not_needed",
+      "description": "Tracks whether the waiter asked for an included side choice (e.g., salad vs. fries/rice) and whether the learner answered."
+    },
+    {
+      "name": "item_unavailable_flagged",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True when the waiter informs the learner that an ordered dish just ran out and offers an alternative."
+    },
+    {
+      "name": "order_complete",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the learner confirms they don't want to order anything else and the meal is served/finished."
+    },
+    {
+      "name": "bill_requested",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the learner asks for the check."
+    },
+    {
+      "name": "bill_presented",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the waiter brings the check and states/shows the total."
+    },
+    {
+      "name": "payment_method",
+      "type": "enum",
+      "values": [
+        "undecided",
+        "card",
+        "cash"
+      ],
+      "initial": "undecided",
+      "description": "Chosen payment method when actively paying the bill."
+    },
+    {
+      "name": "paid",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once payment is processed by the waiter."
+    },
+    {
+      "name": "farewell_done",
+      "type": "boolean",
+      "initial": "false",
+      "description": "True once the learner says thank you / goodbye at the end of the visit."
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "int_1_arrival_and_seating",
+      "title": "Arrival & Getting Seated",
+      "summary": "The host/waiter welcomes the learner, finds out whether they need a walk-in table or have a reservation (plus optional indoor/outdoor preference), seats them, and hands them the menu.",
+      "beats": [
+        {
+          "beat_id": "npc_welcome_arrival",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Greet the arriving guest warmly and ask how many people or if they have a reservation.",
+          "runtime_notes": "Opening beat of the scene. Keep compatible with both walk-in table requests and reservation mentions.",
+          "preconditions": {
+            "greeted": false
+          },
+          "state_effects": {
+            "greeted": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_request_table_walkin",
+            "lrn_state_reservation"
+          ]
+        },
+        {
+          "beat_id": "lrn_request_table_walkin",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Greet and ask for a table for a specific number of people (walk-in, no reservation mentioned).",
+          "runtime_notes": "Learner specifies party size (e.g., for one, for two) and may optionally bundle indoor/outdoor preference.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false
+          },
+          "state_effects": {
+            "seating_mode": "walk_in"
+          },
+          "can_bundle_with": [
+            "lrn_choose_seating_area"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_seating_area",
+            "npc_seat_and_give_menu"
+          ]
+        },
+        {
+          "beat_id": "lrn_state_reservation",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "State that they already have a reservation (optionally giving a name or party size).",
+          "runtime_notes": "Distinct from requesting a walk-in table: learner explicitly mentions a reservation.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false
+          },
+          "state_effects": {
+            "seating_mode": "reservation"
+          },
+          "can_bundle_with": [
+            "lrn_choose_seating_area"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_seating_area",
+            "npc_seat_and_give_menu"
+          ]
+        },
+        {
+          "beat_id": "npc_ask_seating_area",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "Confirm table availability and ask if the guest prefers to sit inside or outside on the patio/terrace.",
+          "runtime_notes": "Skipped automatically if the learner already bundled a seating preference.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false,
+            "seating_area": "undecided"
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_choose_seating_area"
+          ]
+        },
+        {
+          "beat_id": "lrn_choose_seating_area",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "State a seating area preference (inside, outside on the terrace/patio, or either is fine).",
+          "runtime_notes": "Can be spoken standalone after npc_ask_seating_area or bundled with table/reservation request.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false
+          },
+          "state_effects": {
+            "seating_area": "inside"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_seat_and_give_menu"
+          ]
+        },
+        {
+          "beat_id": "npc_seat_and_give_menu",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Lead the guest to the table, hand over the menu, and ask what they would like to drink or order.",
+          "runtime_notes": "Transitions from entrance to seated at the table and invites drinks or menu questions.",
+          "preconditions": {
+            "greeted": true,
+            "seated": false
+          },
+          "state_effects": {
+            "seated": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_order_drink",
+            "lrn_ask_recommendation",
+            "lrn_order_main_dish"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_2_drinks_and_menu_questions",
+      "title": "Drinks & Menu Recommendations",
+      "summary": "Once seated, the learner orders a drink (or just water) and asks a WH-question about what the waiter recommends or what today's special is before or while choosing food.",
+      "beats": [
+        {
+          "beat_id": "lrn_order_drink",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Order a beverage to drink (such as water, sparkling water, juice, soda, beer, or wine) or say just water for now.",
+          "runtime_notes": "Sets both drink_ordered and order_started. Can be bundled with a main dish or a recommendation question.",
+          "preconditions": {
+            "seated": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "drink_ordered": true,
+            "order_started": true
+          },
+          "can_bundle_with": [
+            "lrn_ask_recommendation",
+            "lrn_order_main_dish"
+          ],
+          "next_beat_candidates": [
+            "npc_confirm_drink_prompt_food",
+            "npc_give_recommendation",
+            "npc_ask_side_choice",
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_confirm_drink_prompt_food",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Confirm the drink order and ask if they are ready to order food or have any questions about the menu.",
+          "runtime_notes": "Only fires when drink is ordered and main dish is not yet ordered.",
+          "preconditions": {
+            "seated": true,
+            "drink_ordered": true,
+            "main_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_ask_recommendation",
+            "lrn_order_main_dish"
+          ]
+        },
+        {
+          "beat_id": "lrn_ask_recommendation",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Ask an open WH-question for a food recommendation or what today's special is (e.g., 'What do you recommend?').",
+          "runtime_notes": "Keep strictly for open recommendation/specials WH-questions; yes/no availability or price/ingredient checks belong to side-beats.",
+          "preconditions": {
+            "seated": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "recommendation_asked": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink"
+          ],
+          "next_beat_candidates": [
+            "npc_give_recommendation"
+          ]
+        },
+        {
+          "beat_id": "npc_give_recommendation",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Recommend two clear, beginner-friendly house dishes (e.g., grilled chicken or fish tacos / pasta) and ask what sounds good.",
+          "runtime_notes": "Name simple dishes that A1-A2 learners recognize and can easily repeat in lrn_order_main_dish.",
+          "preconditions": {
+            "seated": true,
+            "recommendation_asked": true,
+            "main_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_order_main_dish",
+            "lrn_order_drink"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_3_ordering_meal_and_followups",
+      "title": "Ordering the Main Meal & Waiter Follow-Ups",
+      "summary": "The learner orders their main dish, handles natural waiter follow-ups (choosing a side dish, switching dishes if an item just ran out, or answering 'anything else?'), and wraps up ordering.",
+      "beats": [
+        {
+          "beat_id": "lrn_order_main_dish",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Order a food dish or starter/main course from the menu.",
+          "runtime_notes": "Does NOT set order_complete so follow-ups (side choice, out-of-stock, or 'anything else?') can naturally play out.",
+          "preconditions": {
+            "seated": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "main_ordered": true,
+            "order_started": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_choose_side"
+          ],
+          "next_beat_candidates": [
+            "npc_item_unavailable_offer_alt",
+            "npc_ask_side_choice",
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_item_unavailable_offer_alt",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "Apologize politely that the requested dish just ran out and suggest one or two concrete available alternatives.",
+          "runtime_notes": "Optional curveball beat. Resets main_ordered to false until the learner accepts an alternative.",
+          "preconditions": {
+            "seated": true,
+            "main_ordered": true,
+            "item_unavailable_flagged": false,
+            "order_complete": false
+          },
+          "state_effects": {
+            "item_unavailable_flagged": true,
+            "main_ordered": false
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_switch_alternative_dish",
+            "lrn_order_main_dish"
+          ]
+        },
+        {
+          "beat_id": "lrn_switch_alternative_dish",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "Accept the waiter's suggested alternative or choose a different dish after hearing an item is unavailable.",
+          "runtime_notes": "Fulfills main_ordered after the out-of-stock curveball.",
+          "preconditions": {
+            "seated": true,
+            "item_unavailable_flagged": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "main_ordered": true,
+            "order_started": true
+          },
+          "can_bundle_with": [
+            "lrn_choose_side"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_side_choice",
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_ask_side_choice",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Ask which included side dish they prefer with their meal (for example, salad or rice/fries).",
+          "runtime_notes": "Concrete binary/ternary side choice so A1-A2 learners can easily understand and pick one.",
+          "preconditions": {
+            "seated": true,
+            "main_ordered": true,
+            "side_choice": "not_needed",
+            "order_complete": false
+          },
+          "state_effects": {
+            "side_choice": "pending"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_choose_side"
+          ]
+        },
+        {
+          "beat_id": "lrn_choose_side",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Choose a side dish accompaniment (e.g., salad, rice, or fries).",
+          "runtime_notes": "Does NOT set order_complete: true, avoiding premature closure if bundled early.",
+          "preconditions": {
+            "seated": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "side_choice": "chosen"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_ask_anything_else",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Confirm the order so far and ask if the guest would like anything else (such as a drink or another item).",
+          "runtime_notes": "Depends on order_started (not strictly both drink and food) so drink-only or food-only paths never deadlock.",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "order_complete": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_confirm_nothing_else",
+            "lrn_order_drink",
+            "lrn_order_main_dish"
+          ]
+        },
+        {
+          "beat_id": "lrn_confirm_nothing_else",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Say that is all / nothing else for now, confirming the order is complete.",
+          "runtime_notes": "Cleanly closes the ordering phase without conflating with side-dish preferences.",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "order_complete": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_serve_and_check_in"
+          ]
+        },
+        {
+          "beat_id": "npc_serve_and_check_in",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Serve/wrap up the meal warmly ('Enjoy your meal! ... Everything good? Let me know if you need anything or the check').",
+          "runtime_notes": "Bridges naturally from completed order to end-of-meal check request in a single smooth turn.",
+          "preconditions": {
+            "order_complete": true,
+            "bill_requested": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_ask_for_bill"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_4_bill_payment_and_farewell",
+      "title": "Asking for the Bill, Paying & Farewell",
+      "summary": "After finishing the meal, the learner asks for the check, receives the total, chooses to pay by card or cash, and exchanges polite goodbyes.",
+      "beats": [
+        {
+          "beat_id": "lrn_ask_for_bill",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Ask the waiter for the bill / check (optionally praising the food).",
+          "runtime_notes": "Uses order_started: true precondition so learners who jump straight to asking for the check after ordering don't deadlock; can bundle payment_method.",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "paid": false
+          },
+          "state_effects": {
+            "order_complete": true,
+            "bill_requested": true
+          },
+          "can_bundle_with": [
+            "lrn_pay_by_card",
+            "lrn_pay_by_cash"
+          ],
+          "next_beat_candidates": [
+            "npc_present_bill_ask_payment",
+            "npc_confirm_payment_farewell"
+          ]
+        },
+        {
+          "beat_id": "npc_present_bill_ask_payment",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Bring the bill, state a clear total amount, and ask whether they will pay by cash or card.",
+          "runtime_notes": "If learner already bundled card/cash with lrn_ask_for_bill, engine can skip directly to npc_confirm_payment_farewell.",
+          "preconditions": {
+            "bill_requested": true,
+            "bill_presented": false,
+            "payment_method": "undecided"
+          },
+          "state_effects": {
+            "bill_presented": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_pay_by_card",
+            "lrn_pay_by_cash"
+          ]
+        },
+        {
+          "beat_id": "lrn_pay_by_card",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "usually",
+          "intent_label": "Commit to paying the bill now by credit/debit card or contactless.",
+          "runtime_notes": "Strictly for committing to pay with card now (mere policy questions like 'Do you accept cards?' route to lrn_ask_receipt_or_payment_accepted).",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "paid": false
+          },
+          "state_effects": {
+            "bill_requested": true,
+            "bill_presented": true,
+            "payment_method": "card"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_confirm_payment_farewell"
+          ]
+        },
+        {
+          "beat_id": "lrn_pay_by_cash",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "sometimes",
+          "intent_label": "Commit to paying the bill now in cash (optionally mentioning keeping the change or leaving a tip).",
+          "runtime_notes": "Strictly for committing to pay with cash now.",
+          "preconditions": {
+            "seated": true,
+            "order_started": true,
+            "paid": false
+          },
+          "state_effects": {
+            "bill_requested": true,
+            "bill_presented": true,
+            "payment_method": "cash"
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_confirm_payment_farewell"
+          ]
+        },
+        {
+          "beat_id": "npc_confirm_payment_farewell",
+          "speaker": "npc",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Process the payment, hand over the receipt/change, thank the guest warmly, and wish them a great day/evening.",
+          "runtime_notes": "Works cleanly whether payment_method was card or cash.",
+          "preconditions": {
+            "bill_requested": true,
+            "paid": false
+          },
+          "state_effects": {
+            "paid": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_polite_farewell"
+          ]
+        },
+        {
+          "beat_id": "lrn_polite_farewell",
+          "speaker": "learner",
+          "beat_type": "advancing",
+          "frequency": "always",
+          "intent_label": "Thank the waiter, optionally compliment the meal, and say goodbye.",
+          "runtime_notes": "Terminal beat of the scene.",
+          "preconditions": {
+            "paid": true,
+            "farewell_done": false
+          },
+          "state_effects": {
+            "farewell_done": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_5_side_questions_and_repairs",
+      "title": "Non-Advancing Side Questions & Conversational Repairs",
+      "summary": "Side-beat pairs usable at any moment after greeting without mutating blackboard progress: asking to repeat/slow down, asking for a moment to decide, checking allergens/dietary options safely, checking item price/details, asking about restroom/Wi-Fi/napkins, and asking about card acceptance or a receipt.",
+      "beats": [
+        {
+          "beat_id": "lrn_ask_repeat_or_speak_slowly",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask the waiter to repeat what they said or speak more slowly because they didn't catch it.",
+          "runtime_notes": "Pure comprehension repair at any point in the scene.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_repeat_or_speak_slowly"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_repeat_or_speak_slowly",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Reassure the guest warmly, slow down, and invite them to go ahead whenever ready.",
+          "runtime_notes": "Keep state-neutral so it works smoothly at seating, ordering, or payment.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        },
+        {
+          "beat_id": "lrn_ask_moment_to_decide",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask for a minute or a little more time to look at the menu before ordering.",
+          "runtime_notes": "Learner isn't ready to commit to an item yet.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_moment_to_decide"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_moment_to_decide",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Tell the guest to take their time with no rush and let them know when they are ready.",
+          "runtime_notes": "Warm, brief, leaves current ordering state untouched.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        },
+        {
+          "beat_id": "lrn_ask_allergens_or_dietary",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask a dietary or allergen question (e.g., vegetarian, gluten-free, dairy-free, or nut allergy).",
+          "runtime_notes": "Distinct from general WH-recommendation; specifically concerns allergies, intolerances, or dietary restrictions.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_allergens_or_dietary"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_allergens_or_dietary",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Mention vegetarian/simple options while safely offering to check directly with the kitchen/chef (never guaranteeing 100% allergen-free).",
+          "runtime_notes": "Safety rule: never promise zero cross-contamination; always defer allergen confirmation to the kitchen/allergen chart.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        },
+        {
+          "beat_id": "lrn_ask_item_price_or_details",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask how much a dish/menu costs, whether a specific dish is available, or what comes in a dish (without ordering it yet).",
+          "runtime_notes": "Covers yes/no availability checks ('Do you have soup?'), ingredient/spiciness checks, and price questions.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_item_price_or_details"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_item_price_or_details",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Confirm that the daily menu/dish is available, freshly made, not too spicy, and reasonably priced, and invite them to order if they'd like.",
+          "runtime_notes": "Phrased broadly enough to naturally answer price/included-items/availability questions at A1-A2.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        },
+        {
+          "beat_id": "lrn_ask_restroom_or_table_extras",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask where the restroom is, ask for the Wi-Fi password, or request simple table extras like napkins, cutlery, or bread.",
+          "runtime_notes": "Practical restaurant logistics that do not advance the main food/bill state machine.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_restroom_or_table_extras"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_restroom_or_table_extras",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Point out the restroom at the back, mention the Wi-Fi is on the menu card, and happily offer to bring anything needed right over.",
+          "runtime_notes": "Concise, helpful restaurant-logistics response.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        },
+        {
+          "beat_id": "lrn_ask_receipt_or_payment_accepted",
+          "speaker": "learner",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Ask whether the restaurant accepts credit cards/contactless, if they can split the bill, or ask for a printed receipt.",
+          "runtime_notes": "Policy/receipt inquiry only — does NOT commit to paying right now (unlike lrn_pay_by_card).",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_reply_receipt_or_payment_accepted"
+          ]
+        },
+        {
+          "beat_id": "npc_reply_receipt_or_payment_accepted",
+          "speaker": "npc",
+          "beat_type": "non_advancing_side_beat",
+          "frequency": "sometimes",
+          "intent_label": "Confirm that cards, contactless, and cash are all accepted and that a printed receipt or split check is no problem.",
+          "runtime_notes": "Leaves paid/payment_method unchanged until the learner actually asks for the bill or pays.",
+          "preconditions": {
+            "greeted": true
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        }
+      ]
+    }
+  ]
+}

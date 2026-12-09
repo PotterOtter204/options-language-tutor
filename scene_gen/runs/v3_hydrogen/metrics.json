@@ -1,0 +1,42 @@
+{
+  "version": "v3_hydrogen",
+  "model": "google/gemini-4-hydrogen",
+  "stages": {
+    "stage1": {
+      "elapsed_s": 54.65,
+      "usage": {
+        "prompt_tokens": 1674,
+        "completion_tokens": 7860,
+        "total_tokens": 9534,
+        "cost": 0.06084639
+      },
+      "finish_reason": "stop"
+    },
+    "stage2": {
+      "elapsed_s": 32.75,
+      "usage": {
+        "cost": 0.103693,
+        "total_tokens": 23455
+      }
+    },
+    "stage3a": {
+      "elapsed_s": 149.05,
+      "usage": {
+        "cost": 0.427044,
+        "total_tokens": 69824
+      }
+    },
+    "stage3b": {
+      "elapsed_s": 70.91,
+      "usage": {
+        "prompt_tokens": 21723,
+        "completion_tokens": 10390,
+        "total_tokens": 32113,
+        "cost": 0.109404405
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "total_cost_usd": 0.700988,
+  "total_elapsed_s": 307.38
+}

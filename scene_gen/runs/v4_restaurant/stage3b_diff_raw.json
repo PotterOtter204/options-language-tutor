@@ -1,0 +1,1057 @@
+{
+  "scene_id": "restaurant_table_a1a2",
+  "slot_remap": {},
+  "m_remap": {},
+  "f_merges": {},
+  "f_overrides": {
+    "F:hola_buenas_tardes": {
+      "text_es": "Hola, buenas tardes",
+      "meaning_codes": [
+        "M:GREET"
+      ],
+      "track": "prod_and_comp",
+      "buildup_from": [
+        "F:hola",
+        "F:buenas_tardes"
+      ]
+    },
+    "F:afuera_en_la_terraza": {
+      "text_es": "Afuera en la terraza",
+      "meaning_codes": [
+        "M:CHOOSE_SEATING_AREA"
+      ],
+      "track": "prod_and_comp",
+      "buildup_from": [
+        "F:en_la_terraza"
+      ]
+    },
+    "F:me_trae_restaurant_drink": {
+      "text_es": "¿Me trae {RESTAURANT_DRINK}?",
+      "meaning_codes": [
+        "M:REQ_ITEM"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:cual_es_el_plato_del_dia": {
+      "text_es": "¿Cuál es el plato del día?",
+      "meaning_codes": [
+        "M:ASK_RECOMMENDATION"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:salen_buenisimos_dish": {
+      "text_es": "salen buenísimos",
+      "meaning_codes": [
+        "M:RECOMMEND_ITEM"
+      ],
+      "track": "comp_only"
+    },
+    "F:el_plato_especial_hoy_es": {
+      "text_es": "el plato especial hoy",
+      "meaning_codes": [
+        "M:RECOMMEND_ITEM"
+      ],
+      "track": "comp_only"
+    },
+    "F:como_sugerencia_del_dia": {
+      "text_es": "como sugerencia del día",
+      "meaning_codes": [
+        "M:RECOMMEND_ITEM"
+      ],
+      "track": "comp_only"
+    },
+    "F:lo_que_mas_piden_aca": {
+      "text_es": "lo que más piden acá",
+      "meaning_codes": [
+        "M:RECOMMEND_ITEM"
+      ],
+      "track": "comp_only"
+    },
+    "F:viene_con_guarnicion": {
+      "text_es": "viene con guarnición",
+      "meaning_codes": [
+        "M:ASK_ORDER_DETAIL",
+        "M:STATE_DISH_DETAILS"
+      ],
+      "track": "comp_only"
+    },
+    "F:me_trae_la_cuenta": {
+      "text_es": "¿me trae la cuenta?",
+      "meaning_codes": [
+        "M:ASK_BILL"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:muchas_gracias_por_todo": {
+      "text_es": "muchas gracias por todo",
+      "meaning_codes": [
+        "M:THANK"
+      ],
+      "track": "prod_and_comp",
+      "buildup_from": [
+        "F:muchas_gracias"
+      ]
+    },
+    "F:buen_dia": {
+      "text_es": "buen día",
+      "meaning_codes": [
+        "M:GREET",
+        "M:FAREWELL"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:puede_repetir_eso": {
+      "text_es": "¿puede repetir eso?",
+      "meaning_codes": [
+        "M:ASK_REPEAT"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:me_da_un_momento_mas": {
+      "text_es": "¿me da un momento más?",
+      "meaning_codes": [
+        "M:ASK_MOMENT"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:tengo_alergia_a": {
+      "text_es": "Tengo alergia {ALLERGEN_ITEM}",
+      "meaning_codes": [
+        "M:ASK_ALLERGENS"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:cuanto_cuesta_el_plato": {
+      "text_es": "¿cuánto cuesta el plato del día?",
+      "meaning_codes": [
+        "M:ASK_PRICE"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:donde_esta_el_bano": {
+      "text_es": "¿dónde está el baño?",
+      "meaning_codes": [
+        "M:ASK_LOCATION_OR_AMENITY"
+      ],
+      "track": "prod_and_comp"
+    },
+    "F:podemos_pagar_por_separado": {
+      "text_es": "¿Podemos pagar por separado?",
+      "meaning_codes": [
+        "M:ASK_SPLIT_BILL"
+      ],
+      "track": "prod_and_comp"
+    }
+  },
+  "atomic_slots": [
+    {
+      "slot_id": "PARTY_SIZE",
+      "description": "Number of people in the dining party following 'para'",
+      "values": [
+        {
+          "es": "dos",
+          "en": "two",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "tres",
+          "en": "three",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "cuatro",
+          "en": "four",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "dos personas",
+          "en": "two people",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "RESERVATION_NAME",
+      "description": "Last name under which the reservation is held",
+      "values": [
+        {
+          "es": "García",
+          "en": "García",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "López",
+          "en": "López",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "Martínez",
+          "en": "Martínez",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "RESTAURANT_DRINK",
+      "description": "A beverage ordered at a restaurant table (singular noun phrase with indefinite article)",
+      "values": [
+        {
+          "es": "un agua con gas",
+          "en": "a sparkling water",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "un vaso de agua",
+          "en": "a glass of water",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "una limonada",
+          "en": "a lemonade",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "un jugo de naranja",
+          "en": "an orange juice",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "una cerveza",
+          "en": "a beer",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "MENU_DISH",
+      "description": "A singular recommended main dish with definite article (compatible with singular verbs)",
+      "values": [
+        {
+          "es": "el pollo a la plancha",
+          "en": "the grilled chicken",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "el filete de pescado",
+          "en": "the fish fillet",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "la pasta de la casa",
+          "en": "the house pasta",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "la pasta casera",
+          "en": "the homemade pasta",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "MAIN_DISH",
+      "description": "Main food dish with its definite article for ordering as direct object",
+      "values": [
+        {
+          "es": "el pollo a la plancha",
+          "en": "the grilled chicken",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "los tacos de pescado",
+          "en": "the fish tacos",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "la pasta de la casa",
+          "en": "the house pasta",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "el filete de pescado",
+          "en": "the fish fillet",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "SIDE_DISH",
+      "description": "Side dish accompaniment without article",
+      "values": [
+        {
+          "es": "ensalada",
+          "en": "salad",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "arroz",
+          "en": "rice",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "papas fritas",
+          "en": "French fries",
+          "dialect": "neutral_latam"
+        }
+      ]
+    },
+    {
+      "slot_id": "TOTAL_AMOUNT",
+      "description": "Total amount owed for the bill",
+      "values": [
+        {
+          "es": "dieciocho",
+          "en": "eighteen",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "dieciocho dólares",
+          "en": "eighteen dollars",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "veinticinco dólares",
+          "en": "twenty-five dollars",
+          "dialect": "neutral_latam"
+        }
+      ]
+    },
+    {
+      "slot_id": "RECEIPT_ITEM",
+      "description": "Singular receipt or proof of payment with definite article (register-neutral across tú/vos/usted)",
+      "values": [
+        {
+          "es": "el recibo",
+          "en": "the receipt",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "el comprobante",
+          "en": "the receipt",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "el ticket",
+          "en": "the receipt",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "DIETARY_OPTION",
+      "description": "Plural feminine or prepositional dietary modifier following 'opciones'",
+      "values": [
+        {
+          "es": "vegetarianas o sin gluten",
+          "en": "vegetarian or gluten-free",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "sin gluten",
+          "en": "gluten-free",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "vegetarianas",
+          "en": "vegetarian",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "sin lácteos",
+          "en": "dairy-free",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "veganas",
+          "en": "vegan",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "ALLERGEN_ITEM",
+      "description": "Contracted preposition 'a' + definite article + allergen noun following 'Tengo alergia'",
+      "values": [
+        {
+          "es": "a las nueces",
+          "en": "to nuts",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "al gluten",
+          "en": "to gluten",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "a los lácteos",
+          "en": "to dairy",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "a los mariscos",
+          "en": "to shellfish",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "al maní",
+          "en": "to peanuts",
+          "dialect": "neutral_latam"
+        }
+      ]
+    }
+  ],
+  "meaning_codes": [
+    {
+      "code": "M:GREET",
+      "description": "Greet the interlocutor (e.g., hello, good morning, good afternoon)",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker greet the interlocutor (such as saying hello, good morning, or good afternoon)?"
+    },
+    {
+      "code": "M:FAREWELL",
+      "description": "Say goodbye or wish the other person a good day as a parting remark",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker say goodbye or wish a good day specifically as a parting/closing remark when leaving (do NOT count opening greetings like 'Hola, buenos días')?"
+    },
+    {
+      "code": "M:POLITE_OPENING",
+      "description": "Politely get someone's attention or soften an opening question (e.g., 'excuse me')",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker politely get the staff's attention or soften their opening question (e.g., 'disculpe', 'una pregunta')?"
+    },
+    {
+      "code": "M:POLITE_PLEASE",
+      "description": "Add a politeness marker equivalent to 'please'",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker include 'please' or a polite equivalent?"
+    },
+    {
+      "code": "M:THANK",
+      "description": "Express thanks or gratitude",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker thank the other person or express gratitude?"
+    },
+    {
+      "code": "M:CONFIRM_ACK",
+      "description": "Affirm, acknowledge, or accept positively (e.g., yes, of course, that's fine, no problem, all set)",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker affirm, acknowledge, or accept positively?"
+    },
+    {
+      "code": "M:PROMPT_ORDER",
+      "description": "Invite the customer to place an order or ask if they would like anything else",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker invite the customer to order or ask if they would like anything else?"
+    },
+    {
+      "code": "M:ASK_AVAILABILITY",
+      "description": "Ask whether the establishment has a particular item, ingredient, or category of food/drink available",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask whether the restaurant has a specific item or category of food/drink available?"
+    },
+    {
+      "code": "M:LIST_OPTIONS",
+      "description": "State or offer available items, options, or alternatives",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state or list available menu items, options, or alternatives?"
+    },
+    {
+      "code": "M:REQ_ITEM",
+      "description": "Order or request a food or drink item",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker order or request a specific food or drink item?"
+    },
+    {
+      "code": "M:ASK_ORDER_DETAIL",
+      "description": "Ask the customer to specify an order detail such as size, side dish, milk preference, or for-here vs. takeaway",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask the customer to specify an order detail (such as side dish or accompaniment)?"
+    },
+    {
+      "code": "M:APOLOGIZE_OUT_OF_STOCK",
+      "description": "Apologize and explain that the requested item is sold out or unavailable",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker explain that the requested item is sold out or unavailable?"
+    },
+    {
+      "code": "M:ACCEPT_ALTERNATIVE",
+      "description": "Accept a suggested alternative item or choose one of the available options instead",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker accept an alternative or switch their order to one of the available options?"
+    },
+    {
+      "code": "M:DECLINE_MORE",
+      "description": "Decline adding anything else and indicate the order is complete",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker decline ordering anything else or indicate that their order is complete?"
+    },
+    {
+      "code": "M:ASK_PRICE",
+      "description": "Ask how much something costs or what the total amount owed is",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how much an item costs or what the total price is?"
+    },
+    {
+      "code": "M:STATE_PRICE",
+      "description": "State the price or total amount to be paid",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state the price of an item or the total amount owed?"
+    },
+    {
+      "code": "M:ASK_PAYMENT_METHOD",
+      "description": "Ask whether the customer will pay with cash or card",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask whether the customer will pay with cash or card?"
+    },
+    {
+      "code": "M:PAY_CARD",
+      "description": "Choose or ask to pay by card (credit, debit, or contactless)",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state or ask to pay by card?"
+    },
+    {
+      "code": "M:PAY_CASH",
+      "description": "Choose or state intention to pay in cash",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state or choose to pay in cash?"
+    },
+    {
+      "code": "M:INITIATE_PAYMENT",
+      "description": "Explicitly state intention to pay, ask to pay, or hand payment over ('here you go')",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state their intention to pay or hand payment over (e.g., 'voy a pagar', 'aquí tiene')?"
+    },
+    {
+      "code": "M:ORDER_HANDOFF",
+      "description": "Inform the customer when or where their order will be ready and handed over",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker hand over the food/drink or state that they are bringing it right out?"
+    },
+    {
+      "code": "M:ASK_SPEAK_SLOWLY",
+      "description": "Ask the interlocutor to speak more slowly",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask the other person to speak more slowly?"
+    },
+    {
+      "code": "M:ASK_REPEAT",
+      "description": "Indicate not understanding and ask the interlocutor to repeat what they said",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker say they didn't understand or ask the other person to repeat what they said?"
+    },
+    {
+      "code": "M:APOLOGIZE",
+      "description": "Apologize or say sorry in general conversation",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker apologize or say sorry?"
+    },
+    {
+      "code": "M:AGREE_SPEAK_SLOWLY",
+      "description": "Agree to speak more slowly or repeat something calmly",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker agree to speak more slowly or take things calmly?"
+    },
+    {
+      "code": "M:ASK_MOMENT",
+      "description": "Ask for a moment or more time to look at the menu or decide",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask for more time or a moment to look at the menu and decide?"
+    },
+    {
+      "code": "M:OFFER_TIME",
+      "description": "Tell the customer to take their time and let them know when they are ready",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker tell the customer to take their time or let them know when ready?"
+    },
+    {
+      "code": "M:ASK_ALLERGENS",
+      "description": "Ask whether items contain specific allergens or dietary ingredients (such as gluten, nuts, sugar, or dairy)",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker mention an allergy or ask about dietary/allergen-free options?"
+    },
+    {
+      "code": "M:WARN_CROSS_CONTAMINATION",
+      "description": "Warn that food is prepared in a shared kitchen with allergens and may have cross-contamination or traces",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker warn about possible traces or cross-contamination in a shared kitchen?"
+    },
+    {
+      "code": "M:ASK_RECOMMENDATION",
+      "description": "Ask the staff what they recommend ordering",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask what the staff recommends or what today's special is?"
+    },
+    {
+      "code": "M:ASK_MENU_OPTIONS",
+      "description": "Ask what menu options are available to eat or drink",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask what dishes or menu options they can order?"
+    },
+    {
+      "code": "M:RECOMMEND_ITEM",
+      "description": "Recommend a specific menu item to the customer",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker recommend or highlight a menu item?"
+    },
+    {
+      "code": "M:ASK_PAYMENT_ACCEPTED",
+      "description": "Ask whether a specific payment method (card, cash, contactless/mobile) is accepted",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask whether a payment method such as credit card is accepted?"
+    },
+    {
+      "code": "M:STATE_PAYMENT_ACCEPTED",
+      "description": "State which payment methods are accepted by the establishment",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state which payment methods the restaurant accepts?"
+    },
+    {
+      "code": "M:REQ_RECEIPT",
+      "description": "Ask for a receipt or copy of the receipt",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask for a receipt?"
+    },
+    {
+      "code": "M:GIVE_RECEIPT",
+      "description": "Confirm printing or handing over a receipt",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker hand over or confirm providing a receipt?"
+    },
+    {
+      "code": "M:REQ_SUPPLIES",
+      "description": "Request napkins, utensils, straws, or condiments",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask for table supplies such as napkins, utensils, or condiments?"
+    },
+    {
+      "code": "M:GIVE_SUPPLIES_OR_DIRECTIONS",
+      "description": "Hand over napkins/utensils or indicate available condiments",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker agree to bring the requested table supplies?"
+    },
+    {
+      "code": "M:ASK_LOCATION_OR_AMENITY",
+      "description": "Ask where something is located (restroom, pickup spot, condiments) or ask about an amenity such as Wi-Fi",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask where the restroom is located or ask about an amenity like Wi-Fi?"
+    },
+    {
+      "code": "M:STATE_LOCATION_OR_AMENITY",
+      "description": "Give directions to a location (restroom, pickup spot, condiment station) or provide Wi-Fi/password information",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker give directions to the restroom or provide Wi-Fi information?"
+    },
+    {
+      "code": "M:WELCOME_GUEST",
+      "description": "Welcome the arriving guest or invite them inside",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker welcome the guest or invite them to come in?"
+    },
+    {
+      "code": "M:ASK_PARTY_SIZE",
+      "description": "Ask how many people are in the dining party",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how many people need a table?"
+    },
+    {
+      "code": "M:ASK_RESERVATION",
+      "description": "Ask whether the guest has a reservation",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask if the guest has a reservation?"
+    },
+    {
+      "code": "M:REQ_TABLE",
+      "description": "Request a table for a specific number of people",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask for a table for a specific number of people?"
+    },
+    {
+      "code": "M:STATE_RESERVATION",
+      "description": "State having a reservation, optionally with party size or name",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state that they have a reservation?"
+    },
+    {
+      "code": "M:ASK_SEATING_AREA",
+      "description": "Ask whether the guest prefers to sit inside or outside on the patio/terrace",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask whether the guest prefers to sit inside or outside?"
+    },
+    {
+      "code": "M:CHOOSE_SEATING_AREA",
+      "description": "State a preference for sitting inside or outside on the terrace/patio",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state a seating area preference (inside or outside)?"
+    },
+    {
+      "code": "M:GUIDE_TO_TABLE",
+      "description": "Guide the guest to their table or invite them to follow and sit down",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker guide the guest to a table or invite them to sit down?"
+    },
+    {
+      "code": "M:GIVE_MENU",
+      "description": "Hand over or leave the menu for the guest",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker hand over or mention leaving the menu?"
+    },
+    {
+      "code": "M:SPECIFY_SIDE",
+      "description": "Specify a side dish accompaniment for a meal",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker specify or choose a side dish (such as salad, rice, or fries)?"
+    },
+    {
+      "code": "M:ENJOY_MEAL",
+      "description": "Wish the customer to enjoy their meal (e.g., 'enjoy your meal', 'bon appétit')",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker wish the customer to enjoy their meal?"
+    },
+    {
+      "code": "M:CHECK_IN_MEAL",
+      "description": "Ask how the meal or food was, or whether everything is satisfactory",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how the food was or if everything is good?"
+    },
+    {
+      "code": "M:OFFER_ASSISTANCE",
+      "description": "Offer further assistance and tell the customer to let the staff know if they need anything else or the check",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker offer further assistance or tell the customer to let them know if they need anything?"
+    },
+    {
+      "code": "M:ASK_BILL",
+      "description": "Ask the staff to bring the bill or check",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask for the bill or check?"
+    },
+    {
+      "code": "M:PRESENT_BILL",
+      "description": "Present or hand over the bill or check to the customer",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker present or hand over the bill or check?"
+    },
+    {
+      "code": "M:COMPLIMENT_FOOD",
+      "description": "Compliment the food, drink, or meal as delicious or enjoyable",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker compliment the food or say everything was delicious?"
+    },
+    {
+      "code": "M:ASK_DISH_DETAILS",
+      "description": "Ask about a dish's ingredients, preparation, or whether it is spicy",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask what comes in a dish or whether it is spicy?"
+    },
+    {
+      "code": "M:STATE_DISH_DETAILS",
+      "description": "Explain what comes in a dish, how it is prepared, or whether it is spicy",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker explain what comes in a dish, how it is made, or whether it is spicy?"
+    },
+    {
+      "code": "M:OFFER_CHECK_KITCHEN",
+      "description": "Offer to check directly with the kitchen or chef about ingredients or allergies",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker offer to check with the kitchen or chef about ingredients or allergies?"
+    },
+    {
+      "code": "M:ASK_SPLIT_BILL",
+      "description": "Ask whether the bill or check can be split or paid separately",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask if they can split the bill or pay separately?"
+    },
+    {
+      "code": "M:CONFIRM_SPLIT_BILL",
+      "description": "Confirm that the bill can be split or charged separately",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker confirm that they can split the bill or charge separately?"
+    }
+  ],
+  "buildup_sequences": [
+    {
+      "sequence_id": "buildup_walkin_table_request",
+      "beat_id": "lrn_request_table_walkin",
+      "title": "Ask for a table for two",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "good afternoon",
+          "target_es": "buenas tardes",
+          "chunk_ids": [
+            "F:buenas_tardes"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "Hello, good afternoon",
+          "target_es": "Hola, buenas tardes",
+          "chunk_ids": [
+            "F:hola_buenas_tardes"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "I would like a table for two people, please.",
+          "target_es": "Quisiera una mesa para dos personas, por favor.",
+          "chunk_ids": [
+            "F:quisiera_una_mesa_para",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "Hello, good afternoon. I would like a table for two people, please.",
+          "target_es": "Hola, buenas tardes. Quisiera una mesa para dos personas, por favor.",
+          "chunk_ids": [
+            "F:hola_buenas_tardes",
+            "F:quisiera_una_mesa_para",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_state_reservation",
+      "beat_id": "lrn_state_reservation",
+      "title": "Check in for a reservation",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "under the name García",
+          "target_es": "a nombre de García",
+          "chunk_ids": [
+            "F:a_nombre_de"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "I have a reservation for two",
+          "target_es": "tengo una reservación para dos",
+          "chunk_ids": [
+            "F:tengo_una_reservacion_para"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "I have a reservation for two under the name García.",
+          "target_es": "Tengo una reservación para dos a nombre de García.",
+          "chunk_ids": [
+            "F:tengo_una_reservacion_para",
+            "F:a_nombre_de"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "Hello, I have a reservation for two under the name García.",
+          "target_es": "Hola, tengo una reservación para dos a nombre de García.",
+          "chunk_ids": [
+            "F:hola",
+            "F:tengo_una_reservacion_para",
+            "F:a_nombre_de"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_choose_terrace",
+      "beat_id": "lrn_choose_seating_area",
+      "title": "Choose outdoor terrace seating",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "on the terrace",
+          "target_es": "en la terraza",
+          "chunk_ids": [
+            "F:en_la_terraza"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "outside on the terrace",
+          "target_es": "afuera en la terraza",
+          "chunk_ids": [
+            "F:afuera_en_la_terraza"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "Outside on the terrace, please.",
+          "target_es": "Afuera en la terraza, por favor.",
+          "chunk_ids": [
+            "F:afuera_en_la_terraza",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_order_drink",
+      "beat_id": "lrn_order_drink",
+      "title": "Order a drink for the table",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "I would like a sparkling water",
+          "target_es": "quisiera un agua con gas",
+          "chunk_ids": [
+            "F:quisiera_restaurant_drink"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "I would like a sparkling water, please",
+          "target_es": "quisiera un agua con gas, por favor",
+          "chunk_ids": [
+            "F:quisiera_restaurant_drink",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "To drink, I would like a sparkling water, please.",
+          "target_es": "Para tomar, quisiera un agua con gas, por favor.",
+          "chunk_ids": [
+            "F:para_tomar",
+            "F:quisiera_restaurant_drink",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_order_main_dish",
+      "beat_id": "lrn_order_main_dish",
+      "title": "Order a main dish politely",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "please",
+          "target_es": "por favor",
+          "chunk_ids": [
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "I would like the grilled chicken",
+          "target_es": "Quisiera el pollo a la plancha",
+          "chunk_ids": [
+            "F:quisiera_main_dish"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "I would like the grilled chicken, please.",
+          "target_es": "Quisiera el pollo a la plancha, por favor.",
+          "chunk_ids": [
+            "F:quisiera_main_dish",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_switch_alternative_dish",
+      "beat_id": "lrn_switch_alternative_dish",
+      "title": "Switch to an available dish",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "then the house pasta",
+          "target_es": "entonces la pasta de la casa",
+          "chunk_ids": [
+            "F:entonces_main_dish"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "then the house pasta, please",
+          "target_es": "entonces la pasta de la casa, por favor",
+          "chunk_ids": [
+            "F:entonces_main_dish",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "That's fine, then the house pasta, please.",
+          "target_es": "Está bien, entonces la pasta de la casa, por favor.",
+          "chunk_ids": [
+            "F:esta_bien",
+            "F:entonces_main_dish",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_ask_for_bill",
+      "beat_id": "lrn_ask_for_bill",
+      "title": "Ask for the check",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "could you bring me the check?",
+          "target_es": "¿me trae la cuenta?",
+          "chunk_ids": [
+            "F:me_trae_la_cuenta"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "could you bring me the check, please?",
+          "target_es": "¿me trae la cuenta, por favor?",
+          "chunk_ids": [
+            "F:me_trae_la_cuenta",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "Excuse me, could you bring me the check, please?",
+          "target_es": "Disculpe, ¿me trae la cuenta, por favor?",
+          "chunk_ids": [
+            "F:disculpe",
+            "F:me_trae_la_cuenta",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_pay_by_card",
+      "beat_id": "lrn_pay_by_card",
+      "title": "Pay the check by card",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "by card",
+          "target_es": "con tarjeta",
+          "chunk_ids": [
+            "F:con_tarjeta"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "I'm going to pay by card",
+          "target_es": "Voy a pagar con tarjeta",
+          "chunk_ids": [
+            "F:voy_a_pagar",
+            "F:con_tarjeta"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "I'm going to pay by card, please.",
+          "target_es": "Voy a pagar con tarjeta, por favor.",
+          "chunk_ids": [
+            "F:voy_a_pagar",
+            "F:con_tarjeta",
+            "F:por_favor"
+          ]
+        }
+      ]
+    }
+  ]
+}

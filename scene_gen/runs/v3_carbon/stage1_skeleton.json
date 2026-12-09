@@ -1,0 +1,579 @@
+{
+  "scene_id": "cafe_counter_a1a2",
+  "title": "Ordering at a Neighborhood Café Counter",
+  "blackboard_slots": [
+    {
+      "name": "greeted",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Tracks whether the barista has opened the interaction and invited the learner's order."
+    },
+    {
+      "name": "drink_ordered",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Tracks whether the learner has ordered at least one beverage."
+    },
+    {
+      "name": "milk_decided",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Tracks whether milk preference has been specified (either upfront in a compound turn, answered when asked, or not needed)."
+    },
+    {
+      "name": "size_decided",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Tracks whether drink size has been specified upfront or answered when prompted."
+    },
+    {
+      "name": "pastry_status",
+      "type": "enum",
+      "values": [
+        "none",
+        "requested",
+        "confirmed"
+      ],
+      "initial": "none",
+      "description": "Tracks whether the learner requested a food/pastry item and whether it is confirmed (after an optional out-of-stock pivot)."
+    },
+    {
+      "name": "out_of_stock_resolved",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Prevents repeating the optional out-of-stock complication once handled."
+    },
+    {
+      "name": "order_complete",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "True once the barista has asked 'anything else?' and the learner confirmed nothing else (or finished adding items)."
+    },
+    {
+      "name": "dining_mode",
+      "type": "enum",
+      "values": [
+        "undecided",
+        "for_here",
+        "to_go"
+      ],
+      "initial": "undecided",
+      "description": "Tracks whether the order is for here or takeaway; can be filled early in a compound order so the barista skips asking."
+    },
+    {
+      "name": "total_announced",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "Tracks whether the barista has stated the total price."
+    },
+    {
+      "name": "payment_method",
+      "type": "enum",
+      "values": [
+        "unselected",
+        "card",
+        "cash"
+      ],
+      "initial": "unselected",
+      "description": "Tracks how the learner chooses to pay."
+    },
+    {
+      "name": "paid",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "True once payment is processed by the barista."
+    },
+    {
+      "name": "closed",
+      "type": "boolean",
+      "values": [],
+      "initial": "false",
+      "description": "True when the scene reaches a polite farewell."
+    }
+  ],
+  "interactions": [
+    {
+      "interaction_id": "int_1_greeting_and_order",
+      "title": "Counter Greeting & Initial Order",
+      "summary": "The barista welcomes the customer at the counter and invites their order; the learner orders a drink and optionally bundles modifiers (size, milk, takeaway) or a pastry.",
+      "beats": [
+        {
+          "beat_id": "npc_greet_and_prompt_order",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Greet the customer warmly and ask what they would like to order",
+          "runtime_notes": "Opening beat of the scene. Every variant must both greet and invite an order so the learner can immediately request a drink/pastry.",
+          "preconditions": {
+            "greeted": false
+          },
+          "state_effects": {
+            "greeted": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_order_drink",
+            "lrn_ask_availability_or_recommendation"
+          ]
+        },
+        {
+          "beat_id": "lrn_ask_availability_or_recommendation",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Greet and ask if the café has a specific item or what pastries/drinks are available before ordering",
+          "runtime_notes": "Distinct from placing an order: the learner is asking a question ('Do you have oat milk / croissants?') rather than requesting the item yet.",
+          "preconditions": {
+            "greeted": true,
+            "drink_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "npc_confirm_availability_and_reprompt"
+          ]
+        },
+        {
+          "beat_id": "npc_confirm_availability_and_reprompt",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Confirm that standard drinks, plant milks, and fresh pastries are available and ask what the customer wants to order",
+          "runtime_notes": "Keep affirmative and general enough ('Yes, we have plant milks and freshly baked pastries today—what can I get you?') so it answers common availability checks cleanly.",
+          "preconditions": {
+            "greeted": true,
+            "drink_ordered": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_order_drink"
+          ]
+        },
+        {
+          "beat_id": "lrn_order_drink",
+          "speaker": "learner",
+          "frequency": "always",
+          "intent_label": "Order a coffee or other café beverage",
+          "runtime_notes": "Core ordering beat. Can be said alone ('Un café con leche, por favor') or bundled in a compound turn with milk type, size, pastry, or dine-in/takeaway.",
+          "preconditions": {
+            "greeted": true,
+            "drink_ordered": false
+          },
+          "state_effects": {
+            "drink_ordered": true
+          },
+          "can_bundle_with": [
+            "lrn_specify_milk",
+            "lrn_specify_size",
+            "lrn_add_pastry",
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_size",
+            "npc_ask_milk_type",
+            "npc_pastry_out_of_stock_offer_alt",
+            "npc_ask_anything_else"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_2_modifiers_and_pastry",
+      "title": "Drink Details, Pastry Add-On & Stock Complication",
+      "summary": "The barista asks only the follow-up questions not already answered (size, milk, anything else) and optionally triggers an out-of-stock pastry pivot.",
+      "beats": [
+        {
+          "beat_id": "npc_ask_size",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Ask what size drink the customer wants (small, medium, or large)",
+          "runtime_notes": "Skipped automatically if the learner already specified a size in `lrn_order_drink`. Variants should clearly offer sizes so A1-A2 learners recognize the question.",
+          "preconditions": {
+            "drink_ordered": true,
+            "size_decided": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_specify_size"
+          ]
+        },
+        {
+          "beat_id": "lrn_specify_size",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Specify the drink size (small, medium, or large)",
+          "runtime_notes": "Can occur standalone after `npc_ask_size` or bundled with `lrn_order_drink` / `lrn_specify_milk`.",
+          "preconditions": {
+            "greeted": true,
+            "size_decided": false
+          },
+          "state_effects": {
+            "size_decided": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_specify_milk",
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_milk_type",
+            "npc_pastry_out_of_stock_offer_alt",
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_ask_milk_type",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Ask what kind of milk the customer prefers (regular/whole, skim/lactose-free, or plant milk like oat/almond)",
+          "runtime_notes": "Skipped if `milk_decided` is already true. Variants should mention regular vs. lactose-free/plant milk so even if the learner ordered black coffee they can clarify 'no milk' or pick a milk.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_decided": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_specify_milk"
+          ]
+        },
+        {
+          "beat_id": "lrn_specify_milk",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "Specify milk preference (whole, skim, lactose-free, oat/almond, or black/no milk)",
+          "runtime_notes": "Covers any milk choice or 'sin leche / solo'. Can also be bundled upfront in `lrn_order_drink`.",
+          "preconditions": {
+            "greeted": true,
+            "milk_decided": false
+          },
+          "state_effects": {
+            "milk_decided": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_specify_size",
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ],
+          "next_beat_candidates": [
+            "npc_pastry_out_of_stock_offer_alt",
+            "npc_ask_anything_else"
+          ]
+        },
+        {
+          "beat_id": "npc_ask_anything_else",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Acknowledge the drink order and ask if the customer would like anything else to eat or drink",
+          "runtime_notes": "Fires once the drink (and any asked modifiers) are set and no unresolved pastry complication is pending.",
+          "preconditions": {
+            "drink_ordered": true,
+            "milk_decided": true,
+            "order_complete": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_add_pastry",
+            "lrn_decline_more_items"
+          ]
+        },
+        {
+          "beat_id": "lrn_add_pastry",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "Order a pastry, bakery item, or snack to go with the drink",
+          "runtime_notes": "Semantically distinct from `lrn_order_drink` because it requests food/bakery items (croissant, muffin, pan dulce, sandwich). Can be bundled with `lrn_order_drink` or spoken after `npc_ask_anything_else`.",
+          "preconditions": {
+            "greeted": true,
+            "pastry_status": "none"
+          },
+          "state_effects": {
+            "pastry_status": "requested"
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ],
+          "next_beat_candidates": [
+            "npc_pastry_out_of_stock_offer_alt",
+            "npc_ask_for_here_or_to_go",
+            "npc_announce_total"
+          ]
+        },
+        {
+          "beat_id": "npc_pastry_out_of_stock_offer_alt",
+          "speaker": "npc",
+          "frequency": "sometimes",
+          "intent_label": "Apologize that the requested pastry just ran out and offer a concrete alternative (such as chocolate banana bread or a cheese empanada)",
+          "runtime_notes": "Optional complication when `pastry_status` is `requested` and `out_of_stock_resolved` is false. Must name 1-2 clear, easy-to-catch alternatives so the learner can accept one or skip food.",
+          "preconditions": {
+            "drink_ordered": true,
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_resolve_out_of_stock",
+            "lrn_decline_more_items"
+          ]
+        },
+        {
+          "beat_id": "lrn_resolve_out_of_stock",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Accept the barista's alternative pastry or switch to another available snack after hearing the first choice is sold out",
+          "runtime_notes": "Triggered only in response to `npc_pastry_out_of_stock_offer_alt` when the learner accepts the suggested substitute ('Está bien, dame ese' / 'Entonces el pan de plátano'). If they say 'just the coffee then', Jev routes cleanly to `lrn_decline_more_items`.",
+          "preconditions": {
+            "pastry_status": "requested",
+            "out_of_stock_resolved": false
+          },
+          "state_effects": {
+            "pastry_status": "confirmed",
+            "out_of_stock_resolved": true,
+            "order_complete": true
+          },
+          "can_bundle_with": [
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_for_here_or_to_go",
+            "npc_announce_total"
+          ]
+        },
+        {
+          "beat_id": "lrn_decline_more_items",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "Say that nothing else is needed and that is the whole order (or just stick with the drink)",
+          "runtime_notes": "Works cleanly both after `npc_ask_anything_else` ('No, nada más, gracias') and after `npc_pastry_out_of_stock_offer_alt` ('No importa, solo el café, gracias').",
+          "preconditions": {
+            "drink_ordered": true,
+            "order_complete": false
+          },
+          "state_effects": {
+            "order_complete": true,
+            "out_of_stock_resolved": true
+          },
+          "can_bundle_with": [
+            "lrn_choose_for_here",
+            "lrn_choose_to_go",
+            "lrn_ask_total_price"
+          ],
+          "next_beat_candidates": [
+            "npc_ask_for_here_or_to_go",
+            "npc_announce_total"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_3_dining_mode_and_total",
+      "title": "For Here vs. To Go & Checking the Total",
+      "summary": "If dining mode hasn't been mentioned yet, the barista asks whether the order is for here or to go; the learner answers (and optionally asks the price) before the barista states the total.",
+      "beats": [
+        {
+          "beat_id": "npc_ask_for_here_or_to_go",
+          "speaker": "npc",
+          "frequency": "usually",
+          "intent_label": "Ask whether the order is to have here at the café or to take away",
+          "runtime_notes": "Skipped automatically if `dining_mode` was already set during an earlier compound turn.",
+          "preconditions": {
+            "drink_ordered": true,
+            "dining_mode": "undecided"
+          },
+          "state_effects": {},
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_choose_for_here",
+            "lrn_choose_to_go"
+          ]
+        },
+        {
+          "beat_id": "lrn_choose_for_here",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "State that the order is for here (dine-in at the café)",
+          "runtime_notes": "Kept separate from `lrn_choose_to_go` so Jev never confuses opposite dining modes and state_effects stay deterministic.",
+          "preconditions": {
+            "greeted": true,
+            "dining_mode": "undecided"
+          },
+          "state_effects": {
+            "dining_mode": "for_here",
+            "order_complete": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_decline_more_items",
+            "lrn_ask_total_price"
+          ],
+          "next_beat_candidates": [
+            "npc_announce_total"
+          ]
+        },
+        {
+          "beat_id": "lrn_choose_to_go",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "State that the order is to go (takeaway)",
+          "runtime_notes": "Can be bundled in the initial order ('Un café con leche para llevar') or spoken in reply to `npc_ask_for_here_or_to_go`.",
+          "preconditions": {
+            "greeted": true,
+            "dining_mode": "undecided"
+          },
+          "state_effects": {
+            "dining_mode": "to_go",
+            "order_complete": true
+          },
+          "can_bundle_with": [
+            "lrn_order_drink",
+            "lrn_decline_more_items",
+            "lrn_ask_total_price"
+          ],
+          "next_beat_candidates": [
+            "npc_announce_total"
+          ]
+        },
+        {
+          "beat_id": "lrn_ask_total_price",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Ask how much the total is",
+          "runtime_notes": "Allows proactive learners to ask '¿Cuánto es?' right as they finish ordering or choosing takeaway.",
+          "preconditions": {
+            "drink_ordered": true,
+            "total_announced": false
+          },
+          "state_effects": {
+            "order_complete": true
+          },
+          "can_bundle_with": [
+            "lrn_decline_more_items",
+            "lrn_choose_for_here",
+            "lrn_choose_to_go",
+            "lrn_pay_by_card",
+            "lrn_pay_with_cash"
+          ],
+          "next_beat_candidates": [
+            "npc_announce_total"
+          ]
+        },
+        {
+          "beat_id": "npc_announce_total",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Confirm the order, state the total price, and ask if the customer will pay with cash or card",
+          "runtime_notes": "Do not repeat exact item names inside variants (say 'Perfecto, serían...' / 'Muy bien, en total son...') so every variant stays valid whether the learner ordered 1 drink or a drink + pastry. Always prompt cash vs. card unless `payment_method` is already chosen.",
+          "preconditions": {
+            "drink_ordered": true,
+            "order_complete": true,
+            "total_announced": false
+          },
+          "state_effects": {
+            "total_announced": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_pay_by_card",
+            "lrn_pay_with_cash"
+          ]
+        }
+      ]
+    },
+    {
+      "interaction_id": "int_4_payment_and_farewell",
+      "title": "Payment & Polite Wrap-Up",
+      "summary": "The learner pays by card or cash, the barista completes the payment and lets them know their order will be right out, and the learner thanks them and says goodbye.",
+      "beats": [
+        {
+          "beat_id": "lrn_pay_by_card",
+          "speaker": "learner",
+          "frequency": "usually",
+          "intent_label": "Choose or ask to pay by credit/debit card (or contactless)",
+          "runtime_notes": "Covers both statements ('Con tarjeta, por favor') and polite questions ('¿Puedo pagar con tarjeta?').",
+          "preconditions": {
+            "drink_ordered": true,
+            "payment_method": "unselected"
+          },
+          "state_effects": {
+            "payment_method": "card"
+          },
+          "can_bundle_with": [
+            "lrn_ask_total_price"
+          ],
+          "next_beat_candidates": [
+            "npc_process_payment_and_handoff"
+          ]
+        },
+        {
+          "beat_id": "lrn_pay_with_cash",
+          "speaker": "learner",
+          "frequency": "sometimes",
+          "intent_label": "Choose to pay with cash",
+          "runtime_notes": "Kept distinct from `lrn_pay_by_card` for unambiguous routing ('En efectivo, aquí tiene').",
+          "preconditions": {
+            "drink_ordered": true,
+            "payment_method": "unselected"
+          },
+          "state_effects": {
+            "payment_method": "cash"
+          },
+          "can_bundle_with": [
+            "lrn_ask_total_price"
+          ],
+          "next_beat_candidates": [
+            "npc_process_payment_and_handoff"
+          ]
+        },
+        {
+          "beat_id": "npc_process_payment_and_handoff",
+          "speaker": "npc",
+          "frequency": "always",
+          "intent_label": "Confirm the payment went through, thank the customer, and tell them their order will be ready at the counter in just a moment",
+          "runtime_notes": "Phrase payment confirmation so it works smoothly after either card or cash ('Listo, muchas gracias. En un minutito sale tu pedido por la barra. ¡Que tengas buen día!'). Sets up the learner's final thank-you/farewell.",
+          "preconditions": {
+            "total_announced": true,
+            "paid": false
+          },
+          "state_effects": {
+            "paid": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": [
+            "lrn_thank_and_say_goodbye"
+          ]
+        },
+        {
+          "beat_id": "lrn_thank_and_say_goodbye",
+          "speaker": "learner",
+          "frequency": "always",
+          "intent_label": "Thank the barista politely and say goodbye / wish them a nice day",
+          "runtime_notes": "Terminal beat of the scene ('¡Muchas gracias, igualmente! Hasta luego'). Ends the roleplay cleanly.",
+          "preconditions": {
+            "paid": true,
+            "closed": false
+          },
+          "state_effects": {
+            "closed": true
+          },
+          "can_bundle_with": [],
+          "next_beat_candidates": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+{
+  "scene_id": "cafe_counter_a1a2",
+  "slot_remap": {},
+  "m_remap": {
+    "M:TIME_GREETING": "M:GREET",
+    "M:CHOOSE_TAKEAWAY": "M:TAKEAWAY",
+    "M:CHOOSE_DINE_IN": "M:DINE_IN"
+  },
+  "f_merges": {
+    "F:con_leche_slot": "F:con_milk_type"
+  },
+  "f_overrides": {
+    "F:gracias": {
+      "track": "prod_and_comp"
+    },
+    "F:para_llevar": {
+      "meaning_codes": [
+        "M:TAKEAWAY"
+      ],
+      "track": "prod_and_comp"
+    }
+  },
+  "atomic_slots": [
+    {
+      "slot_id": "DRINK_ORDER",
+      "description": "A drink item with its indefinite article for general ordering",
+      "values": [
+        {
+          "es": "un café con leche",
+          "en": "a coffee with milk",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "un capuchino",
+          "en": "a cappuccino",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "un café americano",
+          "en": "an Americano",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "un té verde",
+          "en": "a green tea",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "COFFEE_BASE_MASC",
+      "description": "A masculine singular coffee drink base without article, used after 'un'",
+      "values": [
+        {
+          "es": "capuchino",
+          "en": "cappuccino",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "café",
+          "en": "coffee",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "latte",
+          "en": "latte",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "espresso",
+          "en": "espresso",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    },
+    {
+      "slot_id": "MILK_TYPE",
+      "description": "Type of milk requested or offered (always feminine singular noun phrase starting with 'leche')",
+      "values": [
+        {
+          "es": "leche normal",
+          "en": "regular milk",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "leche de avena",
+          "en": "oat milk",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "leche de almendras",
+          "en": "almond milk",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "leche entera",
+          "en": "whole milk",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "leche deslactosada",
+          "en": "lactose-free milk",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "leche sin lactosa",
+          "en": "lactose-free milk",
+          "dialect": "spain"
+        },
+        {
+          "es": "leche de soja",
+          "en": "soy milk",
+          "dialect": "spain"
+        }
+      ]
+    },
+    {
+      "slot_id": "PASTRY_ITEM_INDEF",
+      "description": "Singular pastry or bakery item with its indefinite article (un/una) for grammatical substitution",
+      "values": [
+        {
+          "es": "un croissant",
+          "en": "a croissant",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "una galleta de chocolate",
+          "en": "a chocolate chip cookie",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "un muffin",
+          "en": "a muffin",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "una napolitana",
+          "en": "a chocolate pastry",
+          "dialect": "spain"
+        },
+        {
+          "es": "una medialuna",
+          "en": "a croissant",
+          "dialect": "argentina"
+        }
+      ]
+    },
+    {
+      "slot_id": "PRICE_AMOUNT",
+      "description": "Total monetary amount stated by the barista",
+      "values": [
+        {
+          "es": "cuatro con cincuenta",
+          "en": "four fifty",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "ochenta pesos",
+          "en": "eighty pesos",
+          "dialect": "mexico"
+        },
+        {
+          "es": "tres con ochenta",
+          "en": "three eighty",
+          "dialect": "spain"
+        },
+        {
+          "es": "doce mil pesos",
+          "en": "twelve thousand pesos",
+          "dialect": "colombia"
+        },
+        {
+          "es": "cuatro mil quinientos pesos",
+          "en": "four thousand five hundred pesos",
+          "dialect": "argentina"
+        },
+        {
+          "es": "cuatro cincuenta",
+          "en": "four fifty",
+          "dialect": "neutral_latam"
+        },
+        {
+          "es": "noventa y cinco pesos",
+          "en": "ninety-five pesos",
+          "dialect": "mexico"
+        },
+        {
+          "es": "cuatro euros con veinte",
+          "en": "four euros twenty",
+          "dialect": "spain"
+        }
+      ]
+    },
+    {
+      "slot_id": "PAYMENT_METHOD",
+      "description": "Prepositional phrase indicating how the customer will pay",
+      "values": [
+        {
+          "es": "con tarjeta",
+          "en": "by card",
+          "dialect": "pan_hispanic"
+        },
+        {
+          "es": "en efectivo",
+          "en": "in cash",
+          "dialect": "pan_hispanic"
+        }
+      ]
+    }
+  ],
+  "meaning_codes": [
+    {
+      "code": "M:GREET",
+      "description": "Greeting the other person, including hello or time-of-day greetings",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker greet the other person (e.g., hello, hi, good morning, good afternoon)?"
+    },
+    {
+      "code": "M:WELCOME",
+      "description": "Welcoming the customer to the establishment",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker welcome the listener?"
+    },
+    {
+      "code": "M:ASK_WELLBEING",
+      "description": "Asking how the other person is doing",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how the other person is doing?"
+    },
+    {
+      "code": "M:STATE_WELLBEING",
+      "description": "Stating that one is doing well",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state that they are doing well?"
+    },
+    {
+      "code": "M:OFFER_HELP",
+      "description": "Offering service or inviting the customer to order",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask what the customer would like to order or how they can help?"
+    },
+    {
+      "code": "M:REQ_ITEM",
+      "description": "Requesting or ordering a drink or food item",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker request or order a specific item?"
+    },
+    {
+      "code": "M:ASK_MILK_TYPE",
+      "description": "Asking what kind of milk the customer wants",
+      "cross_scene": false,
+      "grading_prompt": "Did the speaker ask what type of milk the customer wants?"
+    },
+    {
+      "code": "M:SPECIFY_MILK",
+      "description": "Specifying the type of milk for a drink",
+      "cross_scene": false,
+      "grading_prompt": "Did the speaker specify a type of milk for their drink?"
+    },
+    {
+      "code": "M:ASK_DINING_MODE",
+      "description": "Asking whether the order is for here or to go",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask if the order is to eat/drink here or to take away?"
+    },
+    {
+      "code": "M:TAKEAWAY",
+      "description": "Indicating the order is to go / takeaway",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker indicate that the order is to go or for takeaway?"
+    },
+    {
+      "code": "M:DINE_IN",
+      "description": "Indicating the order is for here / dine-in",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker indicate that the order is for here or dine-in?"
+    },
+    {
+      "code": "M:OFFER_MORE",
+      "description": "Asking if the customer wants anything else",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask if the customer wants any additional items?"
+    },
+    {
+      "code": "M:DECLINE_MORE",
+      "description": "Declining additional items and indicating the order is complete",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker decline ordering anything else and indicate that is all?"
+    },
+    {
+      "code": "M:APOLOGIZE",
+      "description": "Apologizing or expressing regret",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker apologize or say sorry/excuse me?"
+    },
+    {
+      "code": "M:OUT_OF_STOCK",
+      "description": "Informing that an item or option is unavailable or out of stock",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state that an item or option is out of stock or unavailable?"
+    },
+    {
+      "code": "M:SUGGEST_ALTERNATIVE",
+      "description": "Suggesting or offering an alternative option",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker suggest or offer an alternative option?"
+    },
+    {
+      "code": "M:ACCEPT_ALTERNATIVE",
+      "description": "Accepting a suggested alternative",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker accept the suggested alternative or ask for that option?"
+    },
+    {
+      "code": "M:DECLINE_ALTERNATIVE",
+      "description": "Declining a suggested alternative and skipping the unavailable item",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker decline the alternative and choose to go without it?"
+    },
+    {
+      "code": "M:ASK_PRICE",
+      "description": "Asking how much the order or total costs",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how much it costs or what the total price is?"
+    },
+    {
+      "code": "M:STATE_PRICE",
+      "description": "Stating the total price to pay",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker state a price or total amount?"
+    },
+    {
+      "code": "M:ASK_PAYMENT_METHOD",
+      "description": "Asking how the customer would like to pay",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker ask how the other person would like to pay (e.g., card or cash)?"
+    },
+    {
+      "code": "M:PAY_CARD",
+      "description": "Choosing to pay by card",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker indicate paying by card?"
+    },
+    {
+      "code": "M:PAY_CASH",
+      "description": "Choosing to pay in cash",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker indicate paying in cash?"
+    },
+    {
+      "code": "M:CONFIRM_DONE",
+      "description": "Confirming that payment or preparation is complete",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker confirm that things are all set, ready, or complete?"
+    },
+    {
+      "code": "M:HAND_OVER_ORDER",
+      "description": "Handing over the order, drink, or receipt",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker indicate handing over the order, item, or receipt?"
+    },
+    {
+      "code": "M:ENJOY_ITEM",
+      "description": "Telling the customer to enjoy their order",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker tell the other person to enjoy their item or drink?"
+    },
+    {
+      "code": "M:WISH_WELL",
+      "description": "Wishing the other person a good day or well-being",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker wish the other person a good day, good luck, or well-being?"
+    },
+    {
+      "code": "M:THANK",
+      "description": "Expressing gratitude",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker thank the other person?"
+    },
+    {
+      "code": "M:YOU_ARE_WELCOME",
+      "description": "Responding politely to someone's thanks",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker respond politely to thanks (e.g., you're welcome, my pleasure)?"
+    },
+    {
+      "code": "M:FAREWELL",
+      "description": "Saying goodbye or a parting phrase",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker say goodbye or a parting phrase?"
+    },
+    {
+      "code": "M:POLITE_PLEASE",
+      "description": "Politeness marker 'please'",
+      "cross_scene": true,
+      "grading_prompt": "Did the speaker include a polite 'please'?"
+    }
+  ],
+  "buildup_sequences": [
+    {
+      "sequence_id": "buildup_greet_only",
+      "beat_id": "learner_greet_only",
+      "title": "Greeting and asking how they are",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "Hello!",
+          "target_es": "¡Hola!",
+          "chunk_ids": [
+            "F:hola"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "good morning",
+          "target_es": "buenos días",
+          "chunk_ids": [
+            "F:buenos_dias"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "Hello, good morning!",
+          "target_es": "¡Hola, buenos días!",
+          "chunk_ids": [
+            "F:hola",
+            "F:buenos_dias"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "How are you?",
+          "target_es": "¿Cómo está?",
+          "chunk_ids": [
+            "F:como_esta"
+          ]
+        },
+        {
+          "step": 5,
+          "prompt_en": "Hello, good morning! How are you?",
+          "target_es": "¡Hola, buenos días! ¿Cómo está?",
+          "chunk_ids": [
+            "F:hola",
+            "F:buenos_dias",
+            "F:como_esta"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_order_drink_takeaway",
+      "beat_id": "learner_order_drink",
+      "title": "Ordering a coffee to go",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "please",
+          "target_es": "por favor",
+          "chunk_ids": [
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "to go, please",
+          "target_es": "para llevar, por favor",
+          "chunk_ids": [
+            "F:para_llevar",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "I would like a coffee with milk",
+          "target_es": "Quisiera un café con leche",
+          "chunk_ids": [
+            "F:quisiera_drink"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "I would like a coffee with milk to go, please.",
+          "target_es": "Quisiera un café con leche para llevar, por favor.",
+          "chunk_ids": [
+            "F:quisiera_drink",
+            "F:para_llevar",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_order_drink_milk",
+      "beat_id": "learner_order_drink",
+      "title": "Ordering a cappuccino with oat milk",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "with oat milk",
+          "target_es": "con leche de avena",
+          "chunk_ids": [
+            "F:con_milk_type"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "with oat milk, please",
+          "target_es": "con leche de avena, por favor",
+          "chunk_ids": [
+            "F:con_milk_type",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "Can I have a cappuccino",
+          "target_es": "¿Me da un capuchino",
+          "chunk_ids": [
+            "F:me_da_coffee"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "Can I have a cappuccino with oat milk, please?",
+          "target_es": "¿Me da un capuchino con leche de avena, por favor?",
+          "chunk_ids": [
+            "F:me_da_coffee",
+            "F:con_milk_type",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_choose_dining_mode",
+      "beat_id": "learner_choose_dining_mode",
+      "title": "Choosing dine-in",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "for here",
+          "target_es": "para tomar aquí",
+          "chunk_ids": [
+            "F:para_tomar_aqui"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "For here, please.",
+          "target_es": "Para tomar aquí, por favor.",
+          "chunk_ids": [
+            "F:para_tomar_aqui",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_order_pastry",
+      "beat_id": "learner_order_pastry",
+      "title": "Adding a pastry to the order",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "please",
+          "target_es": "por favor",
+          "chunk_ids": [
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "I want a croissant",
+          "target_es": "quiero un croissant",
+          "chunk_ids": [
+            "F:quiero_pastry"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "Yes, I want a croissant too, please.",
+          "target_es": "Sí, quiero un croissant también, por favor.",
+          "chunk_ids": [
+            "F:quiero_pastry",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_decline_more",
+      "beat_id": "learner_decline_more",
+      "title": "Declining additional items",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "no, thank you",
+          "target_es": "no, gracias",
+          "chunk_ids": [
+            "F:no_gracias"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "that is all",
+          "target_es": "eso es todo",
+          "chunk_ids": [
+            "F:eso_es_todo"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "No, thank you, that is all.",
+          "target_es": "No, gracias, eso es todo.",
+          "chunk_ids": [
+            "F:no_gracias",
+            "F:eso_es_todo"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_accept_alternative",
+      "beat_id": "learner_accept_alternative",
+      "title": "Accepting a suggested alternative",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "with that option",
+          "target_es": "con esa opción",
+          "chunk_ids": [
+            "F:con_esa_opcion"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "with that option, please",
+          "target_es": "con esa opción, por favor",
+          "chunk_ids": [
+            "F:con_esa_opcion",
+            "F:por_favor"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "that's fine",
+          "target_es": "está bien",
+          "chunk_ids": [
+            "F:esta_bien"
+          ]
+        },
+        {
+          "step": 4,
+          "prompt_en": "Yes, that's fine, with that option please.",
+          "target_es": "Sí, está bien, con esa opción por favor.",
+          "chunk_ids": [
+            "F:esta_bien",
+            "F:con_esa_opcion",
+            "F:por_favor"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence_id": "buildup_ask_price",
+      "beat_id": "learner_ask_price",
+      "title": "Asking for the total price",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_en": "in total",
+          "target_es": "en total",
+          "chunk_ids": [
+            "F:en_total"
+          ]
+        },
+        {
+          "step": 2,
+          "prompt_en": "How much would it be?",
+          "target_es": "¿Cuánto sería?",
+          "chunk_ids": [
+            "F:cuanto_seria"
+          ]
+        },
+        {
+          "step": 3,
+          "prompt_en": "How much would it be in total?",
+          "target_es": "¿Cuánto sería en total?",
+          "chunk_ids": [
+            "F:cuanto_seria",
+            "F:en_total"
+          ]
+        }
+      ]
+    }
+  ]
+}

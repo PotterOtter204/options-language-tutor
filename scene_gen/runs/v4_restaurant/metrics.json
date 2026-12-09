@@ -1,0 +1,48 @@
+{
+  "version": "v4_restaurant",
+  "model": "hybrid (google/gemini-4-carbon S1/S2/S3b + google/gemini-4-hydrogen S3a)",
+  "reuse_from": "scene_gen/runs/v3_carbon_patched/scene_complete.json",
+  "stages": {
+    "stage3a": {
+      "elapsed_s": 135.51,
+      "usage": {
+        "cost": 0.843688,
+        "total_tokens": 192328
+      }
+    },
+    "stage3b": {
+      "elapsed_s": 198.4,
+      "usage": {
+        "prompt_tokens": 44710,
+        "completion_tokens": 21877,
+        "total_tokens": 66587,
+        "cost": 0.3051081
+      },
+      "finish_reason": "stop"
+    }
+  },
+  "cross_scene_reuse": {
+    "reused_m_count": 40,
+    "reused_f_count": 0,
+    "reused_m_sample": [
+      "M:ACCEPT_ALTERNATIVE",
+      "M:AGREE_SPEAK_SLOWLY",
+      "M:APOLOGIZE",
+      "M:APOLOGIZE_OUT_OF_STOCK",
+      "M:ASK_ALLERGENS",
+      "M:ASK_AVAILABILITY",
+      "M:ASK_LOCATION_OR_AMENITY",
+      "M:ASK_MENU_OPTIONS",
+      "M:ASK_MOMENT",
+      "M:ASK_ORDER_DETAIL",
+      "M:ASK_PAYMENT_ACCEPTED",
+      "M:ASK_PAYMENT_METHOD",
+      "M:ASK_PRICE",
+      "M:ASK_RECOMMENDATION",
+      "M:ASK_REPEAT"
+    ],
+    "reused_f_sample": []
+  },
+  "total_cost_usd": 1.148796,
+  "total_elapsed_s": 333.94
+}

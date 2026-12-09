@@ -1,0 +1,1079 @@
+{
+  "scene_id": "cafe_counter_a1a2",
+  "beat_utterances": [
+    {
+      "beat_id": "npc_greet_and_offer_help",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_1_greeting_and_order_greet_01",
+          "role": "comp_variant",
+          "text_es": "¡Buenos días! ¿Qué desea ordenar hoy?",
+          "english_gloss": "Good morning! What would you like to order today?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_02",
+          "role": "comp_variant",
+          "text_es": "Hola, bienvenido. ¿En qué le puedo ayudar?",
+          "english_gloss": "Hello, welcome. How can I help you?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_03",
+          "role": "comp_variant",
+          "text_es": "¡Hola! ¿Qué se le antoja tomar hoy?",
+          "english_gloss": "Hello! What are you in the mood to drink today?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_04",
+          "role": "comp_variant",
+          "text_es": "Buenas, ¿qué va a pedir?",
+          "english_gloss": "Hi there, what are you going to order?",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_05",
+          "role": "comp_variant",
+          "text_es": "¡Hola, buenos días! ¿Qué te pongo?",
+          "english_gloss": "Hello, good morning! What can I get you?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_06",
+          "role": "comp_variant",
+          "text_es": "Buenas, dime, ¿qué te apetece?",
+          "english_gloss": "Hi, tell me, what would you like?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_07",
+          "role": "comp_variant",
+          "text_es": "¡Buenos días! A la orden, ¿qué le puedo servir?",
+          "english_gloss": "Good morning! At your service, what can I get for you?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_08",
+          "role": "comp_variant",
+          "text_es": "¡Hola! ¿Qué querés tomar hoy?",
+          "english_gloss": "Hello! What do you want to drink today?",
+          "dialect": "argentina",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_greet_09",
+          "role": "comp_variant",
+          "text_es": "Buen día, ¿qué te preparo?",
+          "english_gloss": "Good day, what can I make for you?",
+          "dialect": "argentina",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_ask_menu_or_recommendation",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_1_greeting_and_order_ask_menu_01",
+          "role": "primary",
+          "text_es": "Hola, buenos días. ¿Qué bebidas tienen hoy?",
+          "english_gloss": "Hello, good morning. What drinks do you have today?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_ask_menu_02",
+          "role": "alt",
+          "text_es": "Hola, ¿qué me recomienda tomar?",
+          "english_gloss": "Hello, what do you recommend I drink?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_share_drink_options",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_1_greeting_and_order_share_01",
+          "role": "comp_variant",
+          "text_es": "Tenemos café con leche, capuchino y té verde. ¿Cuál le gustaría?",
+          "english_gloss": "We have coffee with milk, cappuccino, and green tea. Which one would you like?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_02",
+          "role": "comp_variant",
+          "text_es": "Le recomiendo el capuchino o el café americano. ¿Qué prefiere?",
+          "english_gloss": "I recommend the cappuccino or the Americano. What do you prefer?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_03",
+          "role": "comp_variant",
+          "text_es": "Mire, tenemos americano, café con leche y chocolate caliente. ¿Qué le preparo?",
+          "english_gloss": "Look, we have Americano, coffee with milk, and hot chocolate. What can I make for you?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_04",
+          "role": "comp_variant",
+          "text_es": "Pues el capuchino sale muy bueno, o también tenemos té. ¿Cuál va a querer?",
+          "english_gloss": "Well, the cappuccino is really good, or we also have tea. Which one do you want?",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_05",
+          "role": "comp_variant",
+          "text_es": "Tenemos café con leche, cortado y té. ¿Qué te pongo?",
+          "english_gloss": "We have coffee with milk, cortado, and tea. What can I get you?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_06",
+          "role": "comp_variant",
+          "text_es": "Te recomiendo el capuchino o un café solo. ¿Cuál te apetece?",
+          "english_gloss": "I recommend the cappuccino or a black coffee. Which one do you feel like having?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_07",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, tenemos tinto, café con leche y capuchino. ¿Cuál desea?",
+          "english_gloss": "With pleasure, we have black coffee, coffee with milk, and cappuccino. Which one would you like?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_08",
+          "role": "comp_variant",
+          "text_es": "Tenemos café con leche, lágrima y té. ¿Qué querés pedir?",
+          "english_gloss": "We have coffee with milk, lágrima, and tea. What do you want to order?",
+          "dialect": "argentina",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_share_09",
+          "role": "comp_variant",
+          "text_es": "Te recomiendo el capuchino, sale mucho. ¿Te preparo uno?",
+          "english_gloss": "I recommend the cappuccino, it's very popular. Should I make you one?",
+          "dialect": "argentina",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_greet_and_order_drink",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_1_greeting_and_order_order_01",
+          "role": "primary",
+          "text_es": "Hola, quiero un café con leche, por favor.",
+          "english_gloss": "Hello, I would like a coffee with milk, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_greeting_and_order_order_02",
+          "role": "alt",
+          "text_es": "Buenos días, me gustaría un capuchino, por favor.",
+          "english_gloss": "Good morning, I would like a cappuccino, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_ask_milk_preference",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_01",
+          "role": "comp_variant",
+          "text_es": "¿Con qué tipo de leche lo prefiere: entera, descremada, de avena o de almendra?",
+          "english_gloss": "What kind of milk do you prefer: whole, skim, oat, or almond?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_02",
+          "role": "comp_variant",
+          "text_es": "¿Qué tipo de leche le gustaría para su bebida?",
+          "english_gloss": "What kind of milk would you like for your drink?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_03",
+          "role": "comp_variant",
+          "text_es": "¿Con qué leche se lo preparo? Tenemos entera, deslactosada, de almendra o de avena.",
+          "english_gloss": "What milk should I make it with? We have whole, lactose-free, almond, or oat.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_04",
+          "role": "comp_variant",
+          "text_es": "¿Con leche normal o de alguna especial?",
+          "english_gloss": "With regular milk or a special kind?",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_05",
+          "role": "comp_variant",
+          "text_es": "¿Con qué leche lo quieres? ¿Entera, desnatada, de avena o de almendra?",
+          "english_gloss": "What milk do you want it with? Whole, skim, oat, or almond?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_06",
+          "role": "comp_variant",
+          "text_es": "¿Leche normal o vegetal?",
+          "english_gloss": "Regular or plant-based milk?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_07",
+          "role": "comp_variant",
+          "text_es": "¿Con qué leche lo prefiere, entera, descremada o de almendras?",
+          "english_gloss": "What milk do you prefer it with, whole, skim, or almond?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_08",
+          "role": "comp_variant",
+          "text_es": "¿Con qué leche lo querés? ¿Común, descremada o de almendras?",
+          "english_gloss": "What milk do you want it with? Regular, skim, or almond?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_ask_milk_09",
+          "role": "comp_variant",
+          "text_es": "¿Leche común o alguna vegetal?",
+          "english_gloss": "Regular milk or any plant-based one?",
+          "dialect": "argentina",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_specify_milk_type",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_2_drink_details_and_milk_spec_milk_01",
+          "role": "primary",
+          "text_es": "Con leche de almendra, por favor.",
+          "english_gloss": "With almond milk, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_spec_milk_02",
+          "role": "alt",
+          "text_es": "Con leche normal está bien, gracias.",
+          "english_gloss": "Regular milk is fine, thank you.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_out_of_stock_milk",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_01",
+          "role": "comp_variant",
+          "text_es": "Disculpe, se nos terminó la leche de almendra. ¿Le gustaría con leche de avena o leche normal?",
+          "english_gloss": "Excuse me, we ran out of almond milk. Would you like it with oat milk or regular milk?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_02",
+          "role": "comp_variant",
+          "text_es": "Lo siento, ya no tenemos leche de almendra. ¿Prefiere de avena o regular?",
+          "english_gloss": "I'm sorry, we don't have almond milk anymore. Do you prefer oat or regular?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_03",
+          "role": "comp_variant",
+          "text_es": "Ay, disculpe, se nos acabó la leche de almendra. ¿Se lo puedo hacer con leche de avena o normal?",
+          "english_gloss": "Oh, excuse me, we ran out of almond milk. Can I make it for you with oat or regular milk?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_04",
+          "role": "comp_variant",
+          "text_es": "Fíjese que ya no tenemos de almendra. ¿Le pongo de avena o normal?",
+          "english_gloss": "Actually, we don't have almond anymore. Should I give you oat or regular?",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_05",
+          "role": "comp_variant",
+          "text_es": "Perdona, nos hemos quedado sin leche de almendra. ¿Te lo pongo con avena o leche normal?",
+          "english_gloss": "Sorry, we've run out of almond milk. Should I make it with oat or regular milk?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_06",
+          "role": "comp_variant",
+          "text_es": "No me queda de almendra. ¿De avena o normal?",
+          "english_gloss": "I have no almond left. Oat or regular?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_07",
+          "role": "comp_variant",
+          "text_es": "Qué pena con usted, se nos agotó la leche de almendras. ¿Le sirve con leche de avena o normal?",
+          "english_gloss": "I'm so sorry, we ran out of almond milk. Would oat milk or regular milk work for you?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_08",
+          "role": "comp_variant",
+          "text_es": "Disculpá, nos quedamos sin leche de almendras. ¿Querés con leche de avena o común?",
+          "english_gloss": "Sorry, we ran out of almond milk. Do you want it with oat milk or regular?",
+          "dialect": "argentina",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_oos_milk_09",
+          "role": "comp_variant",
+          "text_es": "Perdón, no nos queda de almendras. ¿Te lo hago con avena o común?",
+          "english_gloss": "Sorry, we don't have almond left. Should I make it with oat or regular?",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_accept_milk_alternative",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_2_drink_details_and_milk_acc_alt_01",
+          "role": "primary",
+          "text_es": "Está bien, con leche de avena, por favor.",
+          "english_gloss": "That's fine, with oat milk, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_acc_alt_02",
+          "role": "alt",
+          "text_es": "Entonces con leche normal, gracias.",
+          "english_gloss": "Then with regular milk, thank you.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_decline_or_switch_drink",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_2_drink_details_and_milk_dec_sw_01",
+          "role": "primary",
+          "text_es": "No, gracias. Mejor quiero un café negro.",
+          "english_gloss": "No, thank you. I'd rather have a black coffee.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drink_details_and_milk_dec_sw_02",
+          "role": "alt",
+          "text_es": "Entonces prefiero un té, por favor.",
+          "english_gloss": "Then I prefer a tea, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_ask_dining_mode",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_01",
+          "role": "comp_variant",
+          "text_es": "¿Es para tomar aquí o para llevar?",
+          "english_gloss": "Is it for here or to go?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_02",
+          "role": "comp_variant",
+          "text_es": "¿Para aquí o para llevar?",
+          "english_gloss": "For here or to go?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_03",
+          "role": "comp_variant",
+          "text_es": "¿Va a ser para aquí o para llevar?",
+          "english_gloss": "Is it going to be for here or to go?",
+          "dialect": "mexico",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_04",
+          "role": "comp_variant",
+          "text_es": "¿Se lo preparo para tomar aquí o para llevar?",
+          "english_gloss": "Should I prepare it for here or to go?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_05",
+          "role": "comp_variant",
+          "text_es": "¿Te lo pongo para tomar aquí o para llevar?",
+          "english_gloss": "Should I make it for here or to go?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_06",
+          "role": "comp_variant",
+          "text_es": "¿Para tomar aquí o para llevar?",
+          "english_gloss": "For here or to go?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_07",
+          "role": "comp_variant",
+          "text_es": "¿Lo va a tomar aquí o es para llevar?",
+          "english_gloss": "Are you going to have it here or is it to go?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_08",
+          "role": "comp_variant",
+          "text_es": "¿Es para tomar acá o para llevar?",
+          "english_gloss": "Is it for here or to go?",
+          "dialect": "argentina",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_dining_mode_09",
+          "role": "comp_variant",
+          "text_es": "¿Lo tomás acá o te lo preparo para llevar?",
+          "english_gloss": "Are you having it here or should I make it to go?",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_specify_dining_mode",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_dining_mode_and_addons_spec_mode_01",
+          "role": "primary",
+          "text_es": "Para tomar aquí, por favor.",
+          "english_gloss": "For here, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_spec_mode_02",
+          "role": "alt",
+          "text_es": "Para llevar, por favor.",
+          "english_gloss": "To go, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_offer_pastry_or_addon",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_01",
+          "role": "comp_variant",
+          "text_es": "¿Desea algo más, como un croissant o un muffin?",
+          "english_gloss": "Would you like anything else, like a croissant or a muffin?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_02",
+          "role": "comp_variant",
+          "text_es": "¿Algo más que le gustaría agregar?",
+          "english_gloss": "Anything else you would like to add?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_03",
+          "role": "comp_variant",
+          "text_es": "¿Se le antoja algún panecito o algo más?",
+          "english_gloss": "Are you in the mood for a pastry or anything else?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_04",
+          "role": "comp_variant",
+          "text_es": "¿Le gustaría algo más, un pan dulce o algo?",
+          "english_gloss": "Would you like anything else, a sweet bread or something?",
+          "dialect": "mexico",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_05",
+          "role": "comp_variant",
+          "text_es": "¿Quieres algo más para acompañar, como un cruasán?",
+          "english_gloss": "Do you want anything else to go with it, like a croissant?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_06",
+          "role": "comp_variant",
+          "text_es": "¿Te apetece algo más?",
+          "english_gloss": "Do you feel like anything else?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_07",
+          "role": "comp_variant",
+          "text_es": "¿Desea algo más para acompañar, de pronto un croissant?",
+          "english_gloss": "Would you like anything else to go with it, maybe a croissant?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_offer_addon_08",
+          "role": "comp_variant",
+          "text_es": "¿Querés agregar algo más, como una medialuna?",
+          "english_gloss": "Do you want to add anything else, like a croissant?",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_add_pastry",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_dining_mode_and_addons_add_pastry_01",
+          "role": "primary",
+          "text_es": "Sí, quiero un croissant, por favor.",
+          "english_gloss": "Yes, I would like a croissant, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_add_pastry_02",
+          "role": "alt",
+          "text_es": "Sí, me gustaría un panqué de plátano, por favor.",
+          "english_gloss": "Yes, I would like a banana bread, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_decline_addons",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_dining_mode_and_addons_decline_01",
+          "role": "primary",
+          "text_es": "No, gracias, eso es todo.",
+          "english_gloss": "No, thank you, that is all.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_dining_mode_and_addons_decline_02",
+          "role": "alt",
+          "text_es": "No, gracias, nada más por ahora.",
+          "english_gloss": "No, thank you, nothing else for now.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_state_total_and_ask_payment",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_total_01",
+          "role": "comp_variant",
+          "text_es": "Serían cuatro dólares con cincuenta. ¿Va a pagar con tarjeta o en efectivo?",
+          "english_gloss": "That would be four dollars and fifty cents. Are you going to pay by card or in cash?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_02",
+          "role": "comp_variant",
+          "text_es": "Son cuatro cincuenta en total. ¿Con tarjeta o efectivo?",
+          "english_gloss": "It's four fifty in total. Card or cash?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_03",
+          "role": "comp_variant",
+          "text_es": "Son ochenta y cinco pesos, por favor. ¿Paga con tarjeta o en efectivo?",
+          "english_gloss": "It's eighty-five pesos, please. Are you paying by card or cash?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_04",
+          "role": "comp_variant",
+          "text_es": "Te sale en ochenta y cinco pesos. ¿Cómo vas a pagar, tarjeta o efectivo?",
+          "english_gloss": "Your total comes to eighty-five pesos. How are you going to pay, card or cash?",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_05",
+          "role": "comp_variant",
+          "text_es": "Son cuatro euros con cincuenta. ¿Pagas con tarjeta o en metálico?",
+          "english_gloss": "That's four euros fifty. Are you paying by card or in cash?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_06",
+          "role": "comp_variant",
+          "text_es": "Cuatro con cincuenta. ¿Tarjeta o efectivo?",
+          "english_gloss": "Four fifty. Card or cash?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_07",
+          "role": "comp_variant",
+          "text_es": "Le queda en doce mil pesos, por favor. ¿Cancela con tarjeta o en efectivo?",
+          "english_gloss": "Your total is twelve thousand pesos, please. Are you paying by card or in cash?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_total_08",
+          "role": "comp_variant",
+          "text_es": "Son cuatro mil quinientos pesos. ¿Abonás con tarjeta o efectivo?",
+          "english_gloss": "It's four thousand five hundred pesos. Are you paying by card or cash?",
+          "dialect": "argentina",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_ask_total_price",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_ask_total_01",
+          "role": "primary",
+          "text_es": "Perdón, ¿cuánto es en total?",
+          "english_gloss": "Excuse me, how much is it in total?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_ask_total_02",
+          "role": "alt",
+          "text_es": "Disculpe, ¿me puede repetir el total, por favor?",
+          "english_gloss": "Excuse me, can you repeat the total for me, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_repeat_total_price",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_01",
+          "role": "comp_variant",
+          "text_es": "Claro, son cuatro dólares con cincuenta. ¿Paga con tarjeta o en efectivo?",
+          "english_gloss": "Of course, it's four dollars and fifty cents. Are you paying by card or cash?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_02",
+          "role": "comp_variant",
+          "text_es": "Cuatro cincuenta en total. ¿Con tarjeta o efectivo?",
+          "english_gloss": "Four fifty in total. Card or cash?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_03",
+          "role": "comp_variant",
+          "text_es": "Sí, con gusto, son ochenta y cinco pesos. ¿Va a pagar con tarjeta o efectivo?",
+          "english_gloss": "Yes, gladly, it's eighty-five pesos. Are you going to pay by card or cash?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_04",
+          "role": "comp_variant",
+          "text_es": "Ochenta y cinco pesos. ¿Tarjeta o efectivo?",
+          "english_gloss": "Eighty-five pesos. Card or cash?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_05",
+          "role": "comp_variant",
+          "text_es": "Sin problema, son cuatro euros con cincuenta. ¿Con tarjeta o en metálico?",
+          "english_gloss": "No problem, it's four euros fifty. By card or in cash?",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_06",
+          "role": "comp_variant",
+          "text_es": "Cuatro con cincuenta, perdona. ¿Cómo vas a pagar?",
+          "english_gloss": "Four fifty, sorry. How are you going to pay?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_07",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, son doce mil pesos. ¿Paga con tarjeta o en efectivo?",
+          "english_gloss": "Gladly, it's twelve thousand pesos. Are you paying by card or cash?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_repeat_08",
+          "role": "comp_variant",
+          "text_es": "Son cuatro mil quinientos pesos. ¿Pagás con tarjeta o en efectivo?",
+          "english_gloss": "It's four thousand five hundred pesos. Are you paying by card or cash?",
+          "dialect": "argentina",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_choose_payment_card",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_card_01",
+          "role": "primary",
+          "text_es": "Con tarjeta, por favor.",
+          "english_gloss": "By card, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_card_02",
+          "role": "alt",
+          "text_es": "Voy a pagar con tarjeta.",
+          "english_gloss": "I'm going to pay by card.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_choose_payment_cash",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_cash_01",
+          "role": "primary",
+          "text_es": "En efectivo, por favor.",
+          "english_gloss": "In cash, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_cash_02",
+          "role": "alt",
+          "text_es": "Voy a pagar en efectivo.",
+          "english_gloss": "I'm going to pay in cash.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_confirm_card_and_handover",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_01",
+          "role": "comp_variant",
+          "text_es": "Perfecto, pago aprobado. Aquí tiene su pedido.",
+          "english_gloss": "Perfect, payment approved. Here is your order.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_02",
+          "role": "comp_variant",
+          "text_es": "Listo con la tarjeta. Aquí está su café.",
+          "english_gloss": "All set with the card. Here is your coffee.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_03",
+          "role": "comp_variant",
+          "text_es": "Muy bien, ya pasó su tarjeta. Aquí tiene su orden.",
+          "english_gloss": "Very well, your card went through. Here is your order.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_04",
+          "role": "comp_variant",
+          "text_es": "Listo, ya quedó el cobro. Aquí tienes tu pedido.",
+          "english_gloss": "All set, the charge went through. Here is your order.",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_05",
+          "role": "comp_variant",
+          "text_es": "Estupendo, ya está cobrado. Aquí tienes.",
+          "english_gloss": "Great, it's been charged. Here you go.",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_06",
+          "role": "comp_variant",
+          "text_es": "Perfecto, aceptada la tarjeta. Toma tu café.",
+          "english_gloss": "Perfect, card accepted. Here's your coffee.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_07",
+          "role": "comp_variant",
+          "text_es": "Listo, su pago con tarjeta fue aprobado. Aquí tiene su pedido, con mucho gusto.",
+          "english_gloss": "All set, your card payment was approved. Here is your order, gladly.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_card_08",
+          "role": "comp_variant",
+          "text_es": "Bárbaro, ya pasó la tarjeta. Acá tenés tu pedido.",
+          "english_gloss": "Great, the card went through. Here is your order.",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_confirm_cash_and_handover",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_01",
+          "role": "comp_variant",
+          "text_es": "Gracias. Aquí tiene su cambio y su pedido.",
+          "english_gloss": "Thank you. Here is your change and your order.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_02",
+          "role": "comp_variant",
+          "text_es": "Perfecto, justo. Aquí está su café.",
+          "english_gloss": "Perfect, exact change. Here is your coffee.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_03",
+          "role": "comp_variant",
+          "text_es": "Muy bien, aquí tiene su cambio y aquí está su orden.",
+          "english_gloss": "Very well, here is your change and here is your order.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_04",
+          "role": "comp_variant",
+          "text_es": "Gracias, ten tu cambio. Aquí tienes tu café.",
+          "english_gloss": "Thanks, here's your change. Here is your coffee.",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_05",
+          "role": "comp_variant",
+          "text_es": "Genial, aquí tienes la vuelta y tu pedido.",
+          "english_gloss": "Great, here is your change and your order.",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_06",
+          "role": "comp_variant",
+          "text_es": "Vale, justo. Toma tu café.",
+          "english_gloss": "Okay, exact. Here's your coffee.",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_07",
+          "role": "comp_variant",
+          "text_es": "Muchas gracias, aquí tiene sus devueltas y su pedido.",
+          "english_gloss": "Thank you very much, here is your change and your order.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_conf_cash_08",
+          "role": "comp_variant",
+          "text_es": "Perfecto, acá tenés tu vuelto y tu pedido.",
+          "english_gloss": "Perfect, here is your change and your order.",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "learner_thank_and_farewell",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_thanks_01",
+          "role": "primary",
+          "text_es": "Muchas gracias, hasta luego.",
+          "english_gloss": "Thank you very much, see you later.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_thanks_02",
+          "role": "alt",
+          "text_es": "Gracias, que tenga un buen día.",
+          "english_gloss": "Thank you, have a nice day.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_final_farewell",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_payment_and_closing_bye_01",
+          "role": "comp_variant",
+          "text_es": "¡De nada! Que tenga un excelente día.",
+          "english_gloss": "You're welcome! Have an excellent day.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_02",
+          "role": "comp_variant",
+          "text_es": "Con gusto, hasta luego.",
+          "english_gloss": "Gladly, see you later.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_03",
+          "role": "comp_variant",
+          "text_es": "¡Para servirle! Que le vaya muy bien.",
+          "english_gloss": "At your service! Have a great day.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_04",
+          "role": "comp_variant",
+          "text_es": "¡De nada! Nos vemos, buen día.",
+          "english_gloss": "You're welcome! See you, have a nice day.",
+          "dialect": "mexico",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_05",
+          "role": "comp_variant",
+          "text_es": "¡A ti! Que pases un buen día.",
+          "english_gloss": "Thank you! Have a nice day.",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_06",
+          "role": "comp_variant",
+          "text_es": "¡De nada, hasta luego!",
+          "english_gloss": "You're welcome, see you later!",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_07",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, ¡que esté muy bien!",
+          "english_gloss": "With pleasure, take care!",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_payment_and_closing_bye_08",
+          "role": "comp_variant",
+          "text_es": "¡De nada! Que tengas lindo día.",
+          "english_gloss": "You're welcome! Have a lovely day.",
+          "dialect": "argentina",
+          "register": "casual"
+        }
+      ]
+    }
+  ]
+}

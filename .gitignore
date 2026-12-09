@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Xcode / Swift build output and per-user state
+HablaApp/build/
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+
+# Node
+node_modules/
+
+# Local runtime data (recorded clips, TTS cache, progress database)
+app/data/
+
+# Kept out of the repo on purpose
+voice_retired/
+clay-talking-heads/

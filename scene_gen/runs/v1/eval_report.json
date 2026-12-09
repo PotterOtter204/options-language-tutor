@@ -1,0 +1,149 @@
+{
+  "file": "scene_gen/runs/v1/scene_complete.json",
+  "version": "v1",
+  "structure": {
+    "counts": {
+      "interactions": 4,
+      "beats_total": 22,
+      "npc_beats": 9,
+      "learner_beats": 13,
+      "blackboard_slots": 11,
+      "utterances_total": 101,
+      "npc_utterances": 75,
+      "learner_utterances": 26,
+      "avg_npc_utts_per_beat": 8.33,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.17,
+      "atomic_slots": 4,
+      "meaning_codes": 21,
+      "form_chunks": 55,
+      "annotated_utterances": 101,
+      "buildup_sequences": 0
+    },
+    "dialects": {
+      "npc": {
+        "neutral_latam": 18,
+        "mexico": 18,
+        "spain": 18,
+        "colombia": 10,
+        "argentina": 11
+      },
+      "learner": {
+        "neutral_latam": 26
+      },
+      "learner_dialect_leaks": []
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 40.0,
+      "learner_utt_chunk_coverage_pct": 96.2,
+      "npc_utts_empty_chunks": 45,
+      "learner_utts_empty_chunks": 1,
+      "track_counts": {
+        "prod_and_comp": 36,
+        "comp_only": 19
+      },
+      "word_count_distribution": {
+        "2": 10,
+        "3": 12,
+        "4": 16,
+        "5": 12,
+        "6": 2,
+        "7": 2,
+        "8": 1
+      },
+      "single_word_chunk_count": 0,
+      "single_word_chunks_sample": [],
+      "very_long_chunks_7plus": [
+        [
+          "F:esta_bien_entonces",
+          "Está bien, con leche {MILK_TYPE} entonces, por favor."
+        ],
+        [
+          "F:mejor_prefiero_drink",
+          "Mejor prefiero {DRINK_ITEM} sin leche, por favor."
+        ],
+        [
+          "F:muchas_gracias_buen_dia",
+          "Muchas gracias, que tenga un buen día."
+        ]
+      ],
+      "chunks_with_buildup_from": 18,
+      "unused_chunk_count": 6,
+      "reused_chunks_2plus_utts": 8,
+      "avg_utterances_per_used_chunk": 1.41
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [
+        [
+          "npc_process_payment",
+          [
+            "npc_handover_and_farewell"
+          ]
+        ]
+      ],
+      "unanswered_npc_questions": [
+        [
+          "npc_process_payment",
+          [
+            "npc_process_payment_01",
+            "npc_process_payment_03",
+            "npc_process_payment_07"
+          ]
+        ]
+      ]
+    },
+    "atomic_slot_audit": {
+      "DRINK_ITEM": {
+        "count": 6,
+        "starts_with_det_or_prep": 6,
+        "samples": [
+          "un café con leche",
+          "un café con leche mediano",
+          "un capuchino grande",
+          "un café americano",
+          "un té verde"
+        ]
+      },
+      "PASTRY_ITEM": {
+        "count": 5,
+        "starts_with_det_or_prep": 5,
+        "samples": [
+          "un croissant",
+          "una galleta de chocolate",
+          "un rollo de canela",
+          "un pan dulce",
+          "unas medialunas"
+        ]
+      },
+      "MILK_TYPE": {
+        "count": 6,
+        "starts_with_det_or_prep": 3,
+        "samples": [
+          "entera",
+          "deslactosada",
+          "de almendras",
+          "de avena",
+          "de soya"
+        ]
+      },
+      "PRICE_AMOUNT": {
+        "count": 5,
+        "starts_with_det_or_prep": 1,
+        "samples": [
+          "cinco dólares con cincuenta centavos",
+          "noventa y cinco pesos",
+          "cuatro euros con veinte",
+          "seis dólares",
+          "catorce mil pesos"
+        ]
+      }
+    },
+    "issues": [
+      "NPC beats ask questions (?) but have no learner follow-up beat: [('npc_process_payment', ['npc_process_payment_01', 'npc_process_payment_03', 'npc_process_payment_07'])]"
+    ],
+    "warnings": [
+      "6/55 F: chunks never referenced by any annotated utterance",
+      "NPC beats transitioning ONLY to another NPC beat (no learner turn): [('npc_process_payment', ['npc_handover_and_farewell'])]"
+    ]
+  }
+}

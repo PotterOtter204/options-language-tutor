@@ -1,0 +1,1494 @@
+{
+  "scene_id": "restaurant_table_a1a2",
+  "beat_utterances": [
+    {
+      "beat_id": "npc_welcome_arrival",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_01",
+          "role": "comp_variant",
+          "text_es": "Hola, buenas tardes. Bienvenidos. ¿Mesa para cuántos?",
+          "english_gloss": "Hello, good afternoon. Welcome. Table for how many?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_02",
+          "role": "comp_variant",
+          "text_es": "Buenas, adelante. ¿Tienen reservación o buscan mesa?",
+          "english_gloss": "Hello, come on in. Do you have a reservation or are you looking for a table?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_03",
+          "role": "comp_variant",
+          "text_es": "¡Qué tal! Pásenle, bienvenidos. ¿Para cuántas personas sería?",
+          "english_gloss": "How's it going! Come right in, welcome. For how many people would it be?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_04",
+          "role": "comp_variant",
+          "text_es": "Hola, buenas. ¿Tenéis reserva o es mesa para ahora?",
+          "english_gloss": "Hi, hello. Do you have a reservation or is it a table for right now?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_05",
+          "role": "comp_variant",
+          "text_es": "Buenas, bienvenidos, sigan por favor. ¿Para cuántos buscan mesa hoy?",
+          "english_gloss": "Hello, welcome, come on in please. How many are you looking for a table for today?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_06",
+          "role": "comp_variant",
+          "text_es": "¡Hola, buenas! Pasá tranquila. ¿Tenés reserva o cuántos son?",
+          "english_gloss": "Hi, hello! Come right in. Do you have a reservation or how many of you are there?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_07",
+          "role": "comp_variant",
+          "text_es": "Buenas, ¿qué tal? ¿Cuántos van a ser hoy?",
+          "english_gloss": "Hi there, how's it going? How many will there be today?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_welcome_08",
+          "role": "comp_variant",
+          "text_es": "Hola, muy buenas. ¿Tienen reserva o para cuántos quieren mesa?",
+          "english_gloss": "Hello, good day. Do you have a reservation or how many do you want a table for?",
+          "dialect": "spain",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_request_table_walkin",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_walkin_01",
+          "role": "primary",
+          "text_es": "Hola, buenas tardes. Quisiera una mesa para dos personas, por favor.",
+          "english_gloss": "Hello, good afternoon. I would like a table for two people, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_walkin_02",
+          "role": "alt",
+          "text_es": "Hola, ¿tienen una mesa para dos, por favor?",
+          "english_gloss": "Hello, do you have a table for two, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_state_reservation",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_res_01",
+          "role": "primary",
+          "text_es": "Hola, tengo una reservación para dos a nombre de García.",
+          "english_gloss": "Hello, I have a reservation for two under the name García.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_res_02",
+          "role": "alt",
+          "text_es": "Buenas tardes, tenemos una reservación para dos personas.",
+          "english_gloss": "Good afternoon, we have a reservation for two people.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_ask_seating_area",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_01",
+          "role": "comp_variant",
+          "text_es": "Claro que sí. ¿Prefieren sentarse adentro o afuera en la terraza?",
+          "english_gloss": "Of course. Do you prefer to sit inside or outside on the terrace?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_02",
+          "role": "comp_variant",
+          "text_es": "Perfecto, tenemos lugar. ¿Les gustaría mesa adentro o en el patio?",
+          "english_gloss": "Perfect, we have room. Would you like a table inside or on the patio?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_03",
+          "role": "comp_variant",
+          "text_es": "¡Cómo no! ¿Gustan pasar aquí adentro o prefieren en la terraza?",
+          "english_gloss": "Sure thing! Would you like to sit right inside here or do you prefer on the terrace?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_04",
+          "role": "comp_variant",
+          "text_es": "Estupendo, sí hay sitio. ¿Preferís dentro en el salón o fuera en la terraza?",
+          "english_gloss": "Great, yes there's space. Do you prefer inside in the dining room or out on the terrace?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_05",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto. ¿Prefieren hacerse adentro o afuera en la terraza?",
+          "english_gloss": "Gladly. Do you prefer to take a seat inside or outside on the terrace?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_06",
+          "role": "comp_variant",
+          "text_es": "Dale, genial. ¿Quieren mesa adentro o prefieren afuera en el patio?",
+          "english_gloss": "Okay, awesome. Do you want a table inside or do you prefer out on the patio?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_ask_area_07",
+          "role": "comp_variant",
+          "text_es": "Sí, claro, hay mesa libre. ¿Adentro o en la terraza?",
+          "english_gloss": "Yes, sure, there's a free table. Inside or on the terrace?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_choose_seating_area",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_area_01",
+          "role": "primary",
+          "text_es": "Afuera en la terraza, por favor.",
+          "english_gloss": "Outside on the terrace, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_area_02",
+          "role": "alt",
+          "text_es": "Adentro está bien, gracias.",
+          "english_gloss": "Inside is fine, thank you.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_seat_and_give_menu",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_01",
+          "role": "comp_variant",
+          "text_es": "Por aquí, por favor. Aquí tienen el menú. ¿Qué les gustaría tomar para empezar?",
+          "english_gloss": "Right this way, please. Here is the menu. What would you like to drink to start?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_02",
+          "role": "comp_variant",
+          "text_es": "Adelante, esta es su mesa. Les dejo la carta. ¿Quieren pedir algo de beber?",
+          "english_gloss": "Go right ahead, this is your table. Here's the menu for you. Would you like to order something to drink?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_03",
+          "role": "comp_variant",
+          "text_es": "Pásenle por acá, por favor. Les entrego el menú. ¿Qué les voy trayendo de tomar?",
+          "english_gloss": "Come right over here, please. Here's the menu. What can I start bringing you to drink?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_04",
+          "role": "comp_variant",
+          "text_es": "Pasad por aquí, acomodaos. Os dejo la carta. ¿Qué os pongo de beber mientras miráis?",
+          "english_gloss": "Come this way, make yourselves comfortable. Here's the menu. What can I get you to drink while you look?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_05",
+          "role": "comp_variant",
+          "text_es": "Sigan por este lado, bien puedan. Aquí les dejo la carta. ¿Qué desean tomar?",
+          "english_gloss": "Come right this way, please go ahead. Here's the menu for you. What would you like to drink?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_06",
+          "role": "comp_variant",
+          "text_es": "Vengan por acá, pónganse cómodos. Acá tienen el menú. ¿Qué van a tomar?",
+          "english_gloss": "Come over here, get comfortable. Here's the menu. What are you going to drink?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_07",
+          "role": "comp_variant",
+          "text_es": "Por acá, tomen asiento. Les dejo el menú; ¿les traigo algo de tomar de una vez?",
+          "english_gloss": "Over here, have a seat. I'll leave you the menu; can I get you something to drink right away?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_1_arrival_and_seating_seat_08",
+          "role": "comp_variant",
+          "text_es": "Por aquí tienen su mesa. Les dejo el menú. ¿Ya saben qué van a tomar o pedir?",
+          "english_gloss": "Here is your table right here. I'll leave you the menu. Do you already know what you'll drink or order?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_order_drink",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_order_drink_01",
+          "role": "primary",
+          "text_es": "Para tomar, quisiera un agua con gas, por favor.",
+          "english_gloss": "To drink, I would like a sparkling water, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_order_drink_02",
+          "role": "alt",
+          "text_es": "¿Me trae un vaso de agua por ahora, por favor?",
+          "english_gloss": "Could you bring me a glass of water for now, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_confirm_drink_prompt_food",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_01",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, enseguida se lo traigo. ¿Ya sabe qué desea comer o tiene alguna duda con el menú?",
+          "english_gloss": "With pleasure, I'll bring it right out. Do you already know what you'd like to eat, or do you have any questions about the menu?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_02",
+          "role": "comp_variant",
+          "text_es": "¡Claro que sí! Ahorita se lo traigo. ¿Ya están listos para ordenar la comida o tienen alguna pregunta?",
+          "english_gloss": "Of course! I'll bring it right over. Are you ready to order food, or do you have any questions?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_03",
+          "role": "comp_variant",
+          "text_es": "Perfecto, ahora mismo te lo pongo. ¿Sabes ya qué vas a tomar de comer o tienes alguna duda con la carta?",
+          "english_gloss": "Perfect, I'll get that for you right now. Do you already know what you're going to have to eat, or do you have any questions about the menu?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_04",
+          "role": "comp_variant",
+          "text_es": "Con todo gusto, ya mismo se lo traigo. ¿Desea pedir algo de comer de una vez o tiene alguna pregunta sobre la carta?",
+          "english_gloss": "With pleasure, I'll bring it right away. Would you like to order something to eat right now, or do you have a question about the menu?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_05",
+          "role": "comp_variant",
+          "text_es": "Dale, bárbaro, ya te lo traigo. ¿Ya sabés qué vas a pedir para comer o querés consultarme algo del menú?",
+          "english_gloss": "Okay, great, I'll bring it right out. Do you already know what you're going to order to eat, or do you want to ask me something about the menu?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_06",
+          "role": "comp_variant",
+          "text_es": "Sale, enseguida va su bebida. ¿Le tomo la orden de comida de una vez o tiene alguna duda?",
+          "english_gloss": "Got it, your drink is coming right up. Shall I take your food order now, or do you have any questions?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_07",
+          "role": "comp_variant",
+          "text_es": "Estupendo, enseguida lo traigo. ¿Quieren ir pidiendo de comer o les resuelvo alguna duda de la carta?",
+          "english_gloss": "Wonderful, I'll bring it right away. Would you like to go ahead and order food, or can I answer a question about the menu?",
+          "dialect": "spain",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_confirm_drink_08",
+          "role": "comp_variant",
+          "text_es": "Muy bien, ya sale eso. ¿Listos para pedir algo de comer o quieren que les cuente un poco del menú?",
+          "english_gloss": "Very good, that's coming right up. Ready to order something to eat, or would you like me to tell you a bit about the menu?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_recommendation",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_ask_rec_01",
+          "role": "primary",
+          "text_es": "¿Qué me recomienda para comer?",
+          "english_gloss": "What do you recommend to eat?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_ask_rec_02",
+          "role": "alt",
+          "text_es": "¿Cuál es el plato del día hoy?",
+          "english_gloss": "What is today's special?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_give_recommendation",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_01",
+          "role": "comp_variant",
+          "text_es": "Hoy le recomiendo mucho el pollo a la plancha o los tacos de pescado, son muy ricos. ¿Qué le gustaría probar?",
+          "english_gloss": "Today I really recommend the grilled chicken or the fish tacos; they're delicious. What would you like to try?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_02",
+          "role": "comp_variant",
+          "text_es": "Mire, aquí salen buenísimos los tacos de pescado y también el pollo a la plancha. ¿Cuál se le antoja más?",
+          "english_gloss": "Look, the fish tacos come out great here, and so does the grilled chicken. Which one sounds better to you?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_03",
+          "role": "comp_variant",
+          "text_es": "Pues mira, hoy tenemos un pollo a la plancha riquísimo y también sale mucho la pasta de la casa. ¿Qué te apetece más?",
+          "english_gloss": "Well look, today we have delicious grilled chicken, and the house pasta is also very popular. What do you feel like having?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_04",
+          "role": "comp_variant",
+          "text_es": "Le cuento que el plato especial hoy es el pollo a la plancha, y la pasta de la casa también es deliciosa. ¿Qué le provoca?",
+          "english_gloss": "Let me tell you, today's special is the grilled chicken, and the house pasta is also delicious. What sounds good to you?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_05",
+          "role": "comp_variant",
+          "text_es": "Mirá, hoy sale muchísimo el pollo a la plancha, y la pasta casera está buenísima. ¿Qué tenés ganas de probar?",
+          "english_gloss": "Look, the grilled chicken is super popular today, and the homemade pasta is really good. What do you feel like trying?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_06",
+          "role": "comp_variant",
+          "text_es": "Los tacos de pescado están recién hechos y el pollo a la plancha nunca falla. ¿Cuál le ponemos?",
+          "english_gloss": "The fish tacos are freshly made and the grilled chicken never fails. Which one can we get for you?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_07",
+          "role": "comp_variant",
+          "text_es": "Como sugerencia del día tenemos el pollo a la plancha o los tacos de pescado, los dos están estupendos. ¿Qué le llama más la atención?",
+          "english_gloss": "As today's suggestion we have the grilled chicken or the fish tacos; both are wonderful. Which one catches your eye more?",
+          "dialect": "spain",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_2_drinks_and_menu_questions_give_rec_08",
+          "role": "comp_variant",
+          "text_es": "Lo que más piden acá es el pollo a la plancha o la pasta de la casa, todo súper fresco. ¿Con cuál nos vamos?",
+          "english_gloss": "What people order most here is the grilled chicken or the house pasta, everything super fresh. Which one shall we go with?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_order_main_dish",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_order_main_01",
+          "role": "primary",
+          "text_es": "Quisiera el pollo a la plancha, por favor.",
+          "english_gloss": "I would like the grilled chicken, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_order_main_02",
+          "role": "alt",
+          "text_es": "Para mí, los tacos de pescado, por favor.",
+          "english_gloss": "For me, the fish tacos, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_item_unavailable_offer_alt",
+      "speaker": "npc",
+      "beat_type": "advancing",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_01",
+          "role": "comp_variant",
+          "text_es": "Disculpe, ese plato se nos acaba de terminar. Todavía nos queda la pasta de la casa o el filete de pescado, ¿le gustaría alguno de esos?",
+          "english_gloss": "Excuse me, we just ran out of that dish. We still have the house pasta or the fish fillet, would you like one of those?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_02",
+          "role": "comp_variant",
+          "text_es": "Ay, perdón, justo se nos terminó ese platillo. Pero tenemos la pasta de la casa o el filete de pescado muy rico, ¿cuál prefiere?",
+          "english_gloss": "Oh, sorry, we just ran out of that dish. But we have the house pasta or a very tasty fish fillet, which do you prefer?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_03",
+          "role": "comp_variant",
+          "text_es": "Uy, qué pena, ese ya no nos queda hoy. Te puedo ofrecer la pasta de la casa o el filete de pescado, ¿qué te apetece más?",
+          "english_gloss": "Oh, what a shame, we don't have any of that left today. I can offer you the house pasta or the fish fillet, what do you feel like more?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_04",
+          "role": "comp_variant",
+          "text_es": "Qué pena con usted, ese plato ya se nos agotó. Le puedo ofrecer la pasta de la casa o el filete de pescado, ¿le provoca alguno?",
+          "english_gloss": "So sorry, we're already sold out of that dish. I can offer you the house pasta or the fish fillet, do either of those tempt you?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_05",
+          "role": "comp_variant",
+          "text_es": "Disculpá, justo nos quedamos sin ese plato. Te puedo ofrecer la pasta de la casa o el filete de pescado, ¿querés probar alguno de los dos?",
+          "english_gloss": "Sorry, we just ran out of that dish. I can offer you the house pasta or the fish fillet, do you want to try one of the two?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_06",
+          "role": "comp_variant",
+          "text_es": "Lo siento mucho, ya no nos queda ese plato, pero sale enseguida la pasta de la casa o el filete de pescado, ¿cuál te pongo?",
+          "english_gloss": "I'm really sorry, we don't have that dish left, but the house pasta or the fish fillet comes out right away, which one should I get you?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_item_unavail_07",
+          "role": "comp_variant",
+          "text_es": "Mil disculpas, ese ya se acabó en cocina. Ahorita tenemos la pasta de la casa o el filete de pescado, ¿se te antoja alguno?",
+          "english_gloss": "A thousand apologies, that one already ran out in the kitchen. Right now we have the house pasta or the fish fillet, do you feel like either one?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_switch_alternative_dish",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_switch_alt_01",
+          "role": "primary",
+          "text_es": "Está bien, entonces la pasta de la casa, por favor.",
+          "english_gloss": "That's fine, then the house pasta, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_switch_alt_02",
+          "role": "alt",
+          "text_es": "No hay problema, voy a pedir el filete de pescado, por favor.",
+          "english_gloss": "No problem, I'm going to order the fish fillet, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_ask_side_choice",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_01",
+          "role": "comp_variant",
+          "text_es": "Muy bien. Viene con una guarnición incluida: ¿prefiere ensalada, arroz o papas fritas?",
+          "english_gloss": "Very good. It comes with an included side dish: do you prefer salad, rice, or French fries?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_02",
+          "role": "comp_variant",
+          "text_es": "Perfecto. Para acompañar su platillo, ¿le pongo ensalada, arroz o papas a la francesa?",
+          "english_gloss": "Perfect. To go with your dish, should I give you salad, rice, or French fries?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_03",
+          "role": "comp_variant",
+          "text_es": "Genial. De guarnición lleva ensalada, arroz o patatas fritas, ¿qué prefieres?",
+          "english_gloss": "Great. As a side it comes with salad, rice, or French fries, what do you prefer?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_04",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto. ¿Con qué desea acompañarlo: con ensalada, arroz o papas a la francesa?",
+          "english_gloss": "With pleasure. What would you like on the side: salad, rice, or French fries?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_05",
+          "role": "comp_variant",
+          "text_es": "Bárbaro. De guarnición, ¿lo querés con ensalada, con arroz o con papas fritas?",
+          "english_gloss": "Great. For the side, do you want it with salad, with rice, or with French fries?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_06",
+          "role": "comp_variant",
+          "text_es": "Listo, ¿lo acompañas con ensalada, arroz o papas fritas?",
+          "english_gloss": "Got it, will you have it with salad, rice, or French fries?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_07",
+          "role": "comp_variant",
+          "text_es": "Estupendo, y para acompañar, ¿te pongo ensalada, arroz o patatas fritas?",
+          "english_gloss": "Wonderful, and on the side, shall I get you salad, rice, or French fries?",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_side_08",
+          "role": "comp_variant",
+          "text_es": "Súper bien. ¿De acompañamiento te traigo ensalada, arroz o papas?",
+          "english_gloss": "Super good. For your side, shall I bring you salad, rice, or fries?",
+          "dialect": "mexico",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_choose_side",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_choose_side_01",
+          "role": "primary",
+          "text_es": "Con ensalada, por favor.",
+          "english_gloss": "With salad, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_choose_side_02",
+          "role": "alt",
+          "text_es": "Prefiero papas fritas, por favor.",
+          "english_gloss": "I prefer French fries, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_ask_anything_else",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_01",
+          "role": "comp_variant",
+          "text_es": "Perfecto, ya quedó anotado. ¿Le gustaría pedir algo más?",
+          "english_gloss": "Perfect, that's written down. Would you like to order anything else?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_02",
+          "role": "comp_variant",
+          "text_es": "Muy bien, ya lo tengo. ¿Le traigo alguna otra cosa por ahora?",
+          "english_gloss": "Very good, I've got it. Can I bring you anything else for now?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_03",
+          "role": "comp_variant",
+          "text_es": "Vale, apuntado. ¿Te pongo alguna cosita más?",
+          "english_gloss": "Okay, noted. Shall I get you anything else?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_04",
+          "role": "comp_variant",
+          "text_es": "Listo, con mucho gusto. ¿Desea ordenar algo más de una vez?",
+          "english_gloss": "Done, with pleasure. Would you like to order anything else right away?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_05",
+          "role": "comp_variant",
+          "text_es": "Buenísimo, ya lo anoto. ¿Querés agregar algo más o estamos bien así?",
+          "english_gloss": "Awesome, writing that down now. Do you want to add anything else or are we good like this?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_06",
+          "role": "comp_variant",
+          "text_es": "Anotado entonces, ¿algo más para tomar o de comer?",
+          "english_gloss": "Noted then, anything else to drink or eat?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_07",
+          "role": "comp_variant",
+          "text_es": "Sale pues, ¿se te ofrece algo más ahorita?",
+          "english_gloss": "Got it then, can I get you anything else right now?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_ask_else_08",
+          "role": "comp_variant",
+          "text_es": "Estupendo, ya está todo apuntado. ¿Deseas alguna cosita más de momento?",
+          "english_gloss": "Wonderful, everything is written down. Would you like anything else for the moment?",
+          "dialect": "spain",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_confirm_nothing_else",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_nothing_else_01",
+          "role": "primary",
+          "text_es": "Eso es todo por ahora, muchas gracias.",
+          "english_gloss": "That is all for now, thank you very much.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_nothing_else_02",
+          "role": "alt",
+          "text_es": "Nada más, gracias.",
+          "english_gloss": "Nothing else, thank you.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_serve_and_check_in",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_01",
+          "role": "comp_variant",
+          "text_es": "Aquí tiene su pedido, ¡buen provecho! ¿Qué tal estuvo todo? Avíseme si necesita algo más.",
+          "english_gloss": "Here is your order, enjoy your meal! How was everything? Let me know if you need anything else.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_02",
+          "role": "comp_variant",
+          "text_es": "Aquí está todo, ¡provechito! ¿Todo bien con sus alimentos? Cualquier cosa me dice.",
+          "english_gloss": "Here is everything, enjoy! Everything good with your food? Let me know if you need anything.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_03",
+          "role": "comp_variant",
+          "text_es": "Aquí tienes, ¡que aproveche! ¿Qué tal todo por aquí, necesitáis algo más?",
+          "english_gloss": "Here you go, enjoy your meal! How is everything over here, do you need anything else?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_04",
+          "role": "comp_variant",
+          "text_es": "Permiso, aquí le dejo su pedido, ¡buen provecho! ¿Cómo le pareció todo? Quedo pendiente por si desea algo más.",
+          "english_gloss": "Excuse me, here is your order, enjoy your meal! How did you find everything? I'm right here if you'd like anything else.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_05",
+          "role": "comp_variant",
+          "text_es": "Acá tenés, ¡que lo disfrutes! ¿Estuvo todo rico? Avisame cualquier cosa que necesites.",
+          "english_gloss": "Here you go, enjoy! Was everything tasty? Let me know anything you need.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_06",
+          "role": "comp_variant",
+          "text_es": "Acá está su orden, ¡buen provecho! ¿Todo en orden por acá o le traigo algo más?",
+          "english_gloss": "Here is your order, enjoy! Everything in order over here or can I bring you anything else?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_07",
+          "role": "comp_variant",
+          "text_es": "Aquí te dejo esto, ¡que aproveche! ¿Todo rico? Me dices cuando quieras algo más o la cuenta.",
+          "english_gloss": "I'll leave this right here for you, enjoy! Everything tasty? Just tell me whenever you want anything else or the check.",
+          "dialect": "spain",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_3_ordering_meal_and_followups_serve_checkin_08",
+          "role": "comp_variant",
+          "text_es": "Con permiso, aquí tienes, ¡buen provecho! ¿Qué tal te pareció todo? Me avisas si ocupas algo más.",
+          "english_gloss": "Excuse me, here you go, enjoy! How did you like everything? Let me know if you need anything else.",
+          "dialect": "mexico",
+          "register": "casual"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_for_bill",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_ask_bill_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿me trae la cuenta, por favor?",
+          "english_gloss": "Excuse me, could you bring me the check, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_ask_bill_02",
+          "role": "alt",
+          "text_es": "Todo estuvo muy rico. La cuenta, por favor.",
+          "english_gloss": "Everything was delicious. The check, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_present_bill_ask_payment",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_01",
+          "role": "comp_variant",
+          "text_es": "Claro que sí, aquí tiene la cuenta. Son dieciocho en total. ¿Va a pagar en efectivo o con tarjeta?",
+          "english_gloss": "Of course, here is the check. It's eighteen in total. Will you be paying in cash or by card?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_02",
+          "role": "comp_variant",
+          "text_es": "Aquí está la cuenta, en total son dieciocho. ¿Paga con tarjeta o en efectivo?",
+          "english_gloss": "Here is the check, in total it's eighteen. Are you paying by card or in cash?",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_03",
+          "role": "comp_variant",
+          "text_es": "Aquí le dejo la cuenta, serían dieciocho en total. ¿Va a ser en efectivo o con tarjeta?",
+          "english_gloss": "Here's your check, that'll be eighteen in total. Will that be cash or card?",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_04",
+          "role": "comp_variant",
+          "text_es": "Listo, aquí te dejo la cuenta, son dieciocho. ¿Pagas con tarjeta o en efectivo?",
+          "english_gloss": "All set, here's the check for you, it's eighteen. Are you paying with card or cash?",
+          "dialect": "mexico",
+          "register": "fast_spoken"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_05",
+          "role": "comp_variant",
+          "text_es": "Aquí tienes la cuenta, son dieciocho en total. ¿Me vas a pagar con tarjeta o en efectivo?",
+          "english_gloss": "Here's your check, it's eighteen in total. Are you going to pay me by card or in cash?",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_06",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, aquí tiene su cuenta. Son dieciocho en total. ¿Desea pagar con tarjeta o en efectivo?",
+          "english_gloss": "With pleasure, here is your check. It's eighteen in total. Would you like to pay by card or in cash?",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_07",
+          "role": "comp_variant",
+          "text_es": "Acá tenés la cuenta, son dieciocho en total. ¿Abonás en efectivo o con tarjeta?",
+          "english_gloss": "Here you have the check, it's eighteen in total. Are you paying in cash or by card?",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_present_bill_08",
+          "role": "comp_variant",
+          "text_es": "Tome, aquí está, dieciocho en total. ¿Con tarjeta o efectivo?",
+          "english_gloss": "Here you go, eighteen in total. By card or cash?",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_pay_by_card",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_pay_card_01",
+          "role": "primary",
+          "text_es": "Voy a pagar con tarjeta, por favor.",
+          "english_gloss": "I'm going to pay by card, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_pay_card_02",
+          "role": "alt",
+          "text_es": "Con tarjeta, por favor.",
+          "english_gloss": "By card, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_pay_by_cash",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_pay_cash_01",
+          "role": "primary",
+          "text_es": "Voy a pagar en efectivo. Aquí tiene.",
+          "english_gloss": "I'm going to pay in cash. Here you go.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_pay_cash_02",
+          "role": "alt",
+          "text_es": "En efectivo, por favor. Así está bien.",
+          "english_gloss": "In cash, please. Keep the change.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_confirm_payment_farewell",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_01",
+          "role": "comp_variant",
+          "text_es": "Perfecto, ya quedó listo. Aquí tiene su recibo. ¡Muchas gracias por venir y que tenga un excelente día!",
+          "english_gloss": "Perfect, it's all set. Here is your receipt. Thank you so much for coming and have a wonderful day!",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_02",
+          "role": "comp_variant",
+          "text_es": "Listo, aquí está su comprobante. ¡Muchas gracias y hasta pronto!",
+          "english_gloss": "All done, here is your receipt. Thank you very much and see you soon!",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_03",
+          "role": "comp_variant",
+          "text_es": "Muy bien, ya quedó. Aquí le dejo su ticket. ¡Muchas gracias por su visita, que le vaya muy bien!",
+          "english_gloss": "Very good, all set. Here's your receipt. Thank you very much for your visit, take care!",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_04",
+          "role": "comp_variant",
+          "text_es": "Estupendo, ya está todo listo. Aquí tienes el ticket. ¡Muchas gracias y hasta la próxima!",
+          "english_gloss": "Great, everything's all set. Here's your receipt. Thank you so much and until next time!",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_05",
+          "role": "comp_variant",
+          "text_es": "Listo, aquí tiene su recibo. ¡Muchas gracias por acompañarnos hoy, que esté muy bien!",
+          "english_gloss": "All set, here is your receipt. Thank you very much for joining us today, all the best!",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_06",
+          "role": "comp_variant",
+          "text_es": "Bárbaro, ya está listo. Acá tenés el comprobante. ¡Muchas gracias por venir y que tengas un lindo día!",
+          "english_gloss": "Awesome, it's all done. Here you have your receipt. Thanks so much for coming and have a lovely day!",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_confirm_farewell_07",
+          "role": "comp_variant",
+          "text_es": "Listo, todo bien, aquí está su recibo. ¡Gracias por venir, buen día!",
+          "english_gloss": "Done, all good, here's your receipt. Thanks for coming, have a good day!",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_polite_farewell",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_farewell_01",
+          "role": "primary",
+          "text_es": "Muchas gracias por todo. ¡Hasta luego!",
+          "english_gloss": "Thank you very much for everything. Goodbye!",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_4_bill_payment_and_farewell_farewell_02",
+          "role": "alt",
+          "text_es": "Muchas gracias, estuvo delicioso. ¡Buen día!",
+          "english_gloss": "Thank you very much, it was delicious. Have a good day!",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_repeat_or_speak_slowly",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_repeat_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿puede repetir eso más despacio, por favor?",
+          "english_gloss": "Excuse me, can you repeat that more slowly, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_repeat_02",
+          "role": "alt",
+          "text_es": "Perdón, no entendí bien. ¿Puede hablar un poco más despacio?",
+          "english_gloss": "Sorry, I didn't quite understand. Can you speak a little more slowly?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_repeat_or_speak_slowly",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_01",
+          "role": "comp_variant",
+          "text_es": "Claro que sí, no se preocupe. Le hablo más despacio; dígame cuando esté listo.",
+          "english_gloss": "Of course, don't worry. I'll speak more slowly for you; tell me whenever you're ready.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_02",
+          "role": "comp_variant",
+          "text_es": "Sí, cómo no, disculpe que hablé muy rápido. Con toda confianza dígame qué necesita.",
+          "english_gloss": "Yes, of course, sorry I spoke too fast. Feel completely free to tell me what you need.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_03",
+          "role": "comp_variant",
+          "text_es": "Perdona, que hablo muy deprisa. Tranquilo, te escucho sin prisa cuando quieras.",
+          "english_gloss": "Sorry, I speak really fast. Take it easy, I'm listening with no rush whenever you like.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_04",
+          "role": "comp_variant",
+          "text_es": "Ay, qué pena con usted, ya le hablo más despacito. Cuénteme tranquilo en qué le colaboro.",
+          "english_gloss": "Oh, I'm sorry about that, I'll speak more slowly now. Tell me calmly how I can help you.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_05",
+          "role": "comp_variant",
+          "text_es": "No hay drama, disculpame que hablé rápido. Decime tranquilo cuando quieras.",
+          "english_gloss": "No problem at all, sorry I spoke fast. Tell me whenever you want, take your time.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_repeat_06",
+          "role": "comp_variant",
+          "text_es": "Por supuesto, disculpe. Vamos con calma; avíseme qué le gustaría.",
+          "english_gloss": "Of course, excuse me. Let's take it slow; let me know what you would like.",
+          "dialect": "neutral_latam",
+          "register": "neutral"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_moment_to_decide",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_moment_01",
+          "role": "primary",
+          "text_es": "Necesito un minuto más para ver el menú, por favor.",
+          "english_gloss": "I need one more minute to look at the menu, please.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_moment_02",
+          "role": "alt",
+          "text_es": "Todavía no sé, ¿me da un momento más, por favor?",
+          "english_gloss": "I don't know yet, could you give me a moment more, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_moment_to_decide",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_01",
+          "role": "comp_variant",
+          "text_es": "Claro, tómese su tiempo, no hay ninguna prisa. Me avisa cuando esté listo.",
+          "english_gloss": "Sure, take your time, there's no rush at all. Let me know when you're ready.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_02",
+          "role": "comp_variant",
+          "text_es": "Sí, claro, revíselo con calma y ahorita regreso con usted.",
+          "english_gloss": "Yes, sure, look it over calmly and I'll be right back with you.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_03",
+          "role": "comp_variant",
+          "text_es": "Nada, tranquilo, míralo sin prisa y me llamas cuando lo tengas claro.",
+          "english_gloss": "No worries at all, look it over with no rush and call me over when you've decided.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_04",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto, mírelo tranquilo y me hace una señita cuando quiera pedir.",
+          "english_gloss": "Gladly, take a calm look at it and wave me over whenever you'd like to order.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_05",
+          "role": "comp_variant",
+          "text_es": "Dale, miralo tranquilo, sin apuro. En un ratito paso de nuevo.",
+          "english_gloss": "Sure thing, look it over calmly, no rush. I'll swing back by in a little bit.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_moment_06",
+          "role": "comp_variant",
+          "text_es": "Ningún problema, tómese unos minutos y enseguida vuelvo.",
+          "english_gloss": "No problem at all, take a few minutes and I'll come right back.",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_allergens_or_dietary",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_dietary_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿tienen opciones vegetarianas o sin gluten?",
+          "english_gloss": "Excuse me, do you have vegetarian or gluten-free options?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_dietary_02",
+          "role": "alt",
+          "text_es": "Tengo alergia a las nueces, ¿qué platos puedo pedir?",
+          "english_gloss": "I have a nut allergy, what dishes can I order?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_allergens_or_dietary",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_01",
+          "role": "comp_variant",
+          "text_es": "Tenemos ensaladas y platos sencillos, pero para cualquier alergia prefiero consultar directo en la cocina por si hay trazas.",
+          "english_gloss": "We have salads and simple dishes, but for any allergy I prefer to check directly with the kitchen in case of traces.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_02",
+          "role": "comp_variant",
+          "text_es": "Sí manejamos opciones vegetarianas y sencillas, y con gusto le pregunto al chef los ingredientes exactos para estar seguros.",
+          "english_gloss": "We do carry vegetarian and simple options, and I'll gladly ask the chef about the exact ingredients to be safe.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_03",
+          "role": "comp_variant",
+          "text_es": "Tenemos carta de alérgenos y opciones vegetales, aunque en cocina compartida siempre consulto antes con el cocinero.",
+          "english_gloss": "We have an allergen chart and plant-based options, though in a shared kitchen I always check with the cook first.",
+          "dialect": "spain",
+          "register": "neutral"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_04",
+          "role": "comp_variant",
+          "text_es": "Hay opciones vegetarianas muy ricas, pero si tiene alguna alergia le confirmo ya mismo en cocina cómo lo preparan.",
+          "english_gloss": "There are very tasty vegetarian options, but if you have any allergy I'll confirm right now with the kitchen how it's prepared.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_05",
+          "role": "comp_variant",
+          "text_es": "Tenemos platos vegetarianos y livianos, pero no te puedo garantizar cero contaminación sin hablar primero con la cocina.",
+          "english_gloss": "We have vegetarian and light dishes, but I can't guarantee zero cross-contamination without talking to the kitchen first.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_dietary_06",
+          "role": "comp_variant",
+          "text_es": "Contamos con platos sin carne y opciones simples; dígame qué restricción tiene y lo verifico con el chef.",
+          "english_gloss": "We have meatless dishes and simple options; tell me what restriction you have and I'll verify it with the chef.",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_item_price_or_details",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_details_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿cuánto cuesta el plato del día y qué lleva?",
+          "english_gloss": "Excuse me, how much does the daily special cost and what comes in it?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_details_02",
+          "role": "alt",
+          "text_es": "Una pregunta, ¿este plato es picante?",
+          "english_gloss": "One question, is this dish spicy?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_item_price_or_details",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_01",
+          "role": "comp_variant",
+          "text_es": "Sí lo tenemos hoy: sale en doce dólares, lleva ingredientes frescos con guarnición y no es nada picante.",
+          "english_gloss": "Yes, we have it today: it comes to twelve dollars, comes with fresh ingredients and a side, and isn't spicy at all.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_02",
+          "role": "comp_variant",
+          "text_es": "Sí hay, está recién hecho, no pica nada y viene completo con su guarnición a muy buen precio, por si gusta pedirlo.",
+          "english_gloss": "Yes we have it, it's freshly made, not spicy at all, and comes complete with its side at a great price, in case you'd like to order it.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_03",
+          "role": "comp_variant",
+          "text_es": "Sí nos queda, no pica nada, viene con acompañamiento incluido y sale por doce euros si te apetece.",
+          "english_gloss": "Yes we still have some, it's not spicy at all, comes with a side included, and goes for twelve euros if you feel like it.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_04",
+          "role": "comp_variant",
+          "text_es": "Claro que sí hay, viene bien completico con acompañamiento, es suavecito sin picante y está a muy buen precio.",
+          "english_gloss": "Of course we have it, it comes very complete with a side, it's mild with no spice, and at a very good price.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_05",
+          "role": "comp_variant",
+          "text_es": "Sí, hoy salió recién hecho, viene con guarnición, cero picante y está re bien de precio si lo querés probar.",
+          "english_gloss": "Yes, today it came out freshly made, comes with a side, zero spice, and is really well priced if you want to try it.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_details_06",
+          "role": "comp_variant",
+          "text_es": "Todavía tenemos: es suave, se prepara al momento con guarnición incluida y cuesta doce dólares.",
+          "english_gloss": "We still have it: it's mild, made to order with a side included, and costs twelve dollars.",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_restroom_or_table_extras",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_extras_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿dónde está el baño, por favor?",
+          "english_gloss": "Excuse me, where is the restroom, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_extras_02",
+          "role": "alt",
+          "text_es": "¿Me puede traer unas servilletas y la clave del wifi, por favor?",
+          "english_gloss": "Can you bring me some napkins and the Wi-Fi password, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_restroom_or_table_extras",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_01",
+          "role": "comp_variant",
+          "text_es": "El baño está al fondo a la derecha, la clave del wifi viene abajo en el menú y enseguida le traigo lo que necesite.",
+          "english_gloss": "The restroom is at the back on the right, the Wi-Fi password is at the bottom of the menu, and I'll bring whatever you need right over.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_02",
+          "role": "comp_variant",
+          "text_es": "Claro, el sanitario está pasando al fondo, el wifi viene en la carta y ahorita mismo le acerco todo a su mesa.",
+          "english_gloss": "Sure, the restroom is straight toward the back, the Wi-Fi is on the menu, and I'll bring everything to your table right now.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_03",
+          "role": "comp_variant",
+          "text_es": "Mira, los servicios están al fondo a la derecha, el wifi lo tienes en la carta y ahora mismo te acerco lo que te falte.",
+          "english_gloss": "Look, the restrooms are at the back to the right, you have the Wi-Fi on the menu, and I'll bring over whatever you're missing right now.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_04",
+          "role": "comp_variant",
+          "text_es": "Con mucho gusto: el baño queda allá al fondo, la clave está en la carta y ya mismo le traigo todo a la mesa.",
+          "english_gloss": "Gladly: the restroom is back over there, the password is on the menu, and I'll bring everything to the table right away.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_05",
+          "role": "comp_variant",
+          "text_es": "El baño lo tenés al fondo a la derecha, la clave del wifi está en el menú y ya te alcanzo lo que haga falta.",
+          "english_gloss": "You have the bathroom at the back on the right, the Wi-Fi password is on the menu, and I'll bring right over whatever you need.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_extras_06",
+          "role": "comp_variant",
+          "text_es": "Por supuesto: al fondo a la derecha tiene el baño, el wifi figura en el menú y ya vuelvo con eso.",
+          "english_gloss": "Of course: at the back to the right is the restroom, the Wi-Fi is listed on the menu, and I'll be right back with that.",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    },
+    {
+      "beat_id": "lrn_ask_receipt_or_payment_accepted",
+      "speaker": "learner",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_payask_01",
+          "role": "primary",
+          "text_es": "Disculpe, ¿aceptan tarjeta de crédito aquí?",
+          "english_gloss": "Excuse me, do you accept credit cards here?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_lrn_payask_02",
+          "role": "alt",
+          "text_es": "¿Podemos pagar por separado y pedir un recibo, por favor?",
+          "english_gloss": "Can we pay separately and ask for a receipt, please?",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        }
+      ]
+    },
+    {
+      "beat_id": "npc_reply_receipt_or_payment_accepted",
+      "speaker": "npc",
+      "utterances": [
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_01",
+          "role": "comp_variant",
+          "text_es": "Sí, claro, aceptamos efectivo y todas las tarjetas, y sin problema dividimos la cuenta o le damos su recibo.",
+          "english_gloss": "Yes, sure, we accept cash and all cards, and we can split the bill or give you a receipt with no problem.",
+          "dialect": "neutral_latam",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_02",
+          "role": "comp_variant",
+          "text_es": "Sí aceptamos tarjeta, pago sin contacto y efectivo, y con gusto les separamos la cuenta o sacamos su ticket.",
+          "english_gloss": "Yes, we accept card, contactless, and cash, and we'll gladly split the check or print your receipt.",
+          "dialect": "mexico",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_03",
+          "role": "comp_variant",
+          "text_es": "Sí, puedes pagar con tarjeta, móvil o efectivo, y te saco ticket o cobramos por separado sin problema.",
+          "english_gloss": "Yes, you can pay by card, phone, or cash, and I can print you a receipt or charge separately with no problem.",
+          "dialect": "spain",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_04",
+          "role": "comp_variant",
+          "text_es": "Claro que sí, recibimos datáfono sin contacto y efectivo, y le entregamos factura o cuenta separada con gusto.",
+          "english_gloss": "Of course, we take contactless card terminals and cash, and we'll gladly give you an invoice or separate check.",
+          "dialect": "colombia",
+          "register": "polite"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_05",
+          "role": "comp_variant",
+          "text_es": "Sí, aceptamos tarjeta, pago sin contacto y efectivo, y te damos el ticket o dividimos la cuenta sin drama.",
+          "english_gloss": "Yes, we accept card, contactless, and cash, and we'll give you the receipt or split the bill with no hassle.",
+          "dialect": "argentina",
+          "register": "casual"
+        },
+        {
+          "utt_id": "int_5_side_questions_and_repairs_npc_payask_06",
+          "role": "comp_variant",
+          "text_es": "Por supuesto, tomamos tarjeta sin contacto o efectivo y podemos emitir recibo impreso o cuentas separadas.",
+          "english_gloss": "Of course, we take contactless card or cash and we can issue a printed receipt or separate bills.",
+          "dialect": "neutral_latam",
+          "register": "fast_spoken"
+        }
+      ]
+    }
+  ]
+}

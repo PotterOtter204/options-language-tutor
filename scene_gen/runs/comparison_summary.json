@@ -1,0 +1,1407 @@
+{
+  "v1": {
+    "model": "google/gemini-4-hydrogen",
+    "metrics": {
+      "version": "v1",
+      "model": "google/gemini-4-hydrogen",
+      "stages": {
+        "stage1": {
+          "elapsed_s": 45.8,
+          "usage": {
+            "cost": 0.05569
+          }
+        },
+        "stage2": {
+          "elapsed_s": 72.22,
+          "usage": {
+            "cost": 0.09424
+          }
+        },
+        "stage3a": {
+          "elapsed_s": 93.62,
+          "usage": {
+            "prompt_tokens": 12763,
+            "completion_tokens": 14879,
+            "total_tokens": 27642,
+            "cost": 0.12942963
+          },
+          "finish_reason": "stop"
+        },
+        "stage3b": {
+          "elapsed_s": 60.35,
+          "usage": {
+            "cost": 0.192817,
+            "total_tokens": 41047
+          }
+        }
+      },
+      "total_cost_usd": 0.472177,
+      "total_elapsed_s": 271.99
+    },
+    "eval_counts": {
+      "interactions": 4,
+      "beats_total": 22,
+      "npc_beats": 9,
+      "learner_beats": 13,
+      "blackboard_slots": 11,
+      "utterances_total": 101,
+      "npc_utterances": 75,
+      "learner_utterances": 26,
+      "avg_npc_utts_per_beat": 8.33,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.17,
+      "atomic_slots": 4,
+      "meaning_codes": 21,
+      "form_chunks": 55,
+      "annotated_utterances": 101,
+      "buildup_sequences": 0
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 40.0,
+      "learner_utt_chunk_coverage_pct": 96.2,
+      "npc_utts_empty_chunks": 45,
+      "learner_utts_empty_chunks": 1,
+      "track_counts": {
+        "prod_and_comp": 36,
+        "comp_only": 19
+      },
+      "word_count_distribution": {
+        "2": 10,
+        "3": 12,
+        "4": 16,
+        "5": 12,
+        "6": 2,
+        "7": 2,
+        "8": 1
+      },
+      "single_word_chunk_count": 0,
+      "single_word_chunks_sample": [],
+      "very_long_chunks_7plus": [
+        [
+          "F:esta_bien_entonces",
+          "Está bien, con leche {MILK_TYPE} entonces, por favor."
+        ],
+        [
+          "F:mejor_prefiero_drink",
+          "Mejor prefiero {DRINK_ITEM} sin leche, por favor."
+        ],
+        [
+          "F:muchas_gracias_buen_dia",
+          "Muchas gracias, que tenga un buen día."
+        ]
+      ],
+      "chunks_with_buildup_from": 18,
+      "unused_chunk_count": 6,
+      "reused_chunks_2plus_utts": 8,
+      "avg_utterances_per_used_chunk": 1.41
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [
+        [
+          "npc_process_payment",
+          [
+            "npc_handover_and_farewell"
+          ]
+        ]
+      ],
+      "unanswered_npc_questions": [
+        [
+          "npc_process_payment",
+          [
+            "npc_process_payment_01",
+            "npc_process_payment_03",
+            "npc_process_payment_07"
+          ]
+        ]
+      ]
+    },
+    "jev_routing": {},
+    "jev_m_code_spotcheck": {},
+    "normalized_chunk_duplicates": {},
+    "template_render_samples": [
+      {
+        "utt_id": "learner_order_drink_01",
+        "template": "Quisiera {DRINK_ITEM}, por favor.",
+        "samples": [
+          "Quisiera un café con leche, por favor.",
+          "Quisiera un espresso doble, por favor."
+        ]
+      },
+      {
+        "utt_id": "learner_order_drink_02",
+        "template": "Me da {DRINK_ITEM}, por favor.",
+        "samples": [
+          "Me da un café con leche, por favor.",
+          "Me da un espresso doble, por favor."
+        ]
+      },
+      {
+        "utt_id": "npc_ask_milk_01",
+        "template": "Con gusto. ¿Qué tipo de leche prefiere? Tenemos {MILK_TYPE}, {MILK_TYPE} o {MILK_TYPE}.",
+        "samples": [
+          "Con gusto. ¿Qué tipo de leche prefiere? Tenemos entera, entera o entera.",
+          "Con gusto. ¿Qué tipo de leche prefiere? Tenemos descremada, descremada o descremada."
+        ]
+      },
+      {
+        "utt_id": "npc_ask_milk_03",
+        "template": "Perfecto. ¿La leche la quieres {MILK_TYPE}, semidesnatada o {MILK_TYPE}?",
+        "samples": [
+          "Perfecto. ¿La leche la quieres entera, semidesnatada o entera?",
+          "Perfecto. ¿La leche la quieres descremada, semidesnatada o descremada?"
+        ]
+      },
+      {
+        "utt_id": "npc_ask_milk_04",
+        "template": "Listo. ¿Cómo prefiere la leche? ¿{MILK_TYPE}, {MILK_TYPE} o {MILK_TYPE}?",
+        "samples": [
+          "Listo. ¿Cómo prefiere la leche? ¿entera, entera o entera?",
+          "Listo. ¿Cómo prefiere la leche? ¿descremada, descremada o descremada?"
+        ]
+      },
+      {
+        "utt_id": "npc_ask_milk_05",
+        "template": "Dale. ¿Le pongo leche común o preferís {MILK_TYPE}?",
+        "samples": [
+          "Dale. ¿Le pongo leche común o preferís entera?",
+          "Dale. ¿Le pongo leche común o preferís descremada?"
+        ]
+      },
+      {
+        "utt_id": "npc_ask_milk_06",
+        "template": "¿Con leche {MILK_TYPE} está bien, o la quiere diferente?",
+        "samples": [
+          "¿Con leche entera está bien, o la quiere diferente?",
+          "¿Con leche descremada está bien, o la quiere diferente?"
+        ]
+      },
+      {
+        "utt_id": "learner_specify_milk_01",
+        "template": "Con leche {MILK_TYPE}, por favor.",
+        "samples": [
+          "Con leche entera, por favor.",
+          "Con leche descremada, por favor."
+        ]
+      },
+      {
+        "utt_id": "learner_specify_milk_02",
+        "template": "Con leche {MILK_TYPE} está bien, gracias.",
+        "samples": [
+          "Con leche entera está bien, gracias.",
+          "Con leche descremada está bien, gracias."
+        ]
+      },
+      {
+        "utt_id": "npc_out_of_stock_complication_01",
+        "template": "Lo siento mucho, se nos terminó la leche {MILK_TYPE}. ¿Le gustaría probar con leche {MILK_TYPE}?",
+        "samples": [
+          "Lo siento mucho, se nos terminó la leche entera. ¿Le gustaría probar con leche entera?",
+          "Lo siento mucho, se nos terminó la leche descremada. ¿Le gustaría probar con leche descremada?"
+        ]
+      },
+      {
+        "utt_id": "npc_out_of_stock_complication_02",
+        "template": "¡Híjole, qué pena! Ya no nos queda leche {MILK_TYPE}, pero tengo {MILK_TYPE} o {MILK_TYPE}.",
+        "samples": [
+          "¡Híjole, qué pena! Ya no nos queda leche entera, pero tengo entera o entera.",
+          "¡Híjole, qué pena! Ya no nos queda leche descremada, pero tengo descremada o descremada."
+        ]
+      },
+      {
+        "utt_id": "npc_out_of_stock_complication_03",
+        "template": "Perdona, se nos ha acabado la {MILK_TYPE}. ¿Te la pongo {MILK_TYPE}?",
+        "samples": [
+          "Perdona, se nos ha acabado la entera. ¿Te la pongo entera?",
+          "Perdona, se nos ha acabado la descremada. ¿Te la pongo descremada?"
+        ]
+      }
+    ],
+    "jev_stress_test": {
+      "cost_usd": 0.0004,
+      "results": [
+        {
+          "case": "order_drink (broken A1 grammar)",
+          "learner_said": "Yo querer café con leche grande, por favor.",
+          "picked": "learner_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: order_drink + milk + takeaway",
+          "learner_said": "Me gustaría un café con leche de avena para llevar.",
+          "picked": "learner_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "specify_milk (no milk)",
+          "learner_said": "Sin leche, negro nada más.",
+          "picked": "learner_specify_milk",
+          "confidence": 1.0
+        },
+        {
+          "case": "specify_milk (elliptical)",
+          "learner_said": "Con avena, por favor.",
+          "picked": "learner_specify_milk",
+          "confidence": 1.0
+        },
+        {
+          "case": "takeaway (idiomatic paraphrase)",
+          "learner_said": "Me lo llevo.",
+          "picked": "learner_choose_takeaway",
+          "confidence": 1.0
+        },
+        {
+          "case": "dine_in (paraphrase)",
+          "learner_said": "Aquí mismo, gracias.",
+          "picked": "learner_choose_dine_in",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: decline_more + ask_price",
+          "learner_said": "No, solo eso, ¿cuánto te debo?",
+          "picked": "learner_ask_price",
+          "confidence": 0.97
+        },
+        {
+          "case": "pay_card (question paraphrase)",
+          "learner_said": "¿Aceptan tarjeta?",
+          "picked": "learner_pay_card",
+          "confidence": 0.97
+        },
+        {
+          "case": "pay_cash (implicit)",
+          "learner_said": "Toma, aquí tienes diez dólares.",
+          "picked": "learner_pay_cash",
+          "confidence": 1.0
+        },
+        {
+          "case": "thank_farewell (paraphrase)",
+          "learner_said": "Mil gracias, igualmente, chao.",
+          "picked": "learner_thank_and_goodbye",
+          "confidence": 1.0
+        },
+        {
+          "case": "off_tree (wifi — not in café counter beats)",
+          "learner_said": "¿Cuál es la contraseña del wifi?",
+          "picked": "none_fit",
+          "confidence": 1.0
+        }
+      ]
+    }
+  },
+  "v2": {
+    "model": "google/gemini-4-hydrogen",
+    "metrics": {
+      "version": "v2",
+      "model": "google/gemini-4-hydrogen",
+      "stages": {
+        "stage3b": {
+          "elapsed_s": 73.04,
+          "usage": {
+            "prompt_tokens": 23014,
+            "completion_tokens": 11283,
+            "total_tokens": 34297,
+            "cost": 0.117952065
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "total_cost_usd": 0.117952,
+      "total_elapsed_s": 73.05
+    },
+    "eval_counts": {
+      "interactions": 4,
+      "beats_total": 23,
+      "npc_beats": 11,
+      "learner_beats": 12,
+      "blackboard_slots": 11,
+      "utterances_total": 117,
+      "npc_utterances": 93,
+      "learner_utterances": 24,
+      "avg_npc_utts_per_beat": 8.45,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.22,
+      "atomic_slots": 6,
+      "meaning_codes": 28,
+      "form_chunks": 178,
+      "annotated_utterances": 117,
+      "buildup_sequences": 8
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 100.0,
+      "learner_utt_chunk_coverage_pct": 100.0,
+      "npc_utts_empty_chunks": 0,
+      "learner_utts_empty_chunks": 0,
+      "track_counts": {
+        "prod_and_comp": 33,
+        "comp_only": 145
+      },
+      "word_count_distribution": {
+        "1": 9,
+        "2": 40,
+        "3": 50,
+        "4": 42,
+        "5": 30,
+        "6": 7
+      },
+      "single_word_chunk_count": 9,
+      "single_word_chunks_sample": [
+        [
+          "F:hola",
+          "Hola"
+        ],
+        [
+          "F:buenas",
+          "Buenas"
+        ],
+        [
+          "F:gracias",
+          "gracias"
+        ],
+        [
+          "F:price_amount",
+          "{PRICE_AMOUNT}"
+        ],
+        [
+          "F:perdon",
+          "Perdón"
+        ],
+        [
+          "F:perdona",
+          "perdona"
+        ],
+        [
+          "F:disculpe",
+          "Disculpe"
+        ],
+        [
+          "F:claro",
+          "Claro"
+        ],
+        [
+          "F:listo",
+          "Listo"
+        ]
+      ],
+      "very_long_chunks_7plus": [],
+      "chunks_with_buildup_from": 0,
+      "unused_chunk_count": 0,
+      "reused_chunks_2plus_utts": 43,
+      "avg_utterances_per_used_chunk": 1.56
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [],
+      "unanswered_npc_questions": []
+    },
+    "jev_routing": {
+      "num_options_incl_none": 13,
+      "learner_utts_tested": 24,
+      "self_route_accuracy": 1.0,
+      "confident_self_route_accuracy": 1.0,
+      "off_tree_accuracy": 1.0,
+      "collisions_or_low_conf": [],
+      "off_tree_results": [
+        {
+          "text_es": "¿Dónde queda la estación de tren?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Necesito un taxi al aeropuerto, por favor.",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Me duele mucho la cabeza, ¿tienen aspirina?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        }
+      ],
+      "jev_cost_usd": 0.00103,
+      "jev_total_input_tokens": 24513,
+      "jev_median_latency_s": 0.27
+    },
+    "jev_m_code_spotcheck": {
+      "utterances_spot_checked": 10,
+      "m_checks_total": 43,
+      "accuracy": 1.0,
+      "tp": 23,
+      "tn": 20,
+      "fp": 0,
+      "fn": 0,
+      "failures": [],
+      "jev_cost_usd": 0.000174
+    },
+    "normalized_chunk_duplicates": {},
+    "template_render_samples": [
+      {
+        "utt_id": "int_1_greeting_and_order_order_01",
+        "template": "Hola, quiero {DRINK_ORDER}, por favor.",
+        "samples": [
+          "Hola, quiero un café con leche, por favor.",
+          "Hola, quiero un té, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_02",
+        "template": "Buenos días, me gustaría {DRINK_ORDER}, por favor.",
+        "samples": [
+          "Buenos días, me gustaría un café con leche, por favor.",
+          "Buenos días, me gustaría un té, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_spec_milk_01",
+        "template": "Con {MILK_PHRASE}, por favor.",
+        "samples": [
+          "Con leche entera, por favor.",
+          "Con leche vegetal, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_spec_milk_02",
+        "template": "Con {MILK_PHRASE} está bien, gracias.",
+        "samples": [
+          "Con leche entera está bien, gracias.",
+          "Con leche vegetal está bien, gracias."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_acc_alt_01",
+        "template": "Está bien, con {MILK_PHRASE}, por favor.",
+        "samples": [
+          "Está bien, con leche entera, por favor.",
+          "Está bien, con leche vegetal, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_acc_alt_02",
+        "template": "Entonces con {MILK_PHRASE}, gracias.",
+        "samples": [
+          "Entonces con leche entera, gracias.",
+          "Entonces con leche vegetal, gracias."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_dec_sw_01",
+        "template": "No, gracias. Mejor quiero {DRINK_ORDER}.",
+        "samples": [
+          "No, gracias. Mejor quiero un café con leche.",
+          "No, gracias. Mejor quiero un té."
+        ]
+      },
+      {
+        "utt_id": "int_2_drink_details_and_milk_dec_sw_02",
+        "template": "Entonces prefiero {DRINK_ORDER}, por favor.",
+        "samples": [
+          "Entonces prefiero un café con leche, por favor.",
+          "Entonces prefiero un té, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_addons_offer_addon_01",
+        "template": "¿Desea algo más, como {PASTRY_ITEM} o {PASTRY_ITEM}?",
+        "samples": [
+          "¿Desea algo más, como un croissant o un croissant?",
+          "¿Desea algo más, como una medialuna o una medialuna?"
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_addons_offer_addon_05",
+        "template": "¿Quieres algo más para acompañar, como {PASTRY_ITEM}?",
+        "samples": [
+          "¿Quieres algo más para acompañar, como un croissant?",
+          "¿Quieres algo más para acompañar, como una medialuna?"
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_addons_offer_addon_07",
+        "template": "¿Desea algo más para acompañar, de pronto {PASTRY_ITEM}?",
+        "samples": [
+          "¿Desea algo más para acompañar, de pronto un croissant?",
+          "¿Desea algo más para acompañar, de pronto una medialuna?"
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_addons_offer_addon_08",
+        "template": "¿Querés agregar algo más, como {PASTRY_ITEM}?",
+        "samples": [
+          "¿Querés agregar algo más, como un croissant?",
+          "¿Querés agregar algo más, como una medialuna?"
+        ]
+      }
+    ],
+    "jev_stress_test": {
+      "cost_usd": 0.000417,
+      "results": [
+        {
+          "case": "order_drink (broken A1 grammar)",
+          "learner_said": "Yo querer café con leche grande, por favor.",
+          "picked": "learner_greet_and_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: order_drink + milk + takeaway",
+          "learner_said": "Me gustaría un café con leche de avena para llevar.",
+          "picked": "learner_greet_and_order_drink",
+          "confidence": 0.96
+        },
+        {
+          "case": "specify_milk (no milk)",
+          "learner_said": "Sin leche, negro nada más.",
+          "picked": "learner_decline_or_switch_drink",
+          "confidence": 0.98
+        },
+        {
+          "case": "specify_milk (elliptical)",
+          "learner_said": "Con avena, por favor.",
+          "picked": "learner_specify_milk_type",
+          "confidence": 0.99
+        },
+        {
+          "case": "takeaway (idiomatic paraphrase)",
+          "learner_said": "Me lo llevo.",
+          "picked": "learner_specify_dining_mode",
+          "confidence": 1.0
+        },
+        {
+          "case": "dine_in (paraphrase)",
+          "learner_said": "Aquí mismo, gracias.",
+          "picked": "learner_specify_dining_mode",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: decline_more + ask_price",
+          "learner_said": "No, solo eso, ¿cuánto te debo?",
+          "picked": "learner_ask_total_price",
+          "confidence": 0.86
+        },
+        {
+          "case": "pay_card (question paraphrase)",
+          "learner_said": "¿Aceptan tarjeta?",
+          "picked": "learner_choose_payment_card",
+          "confidence": 0.87
+        },
+        {
+          "case": "pay_cash (implicit)",
+          "learner_said": "Toma, aquí tienes diez dólares.",
+          "picked": "learner_choose_payment_cash",
+          "confidence": 1.0
+        },
+        {
+          "case": "thank_farewell (paraphrase)",
+          "learner_said": "Mil gracias, igualmente, chao.",
+          "picked": "learner_thank_and_farewell",
+          "confidence": 1.0
+        },
+        {
+          "case": "off_tree (wifi — not in café counter beats)",
+          "learner_said": "¿Cuál es la contraseña del wifi?",
+          "picked": "none_fit",
+          "confidence": 1.0
+        }
+      ]
+    }
+  },
+  "v3_hydrogen": {
+    "model": "google/gemini-4-hydrogen",
+    "metrics": {
+      "version": "v3_hydrogen",
+      "model": "google/gemini-4-hydrogen",
+      "stages": {
+        "stage1": {
+          "elapsed_s": 54.65,
+          "usage": {
+            "prompt_tokens": 1674,
+            "completion_tokens": 7860,
+            "total_tokens": 9534,
+            "cost": 0.06084639
+          },
+          "finish_reason": "stop"
+        },
+        "stage2": {
+          "elapsed_s": 32.75,
+          "usage": {
+            "cost": 0.103693,
+            "total_tokens": 23455
+          }
+        },
+        "stage3a": {
+          "elapsed_s": 149.05,
+          "usage": {
+            "cost": 0.427044,
+            "total_tokens": 69824
+          }
+        },
+        "stage3b": {
+          "elapsed_s": 70.91,
+          "usage": {
+            "prompt_tokens": 21723,
+            "completion_tokens": 10390,
+            "total_tokens": 32113,
+            "cost": 0.109404405
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "total_cost_usd": 0.700988,
+      "total_elapsed_s": 307.38
+    },
+    "eval_counts": {
+      "interactions": 3,
+      "beats_total": 20,
+      "npc_beats": 9,
+      "learner_beats": 11,
+      "blackboard_slots": 12,
+      "utterances_total": 96,
+      "npc_utterances": 74,
+      "learner_utterances": 22,
+      "avg_npc_utts_per_beat": 8.22,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.11,
+      "atomic_slots": 6,
+      "meaning_codes": 31,
+      "form_chunks": 167,
+      "annotated_utterances": 96,
+      "buildup_sequences": 8
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 100.0,
+      "learner_utt_chunk_coverage_pct": 100.0,
+      "npc_utts_empty_chunks": 0,
+      "learner_utts_empty_chunks": 0,
+      "track_counts": {
+        "prod_and_comp": 30,
+        "comp_only": 137
+      },
+      "word_count_distribution": {
+        "1": 18,
+        "2": 48,
+        "3": 41,
+        "4": 25,
+        "5": 29,
+        "6": 3,
+        "7": 3
+      },
+      "single_word_chunk_count": 18,
+      "single_word_chunks_sample": [
+        [
+          "F:hola",
+          "¡Hola!"
+        ],
+        [
+          "F:buenas",
+          "buenas"
+        ],
+        [
+          "F:bienvenido",
+          "bienvenido"
+        ],
+        [
+          "F:bien",
+          "bien"
+        ],
+        [
+          "F:fenomenal",
+          "fenomenal"
+        ],
+        [
+          "F:gracias",
+          "gracias"
+        ],
+        [
+          "F:disculpe",
+          "disculpe"
+        ],
+        [
+          "F:hijole",
+          "híjole"
+        ],
+        [
+          "F:perdon",
+          "perdón"
+        ],
+        [
+          "F:perdona",
+          "perdona"
+        ]
+      ],
+      "very_long_chunks_7plus": [
+        [
+          "F:queres_que_te_lo_haga_con",
+          "¿Querés que te lo haga con {MILK_TYPE}?"
+        ],
+        [
+          "F:va_a_pagar_tarjeta_o_efectivo",
+          "¿Va a pagar con tarjeta o efectivo?"
+        ],
+        [
+          "F:con_que_medio_de_pago",
+          "¿Con qué medio de pago desea cancelar?"
+        ]
+      ],
+      "chunks_with_buildup_from": 0,
+      "unused_chunk_count": 0,
+      "reused_chunks_2plus_utts": 30,
+      "avg_utterances_per_used_chunk": 1.43
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [],
+      "unanswered_npc_questions": []
+    },
+    "jev_routing": {
+      "num_options_incl_none": 12,
+      "learner_utts_tested": 22,
+      "self_route_accuracy": 0.9545,
+      "confident_self_route_accuracy": 0.9545,
+      "off_tree_accuracy": 1.0,
+      "collisions_or_low_conf": [
+        {
+          "expected_beat": "learner_decline_alternative",
+          "barista_said": "Disculpe, se nos acabó la leche de avena. ¿Le gustaría leche de almendras?",
+          "utt_id": "int_2_followups_and_complication_decline_alt_02",
+          "text_es": "Está bien, así está bien, gracias.",
+          "picked": "learner_accept_alternative",
+          "confidence": 0.95,
+          "correct": false,
+          "above_threshold": true
+        }
+      ],
+      "off_tree_results": [
+        {
+          "text_es": "¿Dónde queda la estación de tren?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Necesito un taxi al aeropuerto, por favor.",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Me duele mucho la cabeza, ¿tienen aspirina?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        }
+      ],
+      "jev_cost_usd": 0.00086,
+      "jev_total_input_tokens": 20479,
+      "jev_median_latency_s": 0.299
+    },
+    "jev_m_code_spotcheck": {
+      "utterances_spot_checked": 10,
+      "m_checks_total": 41,
+      "accuracy": 0.9756,
+      "tp": 21,
+      "tn": 19,
+      "fp": 1,
+      "fn": 0,
+      "failures": [
+        {
+          "utt": "¡Hola, buenos días! ¿Cómo está?",
+          "m_code": "M:WELCOME",
+          "prompt": "Did the speaker welcome the listener?",
+          "expected": false,
+          "prob": 0.62
+        }
+      ],
+      "jev_cost_usd": 0.000173
+    },
+    "normalized_chunk_duplicates": {},
+    "template_render_samples": [
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_01",
+        "template": "Quisiera {DRINK_ORDER} para llevar, por favor.",
+        "samples": [
+          "Quisiera un café con leche para llevar, por favor.",
+          "Quisiera un té verde para llevar, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_02",
+        "template": "¿Me da un {COFFEE_BASE_MASC} con {MILK_TYPE}, por favor?",
+        "samples": [
+          "¿Me da un capuchino con leche normal, por favor?",
+          "¿Me da un espresso con leche de soja, por favor?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_spec_milk_01",
+        "template": "Con {MILK_TYPE}, por favor.",
+        "samples": [
+          "Con leche normal, por favor.",
+          "Con leche de soja, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_spec_milk_02",
+        "template": "Con {MILK_TYPE} está bien, gracias.",
+        "samples": [
+          "Con leche normal está bien, gracias.",
+          "Con leche de soja está bien, gracias."
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_order_pastry_01",
+        "template": "Sí, quiero {PASTRY_ITEM_INDEF} también, por favor.",
+        "samples": [
+          "Sí, quiero un croissant también, por favor.",
+          "Sí, quiero una medialuna también, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_order_pastry_02",
+        "template": "También deme {PASTRY_ITEM_INDEF}, por favor.",
+        "samples": [
+          "También deme un croissant, por favor.",
+          "También deme una medialuna, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_01",
+        "template": "Disculpe, se nos acabó la {MILK_TYPE}. ¿Le gustaría {MILK_TYPE}?",
+        "samples": [
+          "Disculpe, se nos acabó la leche normal. ¿Le gustaría leche normal?",
+          "Disculpe, se nos acabó la leche de soja. ¿Le gustaría leche de soja?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_02",
+        "template": "Lo siento, ya no nos quedan croissants. ¿Le puedo ofrecer {PASTRY_ITEM_INDEF}?",
+        "samples": [
+          "Lo siento, ya no nos quedan croissants. ¿Le puedo ofrecer un croissant?",
+          "Lo siento, ya no nos quedan croissants. ¿Le puedo ofrecer una medialuna?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_03",
+        "template": "Híjole, se nos terminó la {MILK_TYPE}. ¿Se lo pongo con {MILK_TYPE}?",
+        "samples": [
+          "Híjole, se nos terminó la leche normal. ¿Se lo pongo con leche normal?",
+          "Híjole, se nos terminó la leche de soja. ¿Se lo pongo con leche de soja?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_05",
+        "template": "Perdona, nos hemos quedado sin {MILK_TYPE}. ¿Te vale con {MILK_TYPE}?",
+        "samples": [
+          "Perdona, nos hemos quedado sin leche normal. ¿Te vale con leche normal?",
+          "Perdona, nos hemos quedado sin leche de soja. ¿Te vale con leche de soja?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_06",
+        "template": "Lo siento, no me quedan croissants hoy. ¿Te pongo {PASTRY_ITEM_INDEF}?",
+        "samples": [
+          "Lo siento, no me quedan croissants hoy. ¿Te pongo un croissant?",
+          "Lo siento, no me quedan croissants hoy. ¿Te pongo una medialuna?"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_07",
+        "template": "Qué pena con usted, se nos acabó la {MILK_TYPE}. ¿Le sirve deslactosada?",
+        "samples": [
+          "Qué pena con usted, se nos acabó la leche normal. ¿Le sirve deslactosada?",
+          "Qué pena con usted, se nos acabó la leche de soja. ¿Le sirve deslactosada?"
+        ]
+      }
+    ],
+    "jev_stress_test": {
+      "cost_usd": 0.000377,
+      "results": [
+        {
+          "case": "order_drink (broken A1 grammar)",
+          "learner_said": "Yo querer café con leche grande, por favor.",
+          "picked": "learner_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: order_drink + milk + takeaway",
+          "learner_said": "Me gustaría un café con leche de avena para llevar.",
+          "picked": "learner_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "specify_milk (no milk)",
+          "learner_said": "Sin leche, negro nada más.",
+          "picked": "learner_specify_milk",
+          "confidence": 0.98
+        },
+        {
+          "case": "specify_milk (elliptical)",
+          "learner_said": "Con avena, por favor.",
+          "picked": "learner_specify_milk",
+          "confidence": 1.0
+        },
+        {
+          "case": "takeaway (idiomatic paraphrase)",
+          "learner_said": "Me lo llevo.",
+          "picked": "learner_choose_dining_mode",
+          "confidence": 1.0
+        },
+        {
+          "case": "dine_in (paraphrase)",
+          "learner_said": "Aquí mismo, gracias.",
+          "picked": "learner_choose_dining_mode",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: decline_more + ask_price",
+          "learner_said": "No, solo eso, ¿cuánto te debo?",
+          "picked": "learner_ask_price",
+          "confidence": 0.92
+        },
+        {
+          "case": "pay_card (question paraphrase)",
+          "learner_said": "¿Aceptan tarjeta?",
+          "picked": "learner_choose_payment",
+          "confidence": 0.91
+        },
+        {
+          "case": "pay_cash (implicit)",
+          "learner_said": "Toma, aquí tienes diez dólares.",
+          "picked": "learner_choose_payment",
+          "confidence": 1.0
+        },
+        {
+          "case": "thank_farewell (paraphrase)",
+          "learner_said": "Mil gracias, igualmente, chao.",
+          "picked": "learner_thank_and_farewell",
+          "confidence": 1.0
+        },
+        {
+          "case": "off_tree (wifi — not in café counter beats)",
+          "learner_said": "¿Cuál es la contraseña del wifi?",
+          "picked": "none_fit",
+          "confidence": 1.0
+        }
+      ]
+    }
+  },
+  "v3_carbon": {
+    "model": "google/gemini-4-carbon",
+    "metrics": {
+      "version": "v3_carbon",
+      "model": "google/gemini-4-carbon",
+      "stages": {
+        "stage1": {
+          "elapsed_s": 105.47,
+          "usage": {
+            "prompt_tokens": 1674,
+            "completion_tokens": 5992,
+            "total_tokens": 7666,
+            "cost": 0.06263532
+          },
+          "finish_reason": "stop"
+        },
+        "stage2": {
+          "elapsed_s": 63.99,
+          "usage": {
+            "cost": 0.156054,
+            "total_tokens": 29371
+          }
+        },
+        "stage3a": {
+          "elapsed_s": 213.94,
+          "usage": {
+            "cost": 0.676643,
+            "total_tokens": 83591
+          }
+        },
+        "stage3b": {
+          "elapsed_s": 291.56,
+          "usage": {
+            "prompt_tokens": 26593,
+            "completion_tokens": 23595,
+            "total_tokens": 50188,
+            "cost": 0.28624464
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "total_cost_usd": 1.181577,
+      "total_elapsed_s": 674.99
+    },
+    "eval_counts": {
+      "interactions": 4,
+      "beats_total": 22,
+      "npc_beats": 9,
+      "learner_beats": 13,
+      "blackboard_slots": 12,
+      "utterances_total": 104,
+      "npc_utterances": 78,
+      "learner_utterances": 26,
+      "avg_npc_utts_per_beat": 8.67,
+      "avg_learner_utts_per_beat": 2.0,
+      "asymmetry_ratio": 4.33,
+      "atomic_slots": 7,
+      "meaning_codes": 25,
+      "form_chunks": 182,
+      "annotated_utterances": 104,
+      "buildup_sequences": 8
+    },
+    "chunk_pedagogy": {
+      "npc_utt_chunk_coverage_pct": 100.0,
+      "learner_utt_chunk_coverage_pct": 100.0,
+      "npc_utts_empty_chunks": 0,
+      "learner_utts_empty_chunks": 0,
+      "track_counts": {
+        "prod_and_comp": 37,
+        "comp_only": 145
+      },
+      "word_count_distribution": {
+        "1": 14,
+        "2": 36,
+        "3": 47,
+        "4": 25,
+        "5": 16,
+        "6": 5,
+        "7": 7,
+        "8": 6,
+        "9": 9,
+        "10": 5,
+        "11": 1,
+        "12": 4,
+        "13": 5,
+        "14": 1,
+        "15": 1
+      },
+      "single_word_chunk_count": 14,
+      "single_word_chunks_sample": [
+        [
+          "F:hola",
+          "Hola"
+        ],
+        [
+          "F:buenas",
+          "Buenas"
+        ],
+        [
+          "F:disculpe",
+          "disculpe"
+        ],
+        [
+          "F:gracias",
+          "gracias"
+        ],
+        [
+          "F:size_standalone",
+          "{DRINK_SIZE}"
+        ],
+        [
+          "F:perfecto",
+          "perfecto"
+        ],
+        [
+          "F:sale",
+          "¡sale!"
+        ],
+        [
+          "F:estupendo",
+          "estupendo"
+        ],
+        [
+          "F:barbaro",
+          "bárbaro"
+        ],
+        [
+          "F:genial",
+          "genial"
+        ]
+      ],
+      "very_long_chunks_7plus": [
+        [
+          "F:a_la_orden_que_le_provoca",
+          "A la orden, ¿qué le provoca hoy?"
+        ],
+        [
+          "F:manejamos_leche_de_avena",
+          "manejamos leche de avena y de almendra"
+        ],
+        [
+          "F:bebida_de_avena_y_bolleria",
+          "bebida de avena, de almendra y bollería recién hecha"
+        ],
+        [
+          "F:el_de_banano_con_chocolate_esta_perfecto",
+          "el de banano con chocolate está perfecto"
+        ],
+        [
+          "F:te_hago_el_chico_mediano_grande",
+          "¿te hago el chico, el mediano o el grande?"
+        ],
+        [
+          "F:con_que_tipo_de_leche_lo_prefiere",
+          "¿con qué tipo de leche lo prefiere?"
+        ],
+        [
+          "F:tenemos_entera_sin_lactosa_avena_almendra",
+          "tenemos entera, sin lactosa, de avena y de almendra"
+        ],
+        [
+          "F:con_leche_normal_descremada_o_vegetal",
+          "¿lo quieres con leche normal, descremada o alguna leche vegetal como avena?"
+        ],
+        [
+          "F:tenemos_entera_deslactosada_avena_almendra",
+          "tenemos entera, deslactosada, de avena o de almendra"
+        ],
+        [
+          "F:oye_le_pongo_leche",
+          "oye, ¿le pongo leche entera, deslactosada, light o de almendra?"
+        ]
+      ],
+      "chunks_with_buildup_from": 6,
+      "unused_chunk_count": 0,
+      "reused_chunks_2plus_utts": 46,
+      "avg_utterances_per_used_chunk": 1.57
+    },
+    "flow_coherence": {
+      "npc_to_npc_only_beats": [],
+      "unanswered_npc_questions": []
+    },
+    "jev_routing": {
+      "num_options_incl_none": 14,
+      "learner_utts_tested": 26,
+      "self_route_accuracy": 1.0,
+      "confident_self_route_accuracy": 0.9615,
+      "off_tree_accuracy": 0.6667,
+      "collisions_or_low_conf": [
+        {
+          "expected_beat": "lrn_ask_availability_or_recommendation",
+          "barista_said": "¡Hola, buenos días! ¿Qué le puedo servir hoy?",
+          "utt_id": "int_1_greeting_and_order_ask_avail_01",
+          "text_es": "Hola, buenos días. Disculpe, ¿tienen leche de avena?",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.67,
+          "correct": true,
+          "above_threshold": false
+        }
+      ],
+      "off_tree_results": [
+        {
+          "text_es": "¿Dónde queda la estación de tren?",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Necesito un taxi al aeropuerto, por favor.",
+          "picked": "none_fit",
+          "confidence": 1.0,
+          "correct": true
+        },
+        {
+          "text_es": "Me duele mucho la cabeza, ¿tienen aspirina?",
+          "picked": "lrn_ask_availability_or_recommendation",
+          "confidence": 0.58,
+          "correct": false
+        }
+      ],
+      "jev_cost_usd": 0.001184,
+      "jev_total_input_tokens": 28180,
+      "jev_median_latency_s": 0.31
+    },
+    "jev_m_code_spotcheck": {
+      "utterances_spot_checked": 10,
+      "m_checks_total": 42,
+      "accuracy": 0.9524,
+      "tp": 21,
+      "tn": 19,
+      "fp": 1,
+      "fn": 1,
+      "failures": [
+        {
+          "utt": "Hola, buenos días. Disculpe, ¿tienen leche de avena?",
+          "m_code": "M:FAREWELL",
+          "prompt": "Did the speaker say goodbye or wish the other person a good day?",
+          "expected": false,
+          "prob": 0.59
+        },
+        {
+          "utt": "Sí, también quisiera un croissant, por favor.",
+          "m_code": "M:CONFIRM_ACK",
+          "prompt": "Did the speaker affirm, acknowledge, or express that something is fine or all set?",
+          "expected": true,
+          "prob": 0.46
+        }
+      ],
+      "jev_cost_usd": 0.000179
+    },
+    "normalized_chunk_duplicates": {},
+    "template_render_samples": [
+      {
+        "utt_id": "int_1_greeting_and_order_ask_avail_01",
+        "template": "Hola, buenos días. Disculpe, ¿tienen {AVAILABILITY_ITEM}?",
+        "samples": [
+          "Hola, buenos días. Disculpe, ¿tienen leche de avena?",
+          "Hola, buenos días. Disculpe, ¿tienen café descafeinado?"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_ask_avail_02",
+        "template": "Hola, ¿tienen {AVAILABILITY_ITEM} hoy?",
+        "samples": [
+          "Hola, ¿tienen leche de avena hoy?",
+          "Hola, ¿tienen café descafeinado hoy?"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_01",
+        "template": "Quisiera {CAFE_DRINK}, por favor.",
+        "samples": [
+          "Quisiera un café con leche, por favor.",
+          "Quisiera una infusión, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_02",
+        "template": "Me da {CAFE_DRINK}, por favor.",
+        "samples": [
+          "Me da un café con leche, por favor.",
+          "Me da una infusión, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_spec_size_01",
+        "template": "{DRINK_SIZE}, por favor.",
+        "samples": [
+          "pequeño, por favor.",
+          "grande, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_spec_size_02",
+        "template": "En tamaño {DRINK_SIZE}, por favor.",
+        "samples": [
+          "En tamaño pequeño, por favor.",
+          "En tamaño grande, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_spec_milk_01",
+        "template": "Con {MILK_MODIFIER}, por favor.",
+        "samples": [
+          "Con leche de avena, por favor.",
+          "Con leche descremada, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_spec_milk_02",
+        "template": "Con {MILK_MODIFIER} está bien, gracias.",
+        "samples": [
+          "Con leche de avena está bien, gracias.",
+          "Con leche descremada está bien, gracias."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_add_pastry_01",
+        "template": "Sí, también quisiera {PASTRY_ITEM_INDEF}, por favor.",
+        "samples": [
+          "Sí, también quisiera un croissant, por favor.",
+          "Sí, también quisiera una galleta de chocolate, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_2_modifiers_and_pastry_add_pastry_02",
+        "template": "Sí, me da {PASTRY_ITEM_INDEF}, por favor.",
+        "samples": [
+          "Sí, me da un croissant, por favor.",
+          "Sí, me da una galleta de chocolate, por favor."
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_total_total_01",
+        "template": "Perfecto, en total son {TOTAL_AMOUNT}. ¿Pagas en efectivo o con tarjeta?",
+        "samples": [
+          "Perfecto, en total son seis dólares con cincuenta. ¿Pagas en efectivo o con tarjeta?",
+          "Perfecto, en total son tres mil ochocientos pesos. ¿Pagas en efectivo o con tarjeta?"
+        ]
+      },
+      {
+        "utt_id": "int_3_dining_mode_and_total_total_02",
+        "template": "Muy bien, serían {TOTAL_AMOUNT} en total. ¿Va a pagar con tarjeta o en efectivo?",
+        "samples": [
+          "Muy bien, serían seis dólares con cincuenta en total. ¿Va a pagar con tarjeta o en efectivo?",
+          "Muy bien, serían tres mil ochocientos pesos en total. ¿Va a pagar con tarjeta o en efectivo?"
+        ]
+      }
+    ],
+    "jev_stress_test": {
+      "cost_usd": 0.000447,
+      "results": [
+        {
+          "case": "order_drink (broken A1 grammar)",
+          "learner_said": "Yo querer café con leche grande, por favor.",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: order_drink + milk + takeaway",
+          "learner_said": "Me gustaría un café con leche de avena para llevar.",
+          "picked": "lrn_order_drink",
+          "confidence": 1.0
+        },
+        {
+          "case": "specify_milk (no milk)",
+          "learner_said": "Sin leche, negro nada más.",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0
+        },
+        {
+          "case": "specify_milk (elliptical)",
+          "learner_said": "Con avena, por favor.",
+          "picked": "lrn_specify_milk",
+          "confidence": 1.0
+        },
+        {
+          "case": "takeaway (idiomatic paraphrase)",
+          "learner_said": "Me lo llevo.",
+          "picked": "lrn_choose_to_go",
+          "confidence": 1.0
+        },
+        {
+          "case": "dine_in (paraphrase)",
+          "learner_said": "Aquí mismo, gracias.",
+          "picked": "lrn_choose_for_here",
+          "confidence": 1.0
+        },
+        {
+          "case": "compound: decline_more + ask_price",
+          "learner_said": "No, solo eso, ¿cuánto te debo?",
+          "picked": "lrn_ask_total_price",
+          "confidence": 0.95
+        },
+        {
+          "case": "pay_card (question paraphrase)",
+          "learner_said": "¿Aceptan tarjeta?",
+          "picked": "lrn_pay_by_card",
+          "confidence": 1.0
+        },
+        {
+          "case": "pay_cash (implicit)",
+          "learner_said": "Toma, aquí tienes diez dólares.",
+          "picked": "lrn_pay_with_cash",
+          "confidence": 1.0
+        },
+        {
+          "case": "thank_farewell (paraphrase)",
+          "learner_said": "Mil gracias, igualmente, chao.",
+          "picked": "lrn_thank_and_say_goodbye",
+          "confidence": 1.0
+        },
+        {
+          "case": "off_tree (wifi — not in café counter beats)",
+          "learner_said": "¿Cuál es la contraseña del wifi?",
+          "picked": "none_fit",
+          "confidence": 1.0
+        }
+      ]
+    }
+  }
+}

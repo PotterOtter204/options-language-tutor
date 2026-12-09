@@ -1,0 +1,176 @@
+LIKELIHOOD STEERING FOR LEARNER SPEECH: HOW IT WORKS
+====================================================
+
+MODEL
+-----
+LFM3-Omni 2B (LiquidAI), MLX 8-bit checkpoint: LiquidAI/LFM3-Omni-2B-MLX-8bit (2.7 GB).
+Run with mlx-vlm 0.8.0 (pip: mlx-vlm==0.8.0), which contains mlx_vlm/models/lfm3_omni.
+
+Structure, as exposed by mlx-vlm:
+  - audio tower + audio projector: turn the clip into embeddings
+  - language model (LFM3 backbone): an ordinary causal text decoder
+  - the prompt contains <|audio|> placeholder tokens; the audio embeddings are
+    written into those positions of the token-embedding sequence
+  - the turn ends with the token <|im_end|>
+
+Plain transcription:
+  system prompt:  "Perform ASR in French."
+  user turn:      empty text, plus the audio
+  decoding:       greedy (temperature 0), max 120 tokens
+
+  from mlx_vlm import load, generate
+  from mlx_vlm.prompt_utils import apply_chat_template
+  model, processor = load(MODEL_DIR)
+  messages = [{"role": "system", "content": "Perform ASR in French."},
+              {"role": "user", "content": ""}]
+  prompt = apply_chat_template(processor, model.config, messages, num_audios=1)
+  result = generate(model, processor, prompt, audio=[wav_path],
+                    temperature=0, max_tokens=120, verbose=False)
+  # result.text, result.token_ids
+
+Audio input: 16 kHz mono 16-bit wav.
+
+
+THE IDEA
+--------
+The prompt never mentions the expected line. Instead of asking the model to be
+lenient, we read its probabilities:
+
+  A. how probable the model finds its own free transcript of the audio
+  B. how probable it finds each line the app expects, for the same audio
+
+If an expected line is nearly as probable as the model's own answer, the audio
+supports that line and we output it. If not, we output the free transcript.
+Because the line is never in the prompt, the model cannot copy it; it can only
+report how well the sound fits it.
+
+
+STEP BY STEP
+------------
+Inputs: the wav, and a list of expected lines (see "Expected lines" below).
+
+1. Free transcript.
+   Run plain transcription as above. Keep result.token_ids with <|im_end|>
+   removed. Call these free_ids.
+
+2. Build the sequences to score.
+   Sequence 0 is free_ids.
+   For each expected line, make several surface variants (see "Variants") and
+   tokenize each with tokenizer.encode(text, add_special_tokens=False).
+   Append the <|im_end|> token id to every sequence, including free_ids.
+
+3. One forward pass with teacher forcing.
+   Prepare the prompt + audio exactly as for transcription and get the
+   embedding sequence with the audio merged in:
+
+     from mlx_vlm.utils import prepare_inputs, should_add_special_tokens
+     inputs = prepare_inputs(processor, audio=[wav_path], prompts=prompt,
+         add_special_tokens=should_add_special_tokens(model.config.model_type, processor))
+     ids = inputs.pop("input_ids")
+     inputs.pop("attention_mask", None); inputs.pop("pixel_values", None)
+     emb = model.get_input_embeddings(ids, None, **inputs).inputs_embeds
+     P = ids.shape[1]                      # length of prompt + audio
+
+   Right-pad the sequences to the same length n (pad value is irrelevant; we
+   used the <|im_end|> id) giving `pad`, shape [B, n]. Then:
+
+     all_ids = concat([repeat(ids, B), pad], axis=1)
+     all_emb = concat([repeat(emb, B),
+                       model.language_model.model.embed_tokens(pad)], axis=1)
+     logits  = model.language_model(all_ids, inputs_embeds=all_emb).logits
+     logits  = logits[:, P-1:-1, :].astype(float32)   # position t predicts token t
+     logp    = log_softmax(logits, axis=-1)
+     tok_lp  = take_along_axis(logp, pad[..., None], axis=-1)[..., 0]   # [B, n]
+
+   The score of sequence i is the sum of tok_lp[i][:len_i], where len_i counts
+   its own tokens including its <|im_end|>, and excludes the padding.
+
+   Right-padding is safe because the decoder is causal: padded positions come
+   after the tokens we read, so they cannot affect them.
+
+4. Reduce to one score per line.
+   For each expected line keep its best-scoring variant: logp(line).
+
+5. Gap.
+   gap(line) = logp(line) - logp(free transcript)
+   A gap of 0 or more means the line is at least as probable as the model's own
+   answer. A very negative gap means the audio contradicts the line.
+
+6. Decide.
+   best = the line with the highest logp
+   if gap(best) >= -margin:  output best      (accepted, and this is the match)
+   else:                     output the free transcript (not accepted)
+
+   margin is the one dial. 0 = no help. Larger = more help. We tested at 6;
+   the page had a slider from 0 to 20.
+
+
+EXPECTED LINES PER TASK
+-----------------------
+  Repeat after me:  the single phrase.
+  Translate:        the target plus accepted alternative answers. Accepting any
+                    of them counts as correct.
+  Conversation:     every line the node handles. The best-scoring line is the
+                    match, so no separate text-matching step is needed.
+
+
+VARIANTS
+--------
+The same words written with different punctuation are different token
+sequences with different probabilities. To stop the score measuring commas,
+each line is scored in ten surface forms and the best is kept:
+
+  body:    the line with its final . ? ! … removed, both with its internal
+           commas and with them deleted
+  ending:  ""   "."   " ?"   "?"   " !"
+
+  core = re.sub(r"\s*[.?!…]+\s*$", "", line.strip())
+  variants = [body + end
+              for body in dict.fromkeys([core, core.replace(",", "")])
+              for end in ("", ".", " ?", "?", " !")]
+
+Words that sound identical but are spelled differently (paie / paye) split the
+probability between them, so both spellings must be listed as accepted lines.
+
+
+DETAILS THAT MATTER
+-------------------
+  - Include <|im_end|> in every score. Without it, a line that is only the
+    beginning of what was said scores as well as the full utterance.
+  - Score the free transcript in the same forward pass as the lines, from the
+    ids the model actually generated (not re-tokenized text), so both sides of
+    the gap come from identical numerics.
+  - Cast logits to float32 before log_softmax; the checkpoint runs in lower
+    precision.
+  - The model sets the logits of its audio placeholder tokens to -inf inside
+    language_model.__call__. Leave that as is.
+  - Use total log-probability for the gap. Dividing by token count did not
+    separate takes any better in our test.
+  - Optional second check for conversation nodes with similar-sounding lines:
+    also require logp(best) - logp(runner-up) to exceed some lead.
+
+
+COST AND HOW TO MAKE IT FAST
+----------------------------
+Our test code is unoptimised: it encodes the audio twice (once for the free
+transcript, once for scoring) and re-runs the whole prompt + audio for every
+variant in the batch.
+
+What an optimised version would do:
+  1. Encode the audio once.
+  2. Run the language model over prompt + audio once and keep its KV cache.
+  3. Generate the free transcript from that cache.
+  4. Score all variants in one batch starting from a copy of the same cache,
+     so only the variant tokens (about 10 each) are processed.
+  5. Fewer variants: the ending and comma forms share long prefixes, so a
+     prefix tree over the variants avoids recomputing shared tokens.
+
+Batch size is (number of lines) x 10 variants, plus 1 for the free transcript.
+
+
+REFERENCE IMPLEMENTATION
+------------------------
+ParlontoiOS 2.0/tools/lfm3-omni/
+  speak_server.py       functions variants(), score(), take() inside worker()
+  score_candidates.py   the same scoring as a batch script over saved clips
+  tasks.json            example expected lines for each task

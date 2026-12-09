@@ -1,0 +1,3687 @@
+[
+  {
+    "interaction_id": "int_1_greeting_and_order",
+    "atomic_slots": [
+      {
+        "slot_id": "DRINK_ORDER",
+        "description": "A drink item with its indefinite article for general ordering",
+        "values": [
+          {
+            "es": "un café con leche",
+            "en": "a coffee with milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "un capuchino",
+            "en": "a cappuccino",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "un café americano",
+            "en": "an Americano",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "un té verde",
+            "en": "a green tea",
+            "dialect": "pan_hispanic"
+          }
+        ]
+      },
+      {
+        "slot_id": "COFFEE_BASE_MASC",
+        "description": "A masculine singular coffee drink base without article, used after 'un'",
+        "values": [
+          {
+            "es": "capuchino",
+            "en": "cappuccino",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "café",
+            "en": "coffee",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "latte",
+            "en": "latte",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "espresso",
+            "en": "espresso",
+            "dialect": "pan_hispanic"
+          }
+        ]
+      },
+      {
+        "slot_id": "MILK_TYPE",
+        "description": "Type of milk requested with a drink, used after 'con'",
+        "values": [
+          {
+            "es": "leche de avena",
+            "en": "oat milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche de almendra",
+            "en": "almond milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche deslactosada",
+            "en": "lactose-free milk",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "leche entera",
+            "en": "whole milk",
+            "dialect": "pan_hispanic"
+          }
+        ]
+      }
+    ],
+    "meaning_codes": [
+      {
+        "code": "M:GREET",
+        "description": "General greeting to open the interaction",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker greet the other person (e.g., hello, hi)?"
+      },
+      {
+        "code": "M:TIME_GREETING",
+        "description": "Time-of-day greeting (good morning, good afternoon)",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker use a time-of-day greeting like good morning or good afternoon?"
+      },
+      {
+        "code": "M:WELCOME",
+        "description": "Welcoming the customer to the establishment",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker welcome the listener?"
+      },
+      {
+        "code": "M:ASK_WELLBEING",
+        "description": "Asking how the other person is doing",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask how the other person is doing?"
+      },
+      {
+        "code": "M:STATE_WELLBEING",
+        "description": "Stating that one is doing well",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker state that they are doing well?"
+      },
+      {
+        "code": "M:THANK",
+        "description": "Expressing gratitude",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker say thank you?"
+      },
+      {
+        "code": "M:OFFER_HELP",
+        "description": "Offering service or inviting the customer to order",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask what the customer would like to order or how they can help?"
+      },
+      {
+        "code": "M:REQ_ITEM",
+        "description": "Requesting or ordering a drink or food item",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker request or order a specific item?"
+      },
+      {
+        "code": "M:SPECIFY_MILK",
+        "description": "Specifying the type of milk for a drink",
+        "cross_scene": false,
+        "grading_prompt": "Did the speaker specify a type of milk for their drink?"
+      },
+      {
+        "code": "M:TAKEAWAY",
+        "description": "Indicating the order is to go / takeaway",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate that the order is to go or for takeaway?"
+      },
+      {
+        "code": "M:POLITE_PLEASE",
+        "description": "Politeness marker 'please'",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker include a polite 'please'?"
+      }
+    ],
+    "form_chunks": [
+      {
+        "chunk_id": "F:hola",
+        "text_es": "¡Hola!",
+        "english": "Hello! / Hi!",
+        "meaning_codes": [
+          "M:GREET"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Universal friendly greeting used in any time of day or register."
+      },
+      {
+        "chunk_id": "F:buenos_dias",
+        "text_es": "buenos días",
+        "english": "good morning",
+        "meaning_codes": [
+          "M:TIME_GREETING"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard polite greeting used until around noon."
+      },
+      {
+        "chunk_id": "F:buenas_tardes",
+        "text_es": "buenas tardes",
+        "english": "good afternoon",
+        "meaning_codes": [
+          "M:TIME_GREETING"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite greeting used from noon until early evening."
+      },
+      {
+        "chunk_id": "F:buenas",
+        "text_es": "buenas",
+        "english": "hi there",
+        "meaning_codes": [
+          "M:GREET"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Short, casual version of 'buenos días' or 'buenas tardes' heard often in shops."
+      },
+      {
+        "chunk_id": "F:bienvenido",
+        "text_es": "bienvenido",
+        "english": "welcome",
+        "meaning_codes": [
+          "M:WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Warm welcome you will hear from staff when entering a café or store."
+      },
+      {
+        "chunk_id": "F:como_esta",
+        "text_es": "¿cómo está?",
+        "english": "how are you? (formal)",
+        "meaning_codes": [
+          "M:ASK_WELLBEING"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite 'usted' form for asking how a service worker or stranger is doing."
+      },
+      {
+        "chunk_id": "F:como_estas",
+        "text_es": "¿cómo estás?",
+        "english": "how are you? (informal)",
+        "meaning_codes": [
+          "M:ASK_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Friendly 'tú' form used by casual baristas."
+      },
+      {
+        "chunk_id": "F:que_tal",
+        "text_es": "¿qué tal?",
+        "english": "how's it going?",
+        "meaning_codes": [
+          "M:ASK_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Very common casual greeting equivalent to 'how's it going?'."
+      },
+      {
+        "chunk_id": "F:muy_bien",
+        "text_es": "muy bien",
+        "english": "very well",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard polite reply to 'how are you?'."
+      },
+      {
+        "chunk_id": "F:todo_bien",
+        "text_es": "todo bien",
+        "english": "all good",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Relaxed, everyday way to say everything is going well."
+      },
+      {
+        "chunk_id": "F:bien",
+        "text_es": "bien",
+        "english": "good / well",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Quick, natural reply when someone asks how you are."
+      },
+      {
+        "chunk_id": "F:aqui_andamos",
+        "text_es": "aquí andamos",
+        "english": "doing well / hanging in there",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Colloquial Mexican expression meaning 'we're doing alright'."
+      },
+      {
+        "chunk_id": "F:fenomenal",
+        "text_es": "fenomenal",
+        "english": "great / fantastic",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Upbeat expression commonly heard in Spain meaning 'great'."
+      },
+      {
+        "chunk_id": "F:super_bien",
+        "text_es": "súper bien",
+        "english": "super well",
+        "meaning_codes": [
+          "M:STATE_WELLBEING"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Warm, enthusiastic reply very common in Colombia."
+      },
+      {
+        "chunk_id": "F:gracias",
+        "text_es": "gracias",
+        "english": "thank you",
+        "meaning_codes": [
+          "M:THANK"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard way to say thank you in all Spanish-speaking regions."
+      },
+      {
+        "chunk_id": "F:que_le_puedo_ofrecer",
+        "text_es": "¿qué le puedo ofrecer?",
+        "english": "what can I offer you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite service phrase meaning 'what can I get for you?'."
+      },
+      {
+        "chunk_id": "F:que_va_a_llevar",
+        "text_es": "¿qué va a llevar?",
+        "english": "what are you going to have?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Literally 'what are you going to take?', very common in Latin American cafés."
+      },
+      {
+        "chunk_id": "F:que_vas_a_llevar",
+        "text_es": "¿qué vas a llevar?",
+        "english": "what are you going to have? (informal)",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Informal version of '¿qué va a llevar?' using 'vos/tú'."
+      },
+      {
+        "chunk_id": "F:que_le_preparo",
+        "text_es": "¿qué le preparo?",
+        "english": "what can I make for you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Common barista prompt literally meaning 'what shall I prepare for you?'."
+      },
+      {
+        "chunk_id": "F:que_te_preparo",
+        "text_es": "¿qué te preparo?",
+        "english": "what can I make for you? (informal)",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Casual version of '¿qué le preparo?' using 'te'."
+      },
+      {
+        "chunk_id": "F:en_que_le_puedo_ayudar",
+        "text_es": "¿en qué le puedo ayudar?",
+        "english": "how can I help you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite, helpful prompt used in shops and cafés across Latin America."
+      },
+      {
+        "chunk_id": "F:que_te_pongo",
+        "text_es": "¿qué te pongo?",
+        "english": "what can I get you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Classic Spain café expression; 'poner' is used for serving drinks or food."
+      },
+      {
+        "chunk_id": "F:que_va_a_tomar",
+        "text_es": "¿qué va a tomar?",
+        "english": "what are you going to have?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Standard polite way to ask for a drink order, especially in Spain."
+      },
+      {
+        "chunk_id": "F:que_desea_pedir",
+        "text_es": "¿qué desea pedir?",
+        "english": "what would you like to order?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Very polite and formal way to invite a customer's order."
+      },
+      {
+        "chunk_id": "F:que_le_sirvo",
+        "text_es": "¿qué le sirvo?",
+        "english": "what can I serve you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Quick, natural counter-service prompt meaning 'what can I get you?'."
+      },
+      {
+        "chunk_id": "F:que_le_gustaria_pedir",
+        "text_es": "¿qué le gustaría pedir?",
+        "english": "what would you like to order?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite conditional phrasing for taking an order."
+      },
+      {
+        "chunk_id": "F:que_va_a_ordenar",
+        "text_es": "¿qué va a ordenar?",
+        "english": "what are you going to order?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Direct, neutral way to ask what the customer wants to order."
+      },
+      {
+        "chunk_id": "F:que_le_damos",
+        "text_es": "¿qué le damos?",
+        "english": "what can we get you?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Friendly plural 'we' phrasing often used by staff in Mexico."
+      },
+      {
+        "chunk_id": "F:que_se_le_antoja",
+        "text_es": "¿qué se le antoja?",
+        "english": "what are you in the mood for?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Warm, inviting phrase asking what sounds good to you today."
+      },
+      {
+        "chunk_id": "F:que_desea_llevar",
+        "text_es": "¿qué desea llevar?",
+        "english": "what would you like to take?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Polite phrasing common in Colombia for asking what you want to order."
+      },
+      {
+        "chunk_id": "F:que_va_a_ser",
+        "text_es": "¿qué va a ser?",
+        "english": "what will it be?",
+        "meaning_codes": [
+          "M:OFFER_HELP"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Fast, casual counter-service phrase meaning 'what'll it be?'."
+      },
+      {
+        "chunk_id": "F:quisiera_drink",
+        "text_es": "Quisiera {DRINK_ORDER}",
+        "english": "I would like {DRINK_ORDER}",
+        "meaning_codes": [
+          "M:REQ_ITEM"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "'Quisiera' ('I would like') is the safest, most polite way to order anywhere."
+      },
+      {
+        "chunk_id": "F:me_da_coffee",
+        "text_es": "¿Me da un {COFFEE_BASE_MASC}",
+        "english": "Can I have a {COFFEE_BASE_MASC}",
+        "meaning_codes": [
+          "M:REQ_ITEM"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Literally 'do you give me a...?', a very natural everyday way to order at a counter."
+      },
+      {
+        "chunk_id": "F:con_milk_type",
+        "text_es": "con {MILK_TYPE}",
+        "english": "with {MILK_TYPE}",
+        "meaning_codes": [
+          "M:SPECIFY_MILK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Use 'con' followed by your milk preference to customize any coffee drink."
+      },
+      {
+        "chunk_id": "F:para_llevar",
+        "text_es": "para llevar",
+        "english": "to go / takeaway",
+        "meaning_codes": [
+          "M:TAKEAWAY"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Essential phrase to add at the end of your order if you aren't staying."
+      },
+      {
+        "chunk_id": "F:por_favor",
+        "text_es": "por favor",
+        "english": "please",
+        "meaning_codes": [
+          "M:POLITE_PLEASE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite closing word used at the end of any request."
+      }
+    ],
+    "annotated_utterances": [
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_01",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Hola, buenos días! ¿Qué le puedo ofrecer hoy?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:TIME_GREETING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:buenos_dias",
+          "F:que_le_puedo_ofrecer"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_02",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Hola! Bienvenido, ¿qué va a llevar?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:WELCOME",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:bienvenido",
+          "F:que_va_a_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_03",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¿Qué tal? ¿Qué le preparo?",
+        "meaning_codes": [
+          "M:ASK_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:que_tal",
+          "F:que_le_preparo"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_04",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Buenos días! ¿En qué le puedo ayudar?",
+        "meaning_codes": [
+          "M:TIME_GREETING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:buenos_dias",
+          "F:en_que_le_puedo_ayudar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_05",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Hola! ¿Qué te pongo?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:que_te_pongo"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_06",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "Buenas, ¿qué va a tomar?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:buenas",
+          "F:que_va_a_tomar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_07",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Hola! ¿Qué desea pedir?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:que_desea_pedir"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_08",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "¡Hola! ¿Cómo estás? ¿Qué vas a llevar?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:ASK_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:como_estas",
+          "F:que_vas_a_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_invite_09",
+        "beat_id": "npc_greet_and_invite",
+        "template_es": "Buenas, ¿qué le sirvo?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:buenas",
+          "F:que_le_sirvo"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_only_01",
+        "beat_id": "learner_greet_only",
+        "template_es": "¡Hola, buenos días! ¿Cómo está?",
+        "meaning_codes": [
+          "M:GREET",
+          "M:TIME_GREETING",
+          "M:ASK_WELLBEING"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:buenos_dias",
+          "F:como_esta"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_greet_only_02",
+        "beat_id": "learner_greet_only",
+        "template_es": "¡Hola! Buenas tardes.",
+        "meaning_codes": [
+          "M:GREET",
+          "M:TIME_GREETING"
+        ],
+        "chunk_ids": [
+          "F:hola",
+          "F:buenas_tardes"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_01",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Muy bien, gracias. ¿Qué le gustaría pedir?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:THANK",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:muy_bien",
+          "F:gracias",
+          "F:que_le_gustaria_pedir"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_02",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Todo bien, gracias. ¿Qué va a ordenar?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:THANK",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:todo_bien",
+          "F:gracias",
+          "F:que_va_a_ordenar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_03",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Aquí andamos, gracias. ¿Qué le damos?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:THANK",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:aqui_andamos",
+          "F:gracias",
+          "F:que_le_damos"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_04",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Bien, gracias. ¿Qué se le antoja hoy?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:THANK",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:bien",
+          "F:gracias",
+          "F:que_se_le_antoja"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_05",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Fenomenal, ¿qué te pongo entonces?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:fenomenal",
+          "F:que_te_pongo"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_06",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Muy bien, ¿qué va a tomar?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:muy_bien",
+          "F:que_va_a_tomar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_07",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Súper bien, gracias. ¿Qué desea llevar?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:THANK",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:super_bien",
+          "F:gracias",
+          "F:que_desea_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_08",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Todo bien, ¿qué te preparo?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:todo_bien",
+          "F:que_te_preparo"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_prompt_order_09",
+        "beat_id": "npc_prompt_order",
+        "template_es": "Bien, ¿qué va a ser?",
+        "meaning_codes": [
+          "M:STATE_WELLBEING",
+          "M:OFFER_HELP"
+        ],
+        "chunk_ids": [
+          "F:bien",
+          "F:que_va_a_ser"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_01",
+        "beat_id": "learner_order_drink",
+        "template_es": "Quisiera {DRINK_ORDER} para llevar, por favor.",
+        "meaning_codes": [
+          "M:REQ_ITEM",
+          "M:TAKEAWAY",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:quisiera_drink",
+          "F:para_llevar",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_1_greeting_and_order_order_drink_02",
+        "beat_id": "learner_order_drink",
+        "template_es": "¿Me da un {COFFEE_BASE_MASC} con {MILK_TYPE}, por favor?",
+        "meaning_codes": [
+          "M:REQ_ITEM",
+          "M:SPECIFY_MILK",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:me_da_coffee",
+          "F:con_milk_type",
+          "F:por_favor"
+        ]
+      }
+    ]
+  },
+  {
+    "interaction_id": "int_2_followups_and_complication",
+    "atomic_slots": [
+      {
+        "slot_id": "MILK_TYPE",
+        "description": "Type of milk requested or offered (always feminine singular noun phrase starting with 'leche')",
+        "values": [
+          {
+            "es": "leche normal",
+            "en": "regular milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche de avena",
+            "en": "oat milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche de almendras",
+            "en": "almond milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche entera",
+            "en": "whole milk",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "leche deslactosada",
+            "en": "lactose-free milk",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "leche sin lactosa",
+            "en": "lactose-free milk",
+            "dialect": "spain"
+          },
+          {
+            "es": "leche de soja",
+            "en": "soy milk",
+            "dialect": "spain"
+          }
+        ]
+      },
+      {
+        "slot_id": "PASTRY_ITEM_INDEF",
+        "description": "Singular pastry or bakery item with its indefinite article (un/una) for grammatical substitution",
+        "values": [
+          {
+            "es": "un croissant",
+            "en": "a croissant",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "una galleta de chocolate",
+            "en": "a chocolate chip cookie",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "un muffin",
+            "en": "a muffin",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "una napolitana",
+            "en": "a chocolate pastry",
+            "dialect": "spain"
+          },
+          {
+            "es": "una medialuna",
+            "en": "a croissant",
+            "dialect": "argentina"
+          }
+        ]
+      }
+    ],
+    "meaning_codes": [
+      {
+        "code": "M:ASK_MILK_TYPE",
+        "description": "Ask what kind of milk the customer wants",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask what type of milk the customer wants?"
+      },
+      {
+        "code": "M:SPECIFY_MILK",
+        "description": "Specify a milk preference",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker state which type of milk they want?"
+      },
+      {
+        "code": "M:ASK_DINING_MODE",
+        "description": "Ask whether the order is for here or to go",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask if the order is to eat/drink here or to take away?"
+      },
+      {
+        "code": "M:CHOOSE_TAKEAWAY",
+        "description": "State that the order is to go / takeaway",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate the order is to go / takeaway?"
+      },
+      {
+        "code": "M:CHOOSE_DINE_IN",
+        "description": "State that the order is for here / dine-in",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate the order is for here / dine-in?"
+      },
+      {
+        "code": "M:OFFER_MORE",
+        "description": "Ask if the customer wants anything else",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask if the customer wants any additional items?"
+      },
+      {
+        "code": "M:REQ_ITEM",
+        "description": "Request or order an item",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask for or order an item?"
+      },
+      {
+        "code": "M:DECLINE_MORE",
+        "description": "Decline additional items and indicate the order is complete",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker decline ordering anything else and indicate that is all?"
+      },
+      {
+        "code": "M:APOLOGIZE",
+        "description": "Apologize or express regret",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker apologize or say sorry/excuse me?"
+      },
+      {
+        "code": "M:OUT_OF_STOCK",
+        "description": "Inform that an item or option is unavailable or out of stock",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker state that an item or option is out of stock or unavailable?"
+      },
+      {
+        "code": "M:SUGGEST_ALTERNATIVE",
+        "description": "Suggest or offer an alternative option",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker suggest or offer an alternative option?"
+      },
+      {
+        "code": "M:ACCEPT_ALTERNATIVE",
+        "description": "Accept a suggested alternative",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker accept the suggested alternative or ask for that option?"
+      },
+      {
+        "code": "M:DECLINE_ALTERNATIVE",
+        "description": "Decline a suggested alternative and skip the unavailable item",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker decline the alternative and choose to go without it?"
+      },
+      {
+        "code": "M:POLITE_PLEASE",
+        "description": "Politeness marker ('please')",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker include a polite 'please'?"
+      },
+      {
+        "code": "M:THANK",
+        "description": "Express gratitude ('thank you')",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker say thank you?"
+      }
+    ],
+    "form_chunks": [
+      {
+        "chunk_id": "F:por_favor",
+        "text_es": "por favor",
+        "english": "please",
+        "meaning_codes": [
+          "M:POLITE_PLEASE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Universal polite phrase used at the end of requests and orders."
+      },
+      {
+        "chunk_id": "F:gracias",
+        "text_es": "gracias",
+        "english": "thank you",
+        "meaning_codes": [
+          "M:THANK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard way to say thank you in any Spanish-speaking country."
+      },
+      {
+        "chunk_id": "F:esta_bien",
+        "text_es": "está bien",
+        "english": "that's fine / okay",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Useful phrase to agree to an option or confirm something is fine."
+      },
+      {
+        "chunk_id": "F:con_leche_slot",
+        "text_es": "con {MILK_TYPE}",
+        "english": "with {MILK_TYPE}",
+        "meaning_codes": [
+          "M:SPECIFY_MILK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Use 'con' followed by the type of milk to specify your drink preference."
+      },
+      {
+        "chunk_id": "F:con_que_tipo_de_leche",
+        "text_es": "¿Con qué tipo de leche",
+        "english": "With what kind of milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite opening a barista uses to ask about your milk preference."
+      },
+      {
+        "chunk_id": "F:lo_prefiere",
+        "text_es": "lo prefiere?",
+        "english": "would you like it?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Formal 'usted' phrasing literally meaning 'do you prefer it?'."
+      },
+      {
+        "chunk_id": "F:leche_normal",
+        "text_es": "leche normal",
+        "english": "regular milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Common way to refer to standard cow's milk in cafes."
+      },
+      {
+        "chunk_id": "F:de_avena_o_de_almendras",
+        "text_es": "de avena o de almendras",
+        "english": "oat or almond",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "When listing milk options, 'leche' is often dropped after the first item."
+      },
+      {
+        "chunk_id": "F:con_que_leche",
+        "text_es": "¿Con qué leche",
+        "english": "With what milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Short, direct way baristas ask which milk you want."
+      },
+      {
+        "chunk_id": "F:se_lo_preparo",
+        "text_es": "se lo preparo",
+        "english": "should I make it for you",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite service phrasing meaning 'shall I prepare it for you?'."
+      },
+      {
+        "chunk_id": "F:lo_quiere_con",
+        "text_es": "¿Lo quiere con",
+        "english": "Do you want it with",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Formal 'usted' question asking what you want in your drink."
+      },
+      {
+        "chunk_id": "F:entera_deslactosada_vegetal",
+        "text_es": "leche entera, deslactosada o vegetal",
+        "english": "whole, lactose-free, or plant-based milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "In Mexico, 'deslactosada' is the standard term for lactose-free milk."
+      },
+      {
+        "chunk_id": "F:te_lo_pongo",
+        "text_es": "te lo pongo",
+        "english": "should I put it in for you",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "In Spain, 'poner' is commonly used for serving or preparing food and drinks."
+      },
+      {
+        "chunk_id": "F:normal_sin_lactosa_avena",
+        "text_es": "normal, sin lactosa, avena",
+        "english": "regular, lactose-free, oat",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "In Spain, 'sin lactosa' is used for lactose-free milk."
+      },
+      {
+        "chunk_id": "F:alguna_bebida_vegetal",
+        "text_es": "alguna bebida vegetal",
+        "english": "a plant-based milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Literally 'some plant-based drink', common in Spain for non-dairy milks."
+      },
+      {
+        "chunk_id": "F:con_que_lechita",
+        "text_es": "¿Con qué lechita",
+        "english": "With what milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Colombian Spanish often uses the warm diminutive '-ita' on nouns like 'leche'."
+      },
+      {
+        "chunk_id": "F:se_lo_hacemos",
+        "text_es": "se lo hacemos",
+        "english": "should we make it for you",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Friendly plural 'we' used by cafe staff to ask how to make your drink."
+      },
+      {
+        "chunk_id": "F:entera_o_de_almendras",
+        "text_es": "entera o de almendras",
+        "english": "whole or almond",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Quickly lists whole milk versus almond milk without repeating 'leche'."
+      },
+      {
+        "chunk_id": "F:con_leche_comun",
+        "text_es": "con leche común",
+        "english": "with regular milk",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "In Argentina, 'leche común' is the everyday term for regular milk."
+      },
+      {
+        "chunk_id": "F:o_preferis",
+        "text_es": "o preferís",
+        "english": "or do you prefer",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine 'vos' conjugation of 'preferir' (with stress on the final syllable)."
+      },
+      {
+        "chunk_id": "F:de_almendras_o_avena",
+        "text_es": "de almendras o avena",
+        "english": "almond or oat",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Lists almond or oat milk options."
+      },
+      {
+        "chunk_id": "F:para_llevar",
+        "text_es": "para llevar",
+        "english": "to go / takeaway",
+        "meaning_codes": [
+          "M:CHOOSE_TAKEAWAY"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard phrase across the Spanish-speaking world for takeaway orders."
+      },
+      {
+        "chunk_id": "F:para_tomar_aqui",
+        "text_es": "para tomar aquí",
+        "english": "for here",
+        "meaning_codes": [
+          "M:CHOOSE_DINE_IN"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Standard phrase for drinking or eating your order at the cafe."
+      },
+      {
+        "chunk_id": "F:para_aqui",
+        "text_es": "para aquí",
+        "english": "for here",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Shortened version of 'para tomar aquí' often used in fast speech."
+      },
+      {
+        "chunk_id": "F:lo_va_a_tomar_aqui",
+        "text_es": "¿Lo va a tomar aquí",
+        "english": "Are you going to have it here",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite 'usted' phrasing asking if you are staying to drink it."
+      },
+      {
+        "chunk_id": "F:se_lo_preparo_para_llevar",
+        "text_es": "se lo preparo para llevar",
+        "english": "should I make it to go",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite service question asking if you want it prepared in a takeaway cup."
+      },
+      {
+        "chunk_id": "F:aqui_o_para_llevar",
+        "text_es": "¿Aquí o para llevar?",
+        "english": "Here or to go?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Very common, fast-spoken cafe question."
+      },
+      {
+        "chunk_id": "F:te_lo_pongo_para_llevar",
+        "text_es": "¿Te lo pongo para llevar",
+        "english": "Should I put it to go",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual Spain phrasing using 'poner' for serving an order."
+      },
+      {
+        "chunk_id": "F:lo_tomas_aqui",
+        "text_es": "lo tomas aquí",
+        "english": "are you having it here",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual 'tú' form asking if you are drinking it at the cafe."
+      },
+      {
+        "chunk_id": "F:para_consumir_aca",
+        "text_es": "¿Para consumir acá",
+        "english": "To have here",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "'Consumir acá' is a polite Colombian way of saying 'to have here'."
+      },
+      {
+        "chunk_id": "F:lo_tomas_aca",
+        "text_es": "¿Lo tomás acá",
+        "english": "Are you having it here",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine 'vos' conjugation ('tomás') and 'acá' for 'here'."
+      },
+      {
+        "chunk_id": "F:te_lo_doy_para_llevar",
+        "text_es": "te lo doy para llevar",
+        "english": "should I give it to you to go",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Casual phrasing asking if you want it handed to you to go."
+      },
+      {
+        "chunk_id": "F:algo_mas",
+        "text_es": "algo más",
+        "english": "anything else",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Core phrase cashiers and baristas use to ask if you want to add more items."
+      },
+      {
+        "chunk_id": "F:desea_agregar",
+        "text_es": "¿Desea agregar",
+        "english": "Would you like to add",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite service phrase meaning 'would you like to add...'."
+      },
+      {
+        "chunk_id": "F:como_un_croissant_o_galleta",
+        "text_es": "como un croissant o una galleta",
+        "english": "like a croissant or a cookie",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Example upsell of common cafe pastries."
+      },
+      {
+        "chunk_id": "F:que_le_pueda_ofrecer",
+        "text_es": "que le pueda ofrecer",
+        "english": "that I can offer you",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite closing to '¿Algo más...?' when checking if you need anything else."
+      },
+      {
+        "chunk_id": "F:se_le_antoja",
+        "text_es": "¿Se le antoja",
+        "english": "Do you feel like",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Very common Mexican expression meaning 'are you in the mood for / craving?'."
+      },
+      {
+        "chunk_id": "F:algun_pan_dulce",
+        "text_es": "algún pan dulce",
+        "english": "any sweet pastry",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "In Mexico, 'pan dulce' refers to all kinds of sweet pastries and baked goods."
+      },
+      {
+        "chunk_id": "F:o_seria_todo",
+        "text_es": "o sería todo",
+        "english": "or would that be all",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite way to check if you are finished ordering."
+      },
+      {
+        "chunk_id": "F:un_panquecito_o_galleta",
+        "text_es": "¿Un panquecito o una galleta?",
+        "english": "A muffin or a cookie?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "In Mexico, 'panquecito' is a muffin or small cake."
+      },
+      {
+        "chunk_id": "F:quieres_algo_de_comer",
+        "text_es": "¿Quieres algo de comer?",
+        "english": "Do you want something to eat?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual 'tú' question asking if you want food."
+      },
+      {
+        "chunk_id": "F:recien_hechos",
+        "text_es": "croissants recién hechos",
+        "english": "freshly baked croissants",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "'Recién hechos' means freshly made or freshly baked."
+      },
+      {
+        "chunk_id": "F:alguna_cosita_mas",
+        "text_es": "¿Alguna cosita más",
+        "english": "Anything else",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Friendly, casual way to ask if you want anything else."
+      },
+      {
+        "chunk_id": "F:o_ya_estaria",
+        "text_es": "o ya estaría",
+        "english": "or would that be all",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Colloquial Spain phrasing meaning 'or are we all set?'."
+      },
+      {
+        "chunk_id": "F:le_provoca",
+        "text_es": "¿Le provoca",
+        "english": "Would you like",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "In Colombia, 'provocar' means to feel like having or craving something."
+      },
+      {
+        "chunk_id": "F:algun_pastelito_panaderia",
+        "text_es": "algún pastelito o algo de panadería",
+        "english": "a pastry or something from the bakery",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "'Panadería' is the bakery section or baked goods."
+      },
+      {
+        "chunk_id": "F:queres_acompanarlo_con",
+        "text_es": "¿Querés acompañarlo con",
+        "english": "Do you want to have it with",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine 'vos' phrasing asking if you want something alongside your drink."
+      },
+      {
+        "chunk_id": "F:o_algo_dulce",
+        "text_es": "o algo dulce",
+        "english": "or something sweet",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Common general suggestion for pastries or sweets."
+      },
+      {
+        "chunk_id": "F:quiero_pastry",
+        "text_es": "quiero {PASTRY_ITEM_INDEF}",
+        "english": "I would like {PASTRY_ITEM_INDEF}",
+        "meaning_codes": [
+          "M:REQ_ITEM"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Simple, clear way to order an item."
+      },
+      {
+        "chunk_id": "F:tambien_deme_pastry",
+        "text_es": "también deme {PASTRY_ITEM_INDEF}",
+        "english": "also give me {PASTRY_ITEM_INDEF}",
+        "meaning_codes": [
+          "M:REQ_ITEM"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "'Deme' is a polite, natural way to ask the server to hand you an item."
+      },
+      {
+        "chunk_id": "F:no_gracias",
+        "text_es": "no, gracias",
+        "english": "no, thank you",
+        "meaning_codes": [
+          "M:DECLINE_MORE",
+          "M:THANK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite way to decline an offer."
+      },
+      {
+        "chunk_id": "F:eso_es_todo",
+        "text_es": "eso es todo",
+        "english": "that is all",
+        "meaning_codes": [
+          "M:DECLINE_MORE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Clear signal to the barista that you are done ordering."
+      },
+      {
+        "chunk_id": "F:nada_mas",
+        "text_es": "nada más",
+        "english": "nothing else",
+        "meaning_codes": [
+          "M:DECLINE_MORE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Short, natural way to say you don't need anything else."
+      },
+      {
+        "chunk_id": "F:disculpe",
+        "text_es": "disculpe",
+        "english": "excuse me / sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite 'usted' apology used before giving bad news like an item being out of stock."
+      },
+      {
+        "chunk_id": "F:lo_siento",
+        "text_es": "lo siento",
+        "english": "I'm sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard way to say 'I'm sorry'."
+      },
+      {
+        "chunk_id": "F:hijole",
+        "text_es": "híjole",
+        "english": "oh gosh",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Common Mexican exclamation expressing mild regret or surprise."
+      },
+      {
+        "chunk_id": "F:perdon",
+        "text_es": "perdón",
+        "english": "sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Quick, everyday apology."
+      },
+      {
+        "chunk_id": "F:perdona",
+        "text_es": "perdona",
+        "english": "sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Informal 'tú' apology very common in Spain."
+      },
+      {
+        "chunk_id": "F:que_pena_con_usted",
+        "text_es": "qué pena con usted",
+        "english": "I'm so sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Polite Colombian expression meaning 'I'm so sorry to trouble you'."
+      },
+      {
+        "chunk_id": "F:disculpa_arg",
+        "text_es": "disculpá",
+        "english": "sorry",
+        "meaning_codes": [
+          "M:APOLOGIZE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine 'vos' command form of 'disculpar'."
+      },
+      {
+        "chunk_id": "F:se_nos_acabo",
+        "text_es": "se nos acabó la {MILK_TYPE}",
+        "english": "we ran out of {MILK_TYPE}",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Literally 'the milk finished itself on us'—the standard way to say 'we ran out'."
+      },
+      {
+        "chunk_id": "F:ya_no_nos_quedan",
+        "text_es": "ya no nos quedan croissants",
+        "english": "we don't have any croissants left",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "'Ya no nos quedan...' means 'we don't have any left'."
+      },
+      {
+        "chunk_id": "F:se_nos_termino",
+        "text_es": "se nos terminó la {MILK_TYPE}",
+        "english": "we ran out of {MILK_TYPE}",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Common Mexican alternative to 'se nos acabó'."
+      },
+      {
+        "chunk_id": "F:ya_se_acabaron",
+        "text_es": "ya se acabaron los croissants",
+        "english": "the croissants are all gone",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Plural form used when multiple items (croissants) have sold out."
+      },
+      {
+        "chunk_id": "F:nos_hemos_quedado_sin",
+        "text_es": "nos hemos quedado sin {MILK_TYPE}",
+        "english": "we've run out of {MILK_TYPE}",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "'Quedarse sin' means to run out of something, very common in Spain."
+      },
+      {
+        "chunk_id": "F:no_me_quedan",
+        "text_es": "no me quedan croissants hoy",
+        "english": "I don't have any croissants left today",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual way a barista says they have none left."
+      },
+      {
+        "chunk_id": "F:no_nos_quedo",
+        "text_es": "no nos quedó {MILK_TYPE}",
+        "english": "we don't have {MILK_TYPE} left",
+        "meaning_codes": [
+          "M:OUT_OF_STOCK"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Simple past 'no nos quedó' is very common in Argentina for out-of-stock items."
+      },
+      {
+        "chunk_id": "F:le_gustaria_leche",
+        "text_es": "¿Le gustaría {MILK_TYPE}?",
+        "english": "Would you like {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite way to offer a substitute milk."
+      },
+      {
+        "chunk_id": "F:le_puedo_ofrecer_pastry",
+        "text_es": "¿Le puedo ofrecer {PASTRY_ITEM_INDEF}?",
+        "english": "Can I offer you {PASTRY_ITEM_INDEF}?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite way to suggest a different pastry."
+      },
+      {
+        "chunk_id": "F:se_lo_pongo_con_leche",
+        "text_es": "¿Se lo pongo con {MILK_TYPE}?",
+        "english": "Should I put {MILK_TYPE} in it?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite service question offering a substitute milk."
+      },
+      {
+        "chunk_id": "F:tenemos_galletas_recien_horneadas",
+        "text_es": "pero tenemos galletas recién horneadas",
+        "english": "but we have freshly baked cookies",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Suggesting a fresh alternative when the requested pastry is gone."
+      },
+      {
+        "chunk_id": "F:te_vale_con_leche",
+        "text_es": "¿Te vale con {MILK_TYPE}?",
+        "english": "Is {MILK_TYPE} okay for you?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "In Spain, '¿te vale?' means 'does that work for you?'."
+      },
+      {
+        "chunk_id": "F:te_pongo_pastry",
+        "text_es": "¿Te pongo {PASTRY_ITEM_INDEF}?",
+        "english": "Should I give you {PASTRY_ITEM_INDEF}?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual Spain phrasing to offer a substitute item."
+      },
+      {
+        "chunk_id": "F:le_sirve_deslactosada",
+        "text_es": "¿Le sirve deslactosada?",
+        "english": "Does lactose-free work for you?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "'¿Le sirve...?' means 'does ... work for you?'."
+      },
+      {
+        "chunk_id": "F:queres_que_te_lo_haga_con",
+        "text_es": "¿Querés que te lo haga con {MILK_TYPE}?",
+        "english": "Do you want me to make it with {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine 'vos' phrasing offering to make the drink with a different milk."
+      },
+      {
+        "chunk_id": "F:con_esa_opcion",
+        "text_es": "con esa opción",
+        "english": "with that option",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Handy phrase to accept the alternative the barista just suggested."
+      },
+      {
+        "chunk_id": "F:no_hay_problema",
+        "text_es": "no hay problema",
+        "english": "no problem",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Reassuring, polite phrase when accepting a substitution."
+      },
+      {
+        "chunk_id": "F:deme_la_otra_opcion",
+        "text_es": "deme la otra opción",
+        "english": "give me the other option",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite way to ask for the alternative option instead."
+      },
+      {
+        "chunk_id": "F:entonces_sin_eso",
+        "text_es": "entonces sin eso",
+        "english": "without that then",
+        "meaning_codes": [
+          "M:DECLINE_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Clear way to skip an unavailable item."
+      },
+      {
+        "chunk_id": "F:asi_esta_bien",
+        "text_es": "así está bien",
+        "english": "just like this is fine",
+        "meaning_codes": [
+          "M:DECLINE_ALTERNATIVE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite way to say your order is fine as-is without the unavailable item."
+      }
+    ],
+    "annotated_utterances": [
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_01",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Con qué tipo de leche lo prefiere?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:con_que_tipo_de_leche",
+          "F:lo_prefiere"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_02",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Leche normal, de avena o de almendras?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:leche_normal",
+          "F:de_avena_o_de_almendras"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_03",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Con qué leche se lo preparo?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:con_que_leche",
+          "F:se_lo_preparo"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_04",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Lo quiere con leche entera, deslactosada o vegetal?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:lo_quiere_con",
+          "F:entera_deslactosada_vegetal"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_05",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Con qué leche te lo pongo? ¿Normal, sin lactosa, avena?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:con_que_leche",
+          "F:te_lo_pongo",
+          "F:normal_sin_lactosa_avena"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_06",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Leche normal o alguna bebida vegetal?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:leche_normal",
+          "F:alguna_bebida_vegetal"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_07",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Con qué lechita se lo hacemos? ¿Entera o de almendras?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:con_que_lechita",
+          "F:se_lo_hacemos",
+          "F:entera_o_de_almendras"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_milk_08",
+        "beat_id": "npc_ask_milk",
+        "template_es": "¿Con leche común o preferís de almendras o avena?",
+        "meaning_codes": [
+          "M:ASK_MILK_TYPE"
+        ],
+        "chunk_ids": [
+          "F:con_leche_comun",
+          "F:o_preferis",
+          "F:de_almendras_o_avena"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_spec_milk_01",
+        "beat_id": "learner_specify_milk",
+        "template_es": "Con {MILK_TYPE}, por favor.",
+        "meaning_codes": [
+          "M:SPECIFY_MILK",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:con_leche_slot",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_spec_milk_02",
+        "beat_id": "learner_specify_milk",
+        "template_es": "Con {MILK_TYPE} está bien, gracias.",
+        "meaning_codes": [
+          "M:SPECIFY_MILK",
+          "M:THANK"
+        ],
+        "chunk_ids": [
+          "F:con_leche_slot",
+          "F:esta_bien",
+          "F:gracias"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_01",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Es para tomar aquí o para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:para_tomar_aqui",
+          "F:para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_02",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Para aquí o para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:para_aqui",
+          "F:para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_03",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Lo va a tomar aquí o se lo preparo para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:lo_va_a_tomar_aqui",
+          "F:se_lo_preparo_para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_04",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Aquí o para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:aqui_o_para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_05",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Para tomar aquí o para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:para_tomar_aqui",
+          "F:para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_06",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Te lo pongo para llevar o lo tomas aquí?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:te_lo_pongo_para_llevar",
+          "F:lo_tomas_aqui"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_07",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Para consumir acá o para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:para_consumir_aca",
+          "F:para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_ask_dining_08",
+        "beat_id": "npc_ask_dining_mode",
+        "template_es": "¿Lo tomás acá o te lo doy para llevar?",
+        "meaning_codes": [
+          "M:ASK_DINING_MODE"
+        ],
+        "chunk_ids": [
+          "F:lo_tomas_aca",
+          "F:te_lo_doy_para_llevar"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_choose_dining_01",
+        "beat_id": "learner_choose_dining_mode",
+        "template_es": "Para llevar, por favor.",
+        "meaning_codes": [
+          "M:CHOOSE_TAKEAWAY",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:para_llevar",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_choose_dining_02",
+        "beat_id": "learner_choose_dining_mode",
+        "template_es": "Para tomar aquí, por favor.",
+        "meaning_codes": [
+          "M:CHOOSE_DINE_IN",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:para_tomar_aqui",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_01",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Desea agregar algo más, como un croissant o una galleta?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:desea_agregar",
+          "F:algo_mas",
+          "F:como_un_croissant_o_galleta"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_02",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Algo más que le pueda ofrecer?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:algo_mas",
+          "F:que_le_pueda_ofrecer"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_03",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Se le antoja algún pan dulce o sería todo?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:se_le_antoja",
+          "F:algun_pan_dulce",
+          "F:o_seria_todo"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_04",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Algo más? ¿Un panquecito o una galleta?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:algo_mas",
+          "F:un_panquecito_o_galleta"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_05",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Quieres algo de comer? Tenemos croissants recién hechos.",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:quieres_algo_de_comer",
+          "F:recien_hechos"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_06",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Alguna cosita más o ya estaría?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:alguna_cosita_mas",
+          "F:o_ya_estaria"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_07",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Le provoca algún pastelito o algo de panadería?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:le_provoca",
+          "F:algun_pastelito_panaderia"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_offer_more_08",
+        "beat_id": "npc_offer_pastry_or_more",
+        "template_es": "¿Querés acompañarlo con una medialuna o algo dulce?",
+        "meaning_codes": [
+          "M:OFFER_MORE"
+        ],
+        "chunk_ids": [
+          "F:queres_acompanarlo_con",
+          "F:o_algo_dulce"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_order_pastry_01",
+        "beat_id": "learner_order_pastry",
+        "template_es": "Sí, quiero {PASTRY_ITEM_INDEF} también, por favor.",
+        "meaning_codes": [
+          "M:REQ_ITEM",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:quiero_pastry",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_order_pastry_02",
+        "beat_id": "learner_order_pastry",
+        "template_es": "También deme {PASTRY_ITEM_INDEF}, por favor.",
+        "meaning_codes": [
+          "M:REQ_ITEM",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:tambien_deme_pastry",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_decline_more_01",
+        "beat_id": "learner_decline_more",
+        "template_es": "No, gracias, eso es todo.",
+        "meaning_codes": [
+          "M:DECLINE_MORE",
+          "M:THANK"
+        ],
+        "chunk_ids": [
+          "F:no_gracias",
+          "F:eso_es_todo"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_decline_more_02",
+        "beat_id": "learner_decline_more",
+        "template_es": "Nada más, gracias.",
+        "meaning_codes": [
+          "M:DECLINE_MORE",
+          "M:THANK"
+        ],
+        "chunk_ids": [
+          "F:nada_mas",
+          "F:gracias"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_01",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Disculpe, se nos acabó la {MILK_TYPE}. ¿Le gustaría {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:disculpe",
+          "F:se_nos_acabo",
+          "F:le_gustaria_leche"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_02",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Lo siento, ya no nos quedan croissants. ¿Le puedo ofrecer {PASTRY_ITEM_INDEF}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:lo_siento",
+          "F:ya_no_nos_quedan",
+          "F:le_puedo_ofrecer_pastry"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_03",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Híjole, se nos terminó la {MILK_TYPE}. ¿Se lo pongo con {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:hijole",
+          "F:se_nos_termino",
+          "F:se_lo_pongo_con_leche"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_04",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Perdón, ya se acabaron los croissants, pero tenemos galletas recién horneadas.",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:perdon",
+          "F:ya_se_acabaron",
+          "F:tenemos_galletas_recien_horneadas"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_05",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Perdona, nos hemos quedado sin {MILK_TYPE}. ¿Te vale con {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:perdona",
+          "F:nos_hemos_quedado_sin",
+          "F:te_vale_con_leche"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_06",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Lo siento, no me quedan croissants hoy. ¿Te pongo {PASTRY_ITEM_INDEF}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:lo_siento",
+          "F:no_me_quedan",
+          "F:te_pongo_pastry"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_07",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Qué pena con usted, se nos acabó la {MILK_TYPE}. ¿Le sirve deslactosada?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:que_pena_con_usted",
+          "F:se_nos_acabo",
+          "F:le_sirve_deslactosada"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_out_of_stock_08",
+        "beat_id": "npc_out_of_stock",
+        "template_es": "Disculpá, no nos quedó {MILK_TYPE}. ¿Querés que te lo haga con {MILK_TYPE}?",
+        "meaning_codes": [
+          "M:APOLOGIZE",
+          "M:OUT_OF_STOCK",
+          "M:SUGGEST_ALTERNATIVE"
+        ],
+        "chunk_ids": [
+          "F:disculpa_arg",
+          "F:no_nos_quedo",
+          "F:queres_que_te_lo_haga_con"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_accept_alt_01",
+        "beat_id": "learner_accept_alternative",
+        "template_es": "Sí, está bien, con esa opción por favor.",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:esta_bien",
+          "F:con_esa_opcion",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_accept_alt_02",
+        "beat_id": "learner_accept_alternative",
+        "template_es": "No hay problema, deme la otra opción, por favor.",
+        "meaning_codes": [
+          "M:ACCEPT_ALTERNATIVE",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:no_hay_problema",
+          "F:deme_la_otra_opcion",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_decline_alt_01",
+        "beat_id": "learner_decline_alternative",
+        "template_es": "No, gracias, entonces sin eso.",
+        "meaning_codes": [
+          "M:DECLINE_ALTERNATIVE",
+          "M:THANK"
+        ],
+        "chunk_ids": [
+          "F:no_gracias",
+          "F:entonces_sin_eso"
+        ]
+      },
+      {
+        "utt_id": "int_2_followups_and_complication_decline_alt_02",
+        "beat_id": "learner_decline_alternative",
+        "template_es": "Está bien, así está bien, gracias.",
+        "meaning_codes": [
+          "M:DECLINE_ALTERNATIVE",
+          "M:THANK"
+        ],
+        "chunk_ids": [
+          "F:esta_bien",
+          "F:asi_esta_bien",
+          "F:gracias"
+        ]
+      }
+    ]
+  },
+  {
+    "interaction_id": "int_3_payment_and_closing",
+    "atomic_slots": [
+      {
+        "slot_id": "PRICE_AMOUNT",
+        "description": "Total monetary amount stated by the barista",
+        "values": [
+          {
+            "es": "cuatro con cincuenta",
+            "en": "four fifty",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "ochenta pesos",
+            "en": "eighty pesos",
+            "dialect": "mexico"
+          },
+          {
+            "es": "tres con ochenta",
+            "en": "three eighty",
+            "dialect": "spain"
+          },
+          {
+            "es": "doce mil pesos",
+            "en": "twelve thousand pesos",
+            "dialect": "colombia"
+          },
+          {
+            "es": "cuatro mil quinientos pesos",
+            "en": "four thousand five hundred pesos",
+            "dialect": "argentina"
+          },
+          {
+            "es": "cuatro cincuenta",
+            "en": "four fifty",
+            "dialect": "neutral_latam"
+          },
+          {
+            "es": "noventa y cinco pesos",
+            "en": "ninety-five pesos",
+            "dialect": "mexico"
+          },
+          {
+            "es": "cuatro euros con veinte",
+            "en": "four euros twenty",
+            "dialect": "spain"
+          }
+        ]
+      },
+      {
+        "slot_id": "PAYMENT_METHOD",
+        "description": "Prepositional phrase indicating how the customer will pay",
+        "values": [
+          {
+            "es": "con tarjeta",
+            "en": "by card",
+            "dialect": "pan_hispanic"
+          },
+          {
+            "es": "en efectivo",
+            "en": "in cash",
+            "dialect": "pan_hispanic"
+          }
+        ]
+      }
+    ],
+    "meaning_codes": [
+      {
+        "code": "M:ASK_PRICE",
+        "description": "Ask how much the order or total costs",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask how much it costs or what the total price is?"
+      },
+      {
+        "code": "M:POLITE_PLEASE",
+        "description": "Include a polite 'please' marker",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker include a polite 'please' expression?"
+      },
+      {
+        "code": "M:STATE_PRICE",
+        "description": "State the total price to pay",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker state a price or total amount?"
+      },
+      {
+        "code": "M:ASK_PAYMENT_METHOD",
+        "description": "Ask how the customer would like to pay",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker ask how the other person would like to pay (e.g., card or cash)?"
+      },
+      {
+        "code": "M:PAY_CARD",
+        "description": "Choose to pay by card",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate paying by card?"
+      },
+      {
+        "code": "M:PAY_CASH",
+        "description": "Choose to pay in cash",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate paying in cash?"
+      },
+      {
+        "code": "M:CONFIRM_DONE",
+        "description": "Confirm that payment or preparation is complete",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker confirm that things are all set, ready, or complete?"
+      },
+      {
+        "code": "M:HAND_OVER_ORDER",
+        "description": "Hand over the order, drink, or receipt",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker indicate handing over the order, item, or receipt?"
+      },
+      {
+        "code": "M:WISH_WELL",
+        "description": "Wish the other person a good day or well-being",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker wish the other person a good day, good luck, or well-being?"
+      },
+      {
+        "code": "M:ENJOY_ITEM",
+        "description": "Tell the customer to enjoy their order",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker tell the other person to enjoy their item or drink?"
+      },
+      {
+        "code": "M:THANK",
+        "description": "Express gratitude or thank the other person",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker thank the other person?"
+      },
+      {
+        "code": "M:FAREWELL",
+        "description": "Say goodbye or a parting phrase",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker say goodbye or a parting phrase?"
+      },
+      {
+        "code": "M:YOU_ARE_WELCOME",
+        "description": "Respond politely to someone's thanks",
+        "cross_scene": true,
+        "grading_prompt": "Did the speaker respond politely to thanks (e.g., you're welcome, my pleasure)?"
+      }
+    ],
+    "form_chunks": [
+      {
+        "chunk_id": "F:cuanto_es",
+        "text_es": "¿Cuánto es?",
+        "english": "How much is it?",
+        "meaning_codes": [
+          "M:ASK_PRICE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "The simplest, most natural way to ask for the total anywhere in the Spanish-speaking world."
+      },
+      {
+        "chunk_id": "F:cuanto_seria",
+        "text_es": "¿Cuánto sería?",
+        "english": "How much would it be?",
+        "meaning_codes": [
+          "M:ASK_PRICE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Uses the conditional 'sería' to sound extra polite when asking for the bill."
+      },
+      {
+        "chunk_id": "F:en_total",
+        "text_es": "en total",
+        "english": "in total",
+        "meaning_codes": [
+          "M:ASK_PRICE",
+          "M:STATE_PRICE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Useful add-on when asking for or stating the combined price of multiple items."
+      },
+      {
+        "chunk_id": "F:por_favor",
+        "text_es": "por favor",
+        "english": "please",
+        "meaning_codes": [
+          "M:POLITE_PLEASE"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Essential politeness marker used at the end of requests and prices."
+      },
+      {
+        "chunk_id": "F:con_tarjeta",
+        "text_es": "con tarjeta",
+        "english": "by card",
+        "meaning_codes": [
+          "M:PAY_CARD"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard phrase for paying with a debit or credit card."
+      },
+      {
+        "chunk_id": "F:en_efectivo",
+        "text_es": "en efectivo",
+        "english": "in cash",
+        "meaning_codes": [
+          "M:PAY_CASH"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Standard phrase for paying with physical cash."
+      },
+      {
+        "chunk_id": "F:muchas_gracias",
+        "text_es": "muchas gracias",
+        "english": "thank you very much",
+        "meaning_codes": [
+          "M:THANK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Warm, everyday way to thank someone."
+      },
+      {
+        "chunk_id": "F:gracias",
+        "text_es": "gracias",
+        "english": "thanks",
+        "meaning_codes": [
+          "M:THANK"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Short, universal way to say thank you."
+      },
+      {
+        "chunk_id": "F:hasta_luego",
+        "text_es": "hasta luego",
+        "english": "see you later",
+        "meaning_codes": [
+          "M:FAREWELL"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite, all-purpose goodbye even if you don't plan to return later that day."
+      },
+      {
+        "chunk_id": "F:que_tenga_buen_dia",
+        "text_es": "que tenga buen día",
+        "english": "have a good day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "prod_and_comp",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite formal (usted) way to wish a service worker a good day."
+      },
+      {
+        "chunk_id": "F:son_precio",
+        "text_es": "Son {PRICE_AMOUNT}",
+        "english": "That's {PRICE_AMOUNT}",
+        "meaning_codes": [
+          "M:STATE_PRICE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Spanish uses plural 'son' ('they are') when stating prices greater than one."
+      },
+      {
+        "chunk_id": "F:serian_precio",
+        "text_es": "Serían {PRICE_AMOUNT}",
+        "english": "That would be {PRICE_AMOUNT}",
+        "meaning_codes": [
+          "M:STATE_PRICE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Polite conditional phrasing commonly used by cashiers in Mexico."
+      },
+      {
+        "chunk_id": "F:paga_con_tarjeta_o_efectivo",
+        "text_es": "¿Paga con tarjeta o en efectivo?",
+        "english": "Are you paying by card or cash?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite formal question asking for your payment method."
+      },
+      {
+        "chunk_id": "F:va_a_pagar_tarjeta_o_efectivo",
+        "text_es": "¿Va a pagar con tarjeta o efectivo?",
+        "english": "Are you going to pay by card or cash?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Very common cashier phrasing using 'va a pagar' ('are you going to pay')."
+      },
+      {
+        "chunk_id": "F:con_tarjeta_o_efectivo",
+        "text_es": "¿Con tarjeta o en efectivo?",
+        "english": "By card or cash?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Short, direct way to ask for your payment method without repeating the verb."
+      },
+      {
+        "chunk_id": "F:con_que_medio_de_pago",
+        "text_es": "¿Con qué medio de pago desea cancelar?",
+        "english": "Which payment method would you like to use?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "In Colombia and parts of South America, 'cancelar' means 'to pay' a bill."
+      },
+      {
+        "chunk_id": "F:pagas_con_tarjeta_o_efectivo",
+        "text_es": "¿Pagás con tarjeta o efectivo?",
+        "english": "Are you paying by card or cash?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Uses the Argentine 'vos' verb form 'pagás' with stress on the final syllable."
+      },
+      {
+        "chunk_id": "F:tarjeta_o_efectivo",
+        "text_es": "¿Tarjeta o efectivo?",
+        "english": "Card or cash?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Fast, clipped version used during busy café hours."
+      },
+      {
+        "chunk_id": "F:como_le_gustaria_pagar",
+        "text_es": "¿Cómo le gustaría pagar?",
+        "english": "How would you like to pay?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Open-ended polite question leaving the payment choice up to you."
+      },
+      {
+        "chunk_id": "F:como_prefiere_pagar",
+        "text_es": "¿Cómo prefiere pagar?",
+        "english": "How do you prefer to pay?",
+        "meaning_codes": [
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Polite formal question asking for your preferred payment method."
+      },
+      {
+        "chunk_id": "F:perfecto",
+        "text_es": "perfecto",
+        "english": "perfect",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Commonly used to acknowledge payment or confirm an order."
+      },
+      {
+        "chunk_id": "F:listo",
+        "text_es": "listo",
+        "english": "all set",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Widely used across Latin America to mean 'ready' or 'all done'."
+      },
+      {
+        "chunk_id": "F:genial",
+        "text_es": "genial",
+        "english": "great",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Casual, upbeat confirmation word very common in Spain."
+      },
+      {
+        "chunk_id": "F:barbaro",
+        "text_es": "bárbaro",
+        "english": "awesome",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "In Argentina, 'bárbaro' is a friendly way to say 'great' or 'awesome'."
+      },
+      {
+        "chunk_id": "F:ya_quedo",
+        "text_es": "ya quedó",
+        "english": "all done",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Idiomatic Mexican expression meaning a task or payment is completely finished."
+      },
+      {
+        "chunk_id": "F:ya_estaria",
+        "text_es": "ya estaría",
+        "english": "that's all set",
+        "meaning_codes": [
+          "M:CONFIRM_DONE"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Colloquial expression in Spain meaning 'that should do it' or 'all set'."
+      },
+      {
+        "chunk_id": "F:aqui_tiene",
+        "text_es": "aquí tiene",
+        "english": "here you go",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Polite formal phrase used when handing something to a customer."
+      },
+      {
+        "chunk_id": "F:aqui_esta",
+        "text_es": "aquí está",
+        "english": "here is",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Literally 'here it is', used when presenting your order or receipt."
+      },
+      {
+        "chunk_id": "F:aqui_tienes",
+        "text_es": "aquí tienes",
+        "english": "here you go",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Informal (tú) version of 'aquí tiene', standard in Spain."
+      },
+      {
+        "chunk_id": "F:aca_tenes",
+        "text_es": "acá tenés",
+        "english": "here you go",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Argentine equivalent of 'aquí tienes', using 'acá' and the 'vos' form 'tenés'."
+      },
+      {
+        "chunk_id": "F:su_recibo_y_su_pedido",
+        "text_es": "su recibo y su pedido",
+        "english": "your receipt and your order",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "'Recibo' is the standard word for receipt and 'pedido' means order."
+      },
+      {
+        "chunk_id": "F:su_ticket_y_su_orden",
+        "text_es": "su ticket y su orden",
+        "english": "your receipt and your order",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "In Mexico, 'ticket' is commonly used for receipt and 'orden' for order."
+      },
+      {
+        "chunk_id": "F:tu_cafe_y_la_copia",
+        "text_es": "tu café y la copia",
+        "english": "your coffee and your receipt",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "'La copia' refers to the customer's copy of the card receipt."
+      },
+      {
+        "chunk_id": "F:su_factura_y_su_pedido",
+        "text_es": "su factura y su pedido",
+        "english": "your receipt and your order",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "In Colombia, 'factura' is everyday language for a store receipt."
+      },
+      {
+        "chunk_id": "F:tu_ticket_y_tu_pedido",
+        "text_es": "tu ticket y tu pedido",
+        "english": "your receipt and your order",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Combines 'ticket' (receipt) with 'pedido' (order)."
+      },
+      {
+        "chunk_id": "F:su_cafe",
+        "text_es": "su café",
+        "english": "your coffee",
+        "meaning_codes": [
+          "M:HAND_OVER_ORDER"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Polite formal reference to the customer's coffee."
+      },
+      {
+        "chunk_id": "F:que_tenga_un_excelente_dia",
+        "text_es": "que tenga un excelente día",
+        "english": "have a great day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Warm, formal customer-service farewell."
+      },
+      {
+        "chunk_id": "F:que_le_vaya_muy_bien",
+        "text_es": "que le vaya muy bien",
+        "english": "have a great day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Literally 'may it go very well for you', a very warm Mexican parting wish."
+      },
+      {
+        "chunk_id": "F:que_pases_un_buen_dia",
+        "text_es": "que pases un buen día",
+        "english": "have a good day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Informal (tú) way to wish someone a good day in Spain."
+      },
+      {
+        "chunk_id": "F:que_este_muy_bien",
+        "text_es": "que esté muy bien",
+        "english": "take care",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Polite, friendly parting wish common in Colombia."
+      },
+      {
+        "chunk_id": "F:que_tengas_un_lindo_dia",
+        "text_es": "que tengas un lindo día",
+        "english": "have a lovely day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Warm casual farewell; 'lindo' ('lovely/nice') is very common in Argentina."
+      },
+      {
+        "chunk_id": "F:buen_dia",
+        "text_es": "buen día",
+        "english": "good day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Short, brisk way to wish someone a good day."
+      },
+      {
+        "chunk_id": "F:disfrutelo",
+        "text_es": "disfrútelo",
+        "english": "enjoy it",
+        "meaning_codes": [
+          "M:ENJOY_ITEM"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Formal command 'enjoy' with 'lo' ('it') attached to the end."
+      },
+      {
+        "chunk_id": "F:con_mucho_gusto",
+        "text_es": "con mucho gusto",
+        "english": "you're very welcome",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Literally 'with much pleasure', a warm Latin American response to 'gracias'."
+      },
+      {
+        "chunk_id": "F:para_servirle",
+        "text_es": "para servirle",
+        "english": "happy to help",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Literally 'at your service', a classic polite response in Mexico."
+      },
+      {
+        "chunk_id": "F:a_ti",
+        "text_es": "a ti",
+        "english": "thank you",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Short for 'gracias a ti' ('thank *you*'), very common in Spain."
+      },
+      {
+        "chunk_id": "F:con_todo_gusto",
+        "text_es": "con todo gusto",
+        "english": "with pleasure",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Warm Colombian variation of 'con mucho gusto'."
+      },
+      {
+        "chunk_id": "F:de_nada",
+        "text_es": "de nada",
+        "english": "you're welcome",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "The most universal way to say 'you're welcome' in Spanish."
+      },
+      {
+        "chunk_id": "F:no_hay_de_que",
+        "text_es": "no hay de qué",
+        "english": "don't mention it",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Friendly, casual way to say 'don't mention it'."
+      },
+      {
+        "chunk_id": "F:gracias_a_usted",
+        "text_es": "gracias a usted",
+        "english": "thank you",
+        "meaning_codes": [
+          "M:THANK"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Polite formal way to return a customer's thanks."
+      },
+      {
+        "chunk_id": "F:hasta_pronto",
+        "text_es": "hasta pronto",
+        "english": "see you soon",
+        "meaning_codes": [
+          "M:FAREWELL"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Friendly parting phrase inviting you back soon."
+      },
+      {
+        "chunk_id": "F:que_le_vaya_bien",
+        "text_es": "que le vaya bien",
+        "english": "have a good one",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "mexico",
+        "explainer_note": "Warm formal wish meaning 'hope everything goes well for you'."
+      },
+      {
+        "chunk_id": "F:vuelva_pronto",
+        "text_es": "vuelva pronto",
+        "english": "come back soon",
+        "meaning_codes": [
+          "M:FAREWELL"
+        ],
+        "track": "comp_only",
+        "dialect": "colombia",
+        "explainer_note": "Polite customer-service goodbye inviting you to return."
+      },
+      {
+        "chunk_id": "F:nos_vemos",
+        "text_es": "nos vemos",
+        "english": "see you",
+        "meaning_codes": [
+          "M:FAREWELL"
+        ],
+        "track": "comp_only",
+        "dialect": "pan_hispanic",
+        "explainer_note": "Casual, everyday goodbye meaning 'see you around'."
+      },
+      {
+        "chunk_id": "F:suerte",
+        "text_es": "suerte",
+        "english": "take care",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "argentina",
+        "explainer_note": "Literally 'luck', used casually in Argentina when parting ways."
+      },
+      {
+        "chunk_id": "F:chao",
+        "text_es": "chao",
+        "english": "bye",
+        "meaning_codes": [
+          "M:FAREWELL"
+        ],
+        "track": "comp_only",
+        "dialect": "neutral_latam",
+        "explainer_note": "Quick, friendly 'bye' widely used across Latin America."
+      },
+      {
+        "chunk_id": "F:que_tenga_un_buen_dia",
+        "text_es": "que tenga un buen día",
+        "english": "have a good day",
+        "meaning_codes": [
+          "M:WISH_WELL"
+        ],
+        "track": "comp_only",
+        "dialect": "spain",
+        "explainer_note": "Formal variation of 'que tenga buen día' with the article 'un'."
+      }
+    ],
+    "annotated_utterances": [
+      {
+        "utt_id": "int_3_payment_and_closing_ask_price_01",
+        "beat_id": "learner_ask_price",
+        "template_es": "¿Cuánto es, por favor?",
+        "meaning_codes": [
+          "M:ASK_PRICE",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:cuanto_es",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_ask_price_02",
+        "beat_id": "learner_ask_price",
+        "template_es": "¿Cuánto sería en total?",
+        "meaning_codes": [
+          "M:ASK_PRICE"
+        ],
+        "chunk_ids": [
+          "F:cuanto_seria",
+          "F:en_total"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_01",
+        "beat_id": "npc_state_total",
+        "template_es": "Son {PRICE_AMOUNT}, por favor. ¿Paga con tarjeta o en efectivo?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:POLITE_PLEASE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:son_precio",
+          "F:por_favor",
+          "F:paga_con_tarjeta_o_efectivo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_02",
+        "beat_id": "npc_state_total",
+        "template_es": "Serían {PRICE_AMOUNT}, por favor. ¿Va a pagar con tarjeta o efectivo?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:POLITE_PLEASE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:serian_precio",
+          "F:por_favor",
+          "F:va_a_pagar_tarjeta_o_efectivo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_03",
+        "beat_id": "npc_state_total",
+        "template_es": "Son {PRICE_AMOUNT}. ¿Con tarjeta o en efectivo?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:son_precio",
+          "F:con_tarjeta_o_efectivo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_04",
+        "beat_id": "npc_state_total",
+        "template_es": "Son {PRICE_AMOUNT}, por favor. ¿Con qué medio de pago desea cancelar?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:POLITE_PLEASE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:son_precio",
+          "F:por_favor",
+          "F:con_que_medio_de_pago"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_05",
+        "beat_id": "npc_state_total",
+        "template_es": "Son {PRICE_AMOUNT}. ¿Pagás con tarjeta o efectivo?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:son_precio",
+          "F:pagas_con_tarjeta_o_efectivo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_06",
+        "beat_id": "npc_state_total",
+        "template_es": "{PRICE_AMOUNT} en total. ¿Tarjeta o efectivo?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:en_total",
+          "F:tarjeta_o_efectivo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_07",
+        "beat_id": "npc_state_total",
+        "template_es": "Son {PRICE_AMOUNT}. ¿Cómo le gustaría pagar?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:son_precio",
+          "F:como_le_gustaria_pagar"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_state_total_08",
+        "beat_id": "npc_state_total",
+        "template_es": "En total son {PRICE_AMOUNT}. ¿Cómo prefiere pagar?",
+        "meaning_codes": [
+          "M:STATE_PRICE",
+          "M:ASK_PAYMENT_METHOD"
+        ],
+        "chunk_ids": [
+          "F:en_total",
+          "F:son_precio",
+          "F:como_prefiere_pagar"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_choose_payment_01",
+        "beat_id": "learner_choose_payment",
+        "template_es": "{PAYMENT_METHOD}, por favor.",
+        "meaning_codes": [
+          "M:PAY_CARD",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:con_tarjeta",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_choose_payment_02",
+        "beat_id": "learner_choose_payment",
+        "template_es": "{PAYMENT_METHOD}, por favor.",
+        "meaning_codes": [
+          "M:PAY_CASH",
+          "M:POLITE_PLEASE"
+        ],
+        "chunk_ids": [
+          "F:en_efectivo",
+          "F:por_favor"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_01",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Perfecto, aquí tiene su recibo y su pedido. ¡Que tenga un excelente día!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:perfecto",
+          "F:aqui_tiene",
+          "F:su_recibo_y_su_pedido",
+          "F:que_tenga_un_excelente_dia"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_02",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Listo, aquí está su ticket y su orden. ¡Que le vaya muy bien!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:listo",
+          "F:aqui_esta",
+          "F:su_ticket_y_su_orden",
+          "F:que_le_vaya_muy_bien"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_03",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Genial, aquí tienes tu café y la copia. ¡Que pases un buen día!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:genial",
+          "F:aqui_tienes",
+          "F:tu_cafe_y_la_copia",
+          "F:que_pases_un_buen_dia"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_04",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Listo, aquí tiene su factura y su pedido. ¡Que esté muy bien!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:listo",
+          "F:aqui_tiene",
+          "F:su_factura_y_su_pedido",
+          "F:que_este_muy_bien"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_05",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Bárbaro, acá tenés tu ticket y tu pedido. ¡Que tengas un lindo día!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:barbaro",
+          "F:aca_tenes",
+          "F:tu_ticket_y_tu_pedido",
+          "F:que_tengas_un_lindo_dia"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_06",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Listo, aquí tiene. ¡Buen día!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:listo",
+          "F:aqui_tiene",
+          "F:buen_dia"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_07",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Ya quedó, aquí está su café. ¡Disfrútelo!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:ENJOY_ITEM"
+        ],
+        "chunk_ids": [
+          "F:ya_quedo",
+          "F:aqui_esta",
+          "F:su_cafe",
+          "F:disfrutelo"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_confirm_handover_08",
+        "beat_id": "npc_confirm_payment_and_handover",
+        "template_es": "Perfecto, ya estaría. Aquí tienes, ¡hasta luego!",
+        "meaning_codes": [
+          "M:CONFIRM_DONE",
+          "M:HAND_OVER_ORDER",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:perfecto",
+          "F:ya_estaria",
+          "F:aqui_tienes",
+          "F:hasta_luego"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_thank_farewell_01",
+        "beat_id": "learner_thank_and_farewell",
+        "template_es": "Muchas gracias. ¡Hasta luego!",
+        "meaning_codes": [
+          "M:THANK",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:muchas_gracias",
+          "F:hasta_luego"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_thank_farewell_02",
+        "beat_id": "learner_thank_and_farewell",
+        "template_es": "Gracias, ¡que tenga buen día!",
+        "meaning_codes": [
+          "M:THANK",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:gracias",
+          "F:que_tenga_buen_dia"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_01",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡Con mucho gusto! ¡Hasta pronto!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:con_mucho_gusto",
+          "F:hasta_pronto"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_02",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡Para servirle! ¡Que le vaya bien!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:para_servirle",
+          "F:que_le_vaya_bien"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_03",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡A ti! ¡Hasta luego!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:a_ti",
+          "F:hasta_luego"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_04",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡Con todo gusto! ¡Vuelva pronto!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:con_todo_gusto",
+          "F:vuelva_pronto"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_05",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡De nada! ¡Nos vemos, suerte!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:de_nada",
+          "F:nos_vemos",
+          "F:suerte"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_06",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡De nada! ¡Chao!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:de_nada",
+          "F:chao"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_07",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡No hay de qué! ¡Nos vemos!",
+        "meaning_codes": [
+          "M:YOU_ARE_WELCOME",
+          "M:FAREWELL"
+        ],
+        "chunk_ids": [
+          "F:no_hay_de_que",
+          "F:nos_vemos"
+        ]
+      },
+      {
+        "utt_id": "int_3_payment_and_closing_final_farewell_08",
+        "beat_id": "npc_final_farewell",
+        "template_es": "¡Gracias a usted! ¡Que tenga un buen día!",
+        "meaning_codes": [
+          "M:THANK",
+          "M:WISH_WELL"
+        ],
+        "chunk_ids": [
+          "F:gracias_a_usted",
+          "F:que_tenga_un_buen_dia"
+        ]
+      }
+    ]
+  }
+]
