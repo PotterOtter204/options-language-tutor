@@ -523,7 +523,7 @@ export class LocalStore {
       scene: "cafe",
       asr_margin: 6.0,
       asr_lang_lock: true,
-      asr_engine: "qwen",
+      asr_engine: "cohere",
       debug_info: false,
       // Keep a replay log of each practice session on this device (SessionLog.js)
       session_replay: true,

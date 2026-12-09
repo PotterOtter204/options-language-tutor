@@ -527,3 +527,12 @@ test("steering: the bound never falls below a form's score", async () => {
   // the free transcript's own bound is its score
   assert.ok(Math.abs(bound(free) - (await m.scoreIds(null, st, free)).lp) < 1e-6);
 });
+
+test("hub: a live partial does not wait for a model that is still arriving", async () => {
+  const hub = new ASRHub();
+  const t0 = Date.now();
+  const r = await hub.transcribePartial(second, { lang: "es", expected: ["Hola."] });
+  assert.deepEqual(r, { text: "", free_text: "", steered: false, ms: 0 });
+  assert.ok(Date.now() - t0 < 100);
+  assert.equal(hub.status().status, "unloaded"); // and does not start loading it either
+});

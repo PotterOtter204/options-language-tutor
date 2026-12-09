@@ -94,7 +94,7 @@ test("review log: accuracy, passes, today", async () => {
 test("settings: defaults, patches, a stored null, and reset", async () => {
   const s = await LocalStore.open(null, clock());
   const d = s.getSettings();
-  assert.equal(d.asr_engine, "qwen");
+  assert.equal(d.asr_engine, "cohere");
   assert.equal(d.budget_p, 4.0);
   assert.deepEqual(d.node_explainer, {});
   const after = s.updateSettings({ quiet: true, budget_p: 6.5, last_mission_id: "m1", scene: null, extra: [1, { a: "ñ" }] });

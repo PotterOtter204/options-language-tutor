@@ -212,7 +212,13 @@ export class CohereModel {
     const { data, frames } = logMel(audio);
     const mel = performance.now() - t0;
     const enc = await this.encoder.run({ features: new ort.Tensor("float32", data, [1, frames, N_MELS]) }, ["cross_k", "cross_v"]);
-    if (this.ep === "webgpu") await (await ort.env.webgpu.device).queue.onSubmittedWorkDone();
+    try {
+      if (this.ep === "webgpu") await (await ort.env.webgpu.device).queue.onSubmittedWorkDone();
+    } catch (e) {
+      enc.cross_k?.dispose?.();
+      enc.cross_v?.dispose?.();
+      throw e;
+    }
     return { crossK: enc.cross_k, crossV: enc.cross_v, mel, encoder: performance.now() - t0 - mel,
       dispose() { this.crossK.dispose?.(); this.crossV.dispose?.(); } };
   }

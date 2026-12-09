@@ -539,7 +539,7 @@ export class LocalAPI {
 
   knownEngines() {
     const keys = Py.array(this.hub.status().available).map((a) => Py.dict(a)?.key).filter(isStr);
-    return keys.length === 0 ? ["qwen", "lfm"] : keys;
+    return keys.length === 0 ? ["cohere"] : keys;
   }
 
   /** The recording: 16 kHz mono samples, as the recorder took them. */

@@ -216,7 +216,7 @@ input::placeholder { color: var(--faint); opacity: 1; }
 }
 
 /* ───────── transitions (Presence) ─────────
-   Each pair is a SwiftUI transition; --presence-ms is the animation's duration. */
+   Each pair is a view transition (appear, disappear); --presence-ms is the animation's duration. */
 
 .fade-in { animation: papel-fade-in var(--presence-ms, 250ms) ease-out both; }
 .fade-out { animation: papel-fade-in var(--presence-ms, 250ms) ease-out reverse both; }
