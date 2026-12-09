@@ -7,7 +7,7 @@ import { SRSCard, SRSCardKey } from "../js/local/SRS.js";
 import { ChunkStat } from "../js/local/Pacing.js";
 import { ClipStore } from "../js/local/Clips.js";
 import { memoryFiles } from "../js/local/Files.js";
-import { decodeWav } from "../js/wav.js";
+import { decodeWav, encodeWav } from "../js/wav.js";
 import { Py } from "../js/local/LocalSupport.js";
 
 function clock(start = 1700000000) {
@@ -200,7 +200,11 @@ test("a named store is saved shortly after a change and loads again", async () =
     assert.equal(idb.dbs.get("habla-test").get("snapshot"), undefined, "not saved at once");
     await new Promise((r) => setTimeout(r, 400));
     assert.ok(idb.dbs.get("habla-test").get("snapshot"), "saved after the debounce");
-    const again = await LocalStore.open("habla-test", t);
+    // A second open in the same page shares the tables; a reload (a fresh module) reads the save
+    assert.equal((await LocalStore.open("habla-test", t)).tables, s.tables);
+    const { LocalStore: Reloaded } = await import("../js/local/Store.js?reload");
+    const again = await Reloaded.open("habla-test", t);
+    assert.notEqual(again.tables, s.tables);
     assert.equal(again.getCard("F:a", "p").reps, 1);
     assert.deepEqual(again.recentIntroduced(2), ["F:b", "F:a"]);
     assert.equal(again.getSettings().pace, "fast");
@@ -213,6 +217,57 @@ test("a named store is saved shortly after a change and loads again", async () =
   } finally {
     delete globalThis.indexedDB;
   }
+});
+
+test("two stores opened on one name never save over each other; a save starts at once", async () => {
+  const idb = fakeIndexedDB();
+  globalThis.indexedDB = idb;
+  try {
+    const t = clock(5);
+    const a = await LocalStore.open("habla-two", t);
+    const b = await LocalStore.open("habla-two", t);
+    a.applyReview(["F:a"], "p", 3);
+    b.updateSettings({ pace: "fast" });
+    b.markIntroduced(["F:x"]);
+    assert.equal(b.getCard("F:a", "p").reps, 1);
+    assert.equal(a.getSettings().pace, "fast");
+    a.persist();
+    const saved = idb.dbs.get("habla-two").get("snapshot");
+    assert.ok(saved, "handed to IndexedDB during the call");
+    assert.equal(saved.fsrs_cards.length, 1);
+    assert.equal(saved.settings.length, 1);
+    assert.equal(saved.introduced.length, 1);
+    await b.persist();
+    const { LocalStore: Reloaded } = await import("../js/local/Store.js?two");
+    const again = await Reloaded.open("habla-two", t);
+    assert.equal(again.getCard("F:a", "p").reps, 1);
+    assert.equal(again.getSettings().pace, "fast");
+    assert.deepEqual([...again.getIntroduced()], ["F:x"]);
+  } finally {
+    delete globalThis.indexedDB;
+  }
+});
+
+test("a long review log reloads with its AUTOINCREMENT counter", async () => {
+  const idb = fakeIndexedDB();
+  globalThis.indexedDB = idb;
+  try {
+    const s = await LocalStore.open("habla-long", clock(5));
+    for (let i = 0; i < 200000; i++) s.logAttempt("cafe", "i", "prod", "green");
+    s.tables.review_log.splice(-10, 10);
+    await s.persist();
+    const { LocalStore: Reloaded } = await import("../js/local/Store.js?long");
+    const again = await Reloaded.open("habla-long", clock(5));
+    again.logAttempt("cafe", "j", "prod", "green");
+    assert.equal(again.tables.review_log.at(-1).id, 200001, "ids are never reused");
+  } finally {
+    delete globalThis.indexedDB;
+  }
+});
+
+test("WAV samples are scaled by 32767 and truncated", () => {
+  const v = new DataView(encodeWav(new Float32Array([1, -1, 0.5, -0.5, 0.99999, -2])).buffer);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => v.getInt16(44 + i * 2, true)), [32767, -32767, 16383, -16383, 32766, -32767]);
 });
 
 test("ClipStore saves the WAV and the log line, and finds clips again", async () => {

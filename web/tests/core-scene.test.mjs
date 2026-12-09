@@ -87,3 +87,90 @@ test("the lesson payload", async () => {
   assert.equal(p.settings.scene, "cafe");
   assert.equal(p.mini_goal.detail.length, 2);
 });
+
+test("a small scene: settling answers, TAP registration, lessons, variants, maximal chunks", () => {
+  const raw = {
+    abstraction: {
+      form_chunks: [
+        { chunk_id: "A", text_es: "un café", track: "prod_and_comp" },
+        { chunk_id: "B", text_es: "un café con leche", track: "prod_and_comp" },
+        { chunk_id: "C", text_es: "por favor", track: "prod_and_comp" },
+      ],
+    },
+    skeleton: {
+      blackboard_slots: [{ name: "done", initial: false }],
+      interactions: [{ title: "I1", beats: [
+        { beat_id: "n1", speaker: "npc", preconditions: { done: false }, next_beat_candidates: ["l1", "l2", "side"] },
+        { beat_id: "l1", speaker: "learner", state_effects: { done: "true" } },
+        { beat_id: "l2", speaker: "learner", state_effects: { other: 1 } },
+        { beat_id: "side", speaker: "learner", beat_type: "non_advancing_side_beat" },
+      ] }],
+    },
+    curriculum: {
+      items: [{ id: "p1", kind: "prod", tier: 1, target_es: "un café", chunk_ids: ["A"], asr_steering: { expected: ["un café"] },
+        slot_variants: [{ variant_id: "v1", target_es: "un café con leche", prompt_en: "a latte", chunk_ids: ["B"] }] }],
+      tap_items: [
+        { id: "p1", tap_type: "pivot", target_es: "x" },
+        { id: "t1", lesson_id: "L1", target_es: "por favor", chunk_ids: ["C"], cue_chunks: ["B"],
+          step2: { id: "t1b", target_es: "un café", chunk_ids: ["A"] } },
+        { id: "h1", tap_type: "hear_check", text_es: "un café", english_gloss: "a coffee", accepted_en: ["coffee"], chunk_ids: ["A"],
+          followups: [{ id: "h1q2", kind: "comp_q", english_gloss: "yes", chunk_ids: ["C"] }] },
+      ],
+      lessons: [
+        { id: "L2", number: 2, capstone: { type: "roleplay" } },
+        { id: "L1", number: 1, mini_roleplay_ids: ["m1"], target_chunks: ["A", "zzz"] },
+      ],
+      missions: [{ id: "ms1", lesson_id: "L2" }, { id: "ms2" }, { title: "no id" }],
+      mini_roleplays: [{ id: "m1", title: "Order", turns: [{ id: "m1t1", target_es: "un café", chunk_ids: ["A", "C"] }] }],
+    },
+  };
+  const sc = new LessonScene("t", raw, "x");
+
+  // Only the answer that sets the slot the question waits on settles it; side beats never do
+  assert.deepEqual(sc.settlingAnswers("n1"), ["l1"]);
+  assert.deepEqual(sc.settlingAnswers("nope"), []);
+
+  // A TAP item never replaces an authored lesson item of the same id
+  assert.equal(sc.items.p1.target_es, "un café");
+  assert.ok(!sc.syntheticItemIds.has("p1"));
+  assert.equal(sc.items.t1.kind, "prod");
+  assert.equal(sc.items.t1.step2.id, "t1b");
+  assert.deepEqual(sc.items.t1.asr_steering, { expected: ["por favor"], boost_phrases: [], confusables: [] });
+  assert.ok(sc.items.t1b && sc.syntheticItemIds.has("t1b"));
+  assert.equal(sc.items.h1.kind, "comp_q");
+  assert.equal(sc.items.h1.dialogue_es, "un café");
+  assert.deepEqual(sc.items.h1.asr_steering.expected, ["a coffee", "coffee"]);
+  assert.ok(sc.items.h1q2 && sc.syntheticItemIds.has("h1q2"));
+  assert.deepEqual(sc.tapItems.map((t) => t.id), ["p1", "t1", "h1"]);
+  assert.deepEqual(sc.tapItemsByLesson, { L1: ["t1"] });
+  assert.deepEqual(sc.tapItemsByChunk, { C: ["t1", "h1"], A: ["t1", "h1"], B: ["t1"] });
+  assert.deepEqual(LessonScene.tapHeardChunks(sc.items.h1), ["A", "C"]);
+  assert.equal(raw.curriculum.tap_items[1].kind, undefined, "the content itself is left alone");
+
+  // Lessons in number order; capstones complete them
+  assert.deepEqual(sc.lessons.map((l) => l.id), ["L1", "L2"]);
+  assert.deepEqual(sc.lessons[0].targetChunks, ["A"]);
+  assert.equal(sc.lessons[0].capstoneId, "m1");
+  assert.equal(sc.lessonCompleted("m1"), sc.lessons[0]);
+  assert.deepEqual(sc.missions.map((m) => m.id), ["ms1", "ms2"]);
+  assert.deepEqual(sc.missionPool(sc.lessons[1]).map((m) => m.id), ["ms1"]);
+  assert.equal(sc.lessonCompleted(undefined, "ms1"), sc.lessons[1]);
+  assert.equal(sc.lessonCompletedByMission("ms2"), null);
+  assert.equal(sc.items.m1t1.complexity, 2);
+  assert.equal(sc.items.m1t1.group, "Mini-roleplay: Order");
+
+  // A variant is merged into a copy
+  const v = sc.getItemVariant("p1", "v1");
+  assert.equal(v.target_es, "un café con leche");
+  assert.deepEqual(v.chunk_ids, ["B"]);
+  assert.equal(v.active_variant_id, "v1");
+  assert.equal(sc.items.p1.target_es, "un café");
+  assert.equal(sc.getItemVariant("p1", "v9"), sc.items.p1);
+  assert.deepEqual(sc.acceptedAnswers(v), ["un café con leche", "un café"]);
+
+  // Chunks inside a longer match are dropped
+  assert.deepEqual(sc.maximalChunks("Quiero un café con leche, por favor"), ["B", "C"]);
+  assert.equal(LessonScene.slotValue(true), "true");
+  assert.equal(LessonScene.slotValue(2), "2.0");
+  assert.equal(LessonScene.slotValue("TRUE"), "true");
+});
