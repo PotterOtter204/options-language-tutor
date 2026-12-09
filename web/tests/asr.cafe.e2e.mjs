@@ -117,7 +117,7 @@ try {
         const pcm = await window.cafe.pcm(url);
         const model = hub.engine;
         const unpruned = Object.create(model);
-        unpruned.scoreIds = async (enc, st, ids) => { const r = await model.scoreIds(enc, st, ids); delete r.rows; return r; };
+        unpruned.scoreIds = async (enc, st, ids) => { const r = await model.scoreIds.call(unpruned, enc, st, ids); delete r.rows; return r; };
         const one = async (m) => hub.enqueue(async () => {
           const before = m.decoderCalls, t0 = performance.now();
           const r = await steeredTranscribe(m, pcm, options, { modelId: "x" });

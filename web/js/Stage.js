@@ -285,8 +285,11 @@ export class Stage {
     // The page's clock is its own performance.now() / 1000, which counts from the page's time origin;
     // both origins are on the same monotonic clock, so the offset between the two is exact.
     try {
-      return (performance.timeOrigin - win.performance.timeOrigin) / 1000;
-    } catch { return null; }
+      const offset = (performance.timeOrigin - win.performance.timeOrigin) / 1000;
+      if (Number.isFinite(offset)) return offset;
+    } catch { /* read it off the answer instead */ }
+    // The page reads its clock just before it answers, so this is good to a few ms
+    return pageClock - performance.now() / 1000;
   }
 
   /** Start cue `id`: its first sound is heard at `pageTime` on the page's clock. */

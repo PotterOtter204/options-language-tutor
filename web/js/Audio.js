@@ -187,7 +187,7 @@ export class AudioSession {
 function microphoneError(e) {
   const name = e?.name ?? "";
   if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
-    return new APIError("Habla needs the microphone. Allow it in Settings, then try again.");
+    return new APIError("Habla needs the microphone. Allow it for this page, then try again.");
   }
   if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") {
     return new APIError("No microphone was found.");

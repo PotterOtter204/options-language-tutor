@@ -140,7 +140,7 @@ try {
   check("cancel", () => { assert.equal(rec.cancelled.active, false); assert.equal(rec.cancelled.stop.wav, null); });
   check("release lets go of the microphone", () => { assert.equal(rec.released.tracks, 0); assert.equal(rec.released.level, 0); });
   check("errors are APIError", () => {
-    assert.equal(rec.errors.NotAllowedError, "APIError: Habla needs the microphone. Allow it in Settings, then try again.");
+    assert.equal(rec.errors.NotAllowedError, "APIError: Habla needs the microphone. Allow it for this page, then try again.");
     assert.equal(rec.errors.NotFoundError, "APIError: No microphone was found.");
     assert.match(rec.errors.NotReadableError, /^APIError: /);
   });
