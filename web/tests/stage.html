@@ -50,6 +50,17 @@ window.fakeLine = async (text = "¿Qué te pongo? ¿Para aquí o para llevar?") 
   return { ok, at, offset: lips.offset };
 };
 
+// A real line through the voice: Speaker → the mouth (run with js/API.js served by a stand-in that
+// answers every line with WAV bytes, as audio.stage.run.mjs does)
+window.realLine = async (text, rate = 1) => {
+  const { Speaker } = await import("../js/Audio.js");
+  window.speaker ??= new Speaker();
+  const t0 = performance.now() / 1000;
+  await window.speaker.speak(text, rate, Stage.shared.lips(text));
+  return { t0, t1: performance.now() / 1000 };
+};
+window.unlock = async () => (await import("../js/Audio.js")).AudioSession.activate();
+
 const controls = document.getElementById("controls");
 const button = (label, fn) => {
   const b = document.createElement("button");
@@ -64,6 +75,7 @@ button("duo", () => { Stage.shared.setDuo("marta", "carmen"); Stage.shared.turn(
 button("end duo", () => Stage.shared.endDuo());
 button("light", () => Stage.shared.setLight(Stage.shared.light === "raised" ? "original" : "raised"));
 button("line", () => window.fakeLine());
+button("sound", () => window.unlock());
 button("mount", () => setMounted((m) => !m));
 </script>
 </body>
