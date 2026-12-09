@@ -1115,7 +1115,7 @@ export class Engine {
       }
       fresh = true;
       while (this.queue.length > 0) {
-        const act = this.queue.shift();
+        const act = raw(this.queue.shift());
         this.number += 1;
         // A missed entry does not come back: each type is shown once
         await this.run(t, act);
@@ -1297,6 +1297,8 @@ export class Engine {
   runSide(audio) {
     const task = new Task();
     this.side = task;
+    // Cancelling the side ends the line it is playing
+    task.onCancel(() => this.speaker.stop());
     (async () => {
       this.recorder.pause();
       try {
@@ -1305,7 +1307,7 @@ export class Engine {
         if (!(e instanceof CancellationError)) console.error(e);
       }
       this.recorder.resume();
-      this.side = null;
+      if (this.side === task) this.side = null;
     })();
   }
 
@@ -1582,6 +1584,8 @@ export class Engine {
     }
     this.mic = "busy";
     await this.recorder.start();
+    // A turn given up while the microphone was being granted must not leave it recording
+    if (t?.cancelled) this.recorder.cancel();
     this.check(t);
     this.replay = replay;
     this.canReplay = replay != null;

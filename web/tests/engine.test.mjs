@@ -405,87 +405,98 @@ test("a Rung 2 comprehension miss, an almost, an unheard answer, a clip with a f
   };
   // Every turn answered by the hook, except the exchange's, which goes through the microphone
   Object.defineProperty(debug, "auto", { get: () => (raw(engine.card).kind === "miniRoleplay" ? null : "right"), set() {}, configurable: true });
-  const stamped = {};
-  const off = subscribe(() => {
-    const c = raw(engine.card);
-    const key = `${c.kind}:${c.value?.header ?? c.value?.prompt ?? ""}:${c.value?.stamp ?? c.value?.note ?? "-"}`;
-    if (!(key in stamped)) stamped[key] = calls.length;
-  });
+  // What the card showed when the misheard line was said again
+  let stampWhenRepeated;
+  const push = calls.push;
+  calls.push = function (c) {
+    if (c.mod === "Speaker" && c.args[1] === 0.85 && stampWhenRepeated === undefined) stampWhenRepeated = raw(engine.card).value?.stamp ?? null;
+    return push.call(this, c);
+  };
   feeds = [[coupled, almost, unheard, clip, practice], []];
+  // Each drill as it ended: type and stamp (or title when there is none)
+  const ended = [];
+  const offEnded = subscribe(() => {
+    const c = raw(engine.card);
+    if (c.kind !== "drill" || (c.value.stamp == null && c.value.title == null)) return;
+    const t = `${c.value.header ?? c.value.type}:${c.value.stamp ?? c.value.title}`;
+    if (ended.at(-1) !== t) ended.push(t);
+  });
   const from = calls.length;
   engine.enter("cafe");
+  try {
+    // Rung 2: the plan, the line in the customer's voice, a comprehension miss
+    await until("coupled drill", () => engine.card.kind === "drill" && engine.card.value.type === "state_reply");
+    assert.equal(engine.card.value.prompt, "");
+    assert.equal(engine.card.value.header, "Reply · in Spanish");
+    assert.equal(engine.card.value.instruction, "Marta says something. Answer from your plan.");
+    assert.equal(engine.card.value.speaker, "Customer");
+    assert.equal(engine.card.value.cueEs, null);
+    await until("coupled miss", () => engine.card.value?.stamp === "missed");
+    const d = engine.card.value;
+    assert.equal(d.title, "Check what Marta asked");
+    assert.equal(d.misheard, true);
+    assert.equal(d.understood, false);
+    assert.equal(d.cueEs, "¿Para aquí o para llevar?");
+    assert.equal(d.answer, "para llevar, por favor");
+    assert.equal(engine.caption, "¿Para aquí o para llevar?");
+    const pen = posted("/api/srs/penalty", from)[0];
+    assert.equal(pen.trace, "c");
+    assert.deepEqual(pen.chunks, ["c_llevar"]);
+    assert.deepEqual(pen.codes, ["M:TOGO"]);
+    assert.equal(pen.reason, "comprehension_mismatch");
+    // The line again, slower and in the customer's voice, after the stamp; then the answer it wanted
+    await until("almost drill", () => engine.card.value?.prompt === "A tea.");
+    const said = calls.slice(from).filter((c) => c.mod === "Speaker" && c.name === "speak").map((c) => [c.args[0], c.args[1], c.args[3]]);
+    assert.deepEqual(said.slice(0, 3), [
+      ["¿Para aquí o para llevar?", said[0][1], "Puck"],
+      ["¿Para aquí o para llevar?", 0.85, "Puck"],
+      ["para llevar, por favor", 0.9, "Aoede"],
+    ]);
+    assert.equal(stampWhenRepeated, "missed", "the stamp shows before the line is said again");
+    assert.ok(calls.slice(from).some((c) => c.mod === "Stage" && c.name === "setDuo" && c.args[1] === "julio"));
 
-  // Rung 2: the plan, the line in the customer's voice, a comprehension miss
-  await until("coupled drill", () => engine.card.kind === "drill" && engine.card.value.type === "state_reply");
-  assert.equal(engine.card.value.prompt, "");
-  assert.equal(engine.card.value.header, "Reply · in Spanish");
-  assert.equal(engine.card.value.instruction, "Marta says something. Answer from your plan.");
-  assert.equal(engine.card.value.speaker, "Customer");
-  assert.equal(engine.card.value.cueEs, null);
-  await until("coupled miss", () => engine.card.value?.stamp === "missed");
-  const d = engine.card.value;
-  assert.equal(d.title, "Check what Marta asked");
-  assert.equal(d.misheard, true);
-  assert.equal(d.understood, false);
-  assert.equal(d.cueEs, "¿Para aquí o para llevar?");
-  assert.equal(d.answer, "para llevar, por favor");
-  assert.equal(engine.caption, "¿Para aquí o para llevar?");
-  const pen = posted("/api/srs/penalty", from)[0];
-  assert.equal(pen.trace, "c");
-  assert.deepEqual(pen.chunks, ["c_llevar"]);
-  assert.deepEqual(pen.codes, ["M:TOGO"]);
-  assert.equal(pen.reason, "comprehension_mismatch");
-  // The line again, slower and in the customer's voice, after the stamp; then the answer it wanted
-  await until("almost drill", () => engine.card.value?.prompt === "A tea.");
-  const said = calls.slice(from).filter((c) => c.mod === "Speaker" && c.name === "speak").map((c) => [c.args[0], c.args[1], c.args[3]]);
-  assert.deepEqual(said.slice(0, 3), [
-    ["¿Para aquí o para llevar?", said[0][1], "Puck"],
-    ["¿Para aquí o para llevar?", 0.85, "Puck"],
-    ["para llevar, por favor", 0.9, "Aoede"],
-  ]);
-  const missedAt = stamped["drill:Reply · in Spanish:missed"];
-  const again = calls.findIndex((c, i) => i >= from && c.mod === "Speaker" && c.args[1] === 0.85);
-  assert.ok(missedAt != null && missedAt <= again, "the stamp shows before the line is said again");
-  assert.ok(calls.slice(from).some((c) => c.mod === "Stage" && c.name === "setDuo" && c.args[1] === "julio"));
+    // An almost: no penalty, the better answer said
+    await until("almost stamp", () => engine.card.value?.stamp === "almost");
+    assert.equal(engine.card.value.title, "Almost");
+    assert.equal(engine.card.value.answer, "un té, por favor");
+    assert.equal(posted("/api/srs/penalty", from).length, 1);
 
-  // An almost: no penalty, the better answer said
-  await until("almost stamp", () => engine.card.value?.stamp === "almost");
-  assert.equal(engine.card.value.title, "Almost");
-  assert.equal(engine.card.value.answer, "un té, por favor");
-  assert.equal(posted("/api/srs/penalty", from).length, 1);
+    // Nothing heard: no stamp, no answer, no penalty
+    await until("unheard", () => engine.card.value?.title === "Didn’t catch that");
+    assert.equal(engine.card.value.stamp, null);
+    assert.equal(engine.card.value.answer, null);
+    assert.equal(posted("/api/srs/penalty", from).length, 1);
 
-  // Nothing heard: no stamp, no answer, no penalty, and the card comes back later
-  await until("unheard", () => engine.card.value?.title === "Didn’t catch that");
-  assert.equal(engine.card.value.stamp, null);
-  assert.equal(engine.card.value.answer, null);
-  assert.equal(posted("/api/srs/penalty", from).length, 1);
+    // The exchange, straight in (no invitation), its turn skipped
+    await until("exchange listening", () => engine.card.kind === "miniRoleplay" && engine.mic === "listening");
+    assert.equal(seen.slice(-2).includes("offer"), false);
+    engine.skipTurnTapped();
+    await until("skipped", () => engine.card.value?.note === "Skipped");
+    assert.equal(engine.card.value.answer, "no, gracias");
+    assert.equal(engine.card.value.showNpcText, true);
+    await until("fin", () => engine.card.kind === "fin");
+    const rec = posted("/api/replay/record", from).find((r) => r.kind === "exchange_turn");
+    assert.equal(rec.answer.skipped, true);
+    assert.equal(rec.label, "Turn 1 of 1");
+    assert.deepEqual(posted("/api/stage/done", from).at(-1), { scene: "cafe", stage: "xch:x1" });
+    assert.equal(graded["cafe:xch:x1:t1"], undefined);
 
-  // The clip: played once, then its two questions
-  await until("clip question 2", () => engine.card.value?.header === "Listen · 2 of 2");
-  assert.ok("drill:Listen · 1 of 2:right" in stamped);
-  await until("clip done", () => engine.card.kind === "miniRoleplay");
-  assert.equal(calls.slice(from).filter((c) => c.mod === "Speaker" && c.args[0] === "Un café.").length, 1);
-  assert.deepEqual(raw(engine.carry).map((a) => a.item.id), ["cafe:ns1"]);
-
-  // The exchange, straight in (no invitation), its turn skipped
-  assert.equal(seen.slice(-3).includes("offer"), false);
-  await until("exchange listening", () => engine.card.kind === "miniRoleplay" && engine.mic === "listening");
-  engine.skipTurnTapped();
-  await until("skipped", () => engine.card.value?.note === "Skipped");
-  assert.equal(engine.card.value.answer, "no, gracias");
-  assert.equal(engine.card.value.showNpcText, true);
-  await until("next batch", () => engine.card.kind === "drill" && engine.card.value.prompt === "What did Marta say?");
-  const rec = posted("/api/replay/record", from).find((r) => r.kind === "exchange_turn");
-  assert.equal(rec.answer.skipped, true);
-  assert.equal(rec.label, "Turn 1 of 1");
-  assert.deepEqual(posted("/api/stage/done", from).at(-1), { scene: "cafe", stage: "xch:x1" });
-  assert.equal(graded["cafe:xch:x1:t1"], undefined);
-  await until("fin", () => engine.card.kind === "fin");
-  assert.equal(graded["cafe:ns1"], 2);
-  off();
-  Object.defineProperty(debug, "auto", { value: "right", writable: true, configurable: true, enumerable: true });
-  engine.show("home");
-  API.handler = async (method, path, payload) => handler(method, path, payload);
+    // Missed cards came back two cards later (twice at most); the clip was played once for its two questions
+    assert.deepEqual(ended, [
+      "Reply · in Spanish:missed", "translate:almost", "listen:Didn’t catch that",
+      "Reply · in Spanish:missed", "Listen · 1 of 2:right", "Listen · 2 of 2:right", "listen:right",
+      "Reply · in Spanish:missed",
+    ]);
+    assert.equal(calls.slice(from).filter((c) => c.mod === "Speaker" && c.args[0] === "Un café.").length, 1);
+    assert.equal(graded["cafe:sr1"], 3);
+    assert.equal(raw(engine.carry).length, 0);
+  } finally {
+    offEnded();
+    calls.push = push;
+    Object.defineProperty(debug, "auto", { value: "right", writable: true, configurable: true, enumerable: true });
+    engine.show("home");
+    API.handler = async (method, path, payload) => handler(method, path, payload);
+  }
 });
 
 test("model types", () => {

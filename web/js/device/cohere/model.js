@@ -97,6 +97,14 @@ export function logSoftmaxAt(logits, row, id) {
 
 const FINAL_MARKS = new Set([".", "?", "!"]);
 
+/** Resolves after the event loop has run once (timers and input included). */
+const yieldToPage = () => new Promise((resolve) => {
+  if (typeof MessageChannel === "undefined") { setTimeout(resolve, 0); return; }
+  const c = new MessageChannel();
+  c.port1.onmessage = () => { c.port1.close(); resolve(); };
+  c.port2.postMessage(0);
+});
+
 export class CohereModel {
   constructor() {
     this.ort = null;
@@ -262,6 +270,9 @@ export class CohereModel {
         const nx = await this.decodeStep(enc, cur.cache, [best], cur.past);
         if (cur !== st) disposeCache(cur.cache);
         cur = nx; logits = nx.logits;
+        // On wasm a decoder run settles without returning to the event loop: let the page (and a
+        // newer call that should stop this pass) in between tokens
+        if (alive) await yieldToPage();
       }
     } finally {
       if (cur !== st) disposeCache(cur.cache);

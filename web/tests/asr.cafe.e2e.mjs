@@ -30,7 +30,8 @@ const ENGLISH = "He hoped there would be stew for dinner, turnips and carrots an
 
 // The practice cards, from the test page's own list
 const page0 = readFileSync(join(WEB, "../app/static/asr-test.html"), "utf8");
-const CARDS = [...page0.matchAll(/\{ level: \d, es: "([^"]+)", en: "[^"]*",(?: alts: \[[^\]]*\],)? a: "([0-9a-f]{40})" \}/g)].map((m) => ({ es: m[1], a: m[2] }));
+const CARDS = [...page0.matchAll(/\{ level: \d, es: "([^"]+)", en: "[^"]*",(?: alts: (\[[^\]]*\]),)? a: "([0-9a-f]{40})" \}/g)]
+  .map((m) => ({ es: m[1], alts: m[2] ? JSON.parse(m[2]) : [], a: m[3] }));
 const PICK = [
   "Hola.", "Gracias.", "Por favor.", "Hasta luego.", "Un café con leche.", "Un capuchino.", "Un té caliente.",
   "Quisiera un café con leche, por favor.", "Disculpe, ¿tienen leche de avena?", "Para llevar.", "¿Cuánto es en total?", "Con tarjeta.",
@@ -118,9 +119,9 @@ try {
         const unpruned = Object.create(model);
         unpruned.scoreIds = async (enc, st, ids) => { const r = await model.scoreIds(enc, st, ids); delete r.rows; return r; };
         const one = async (m) => hub.enqueue(async () => {
-          const before = model.decoderCalls, t0 = performance.now();
+          const before = m.decoderCalls, t0 = performance.now();
           const r = await steeredTranscribe(m, pcm, options, { modelId: "x" });
-          return { r, calls: model.decoderCalls - before, ms: Math.round(performance.now() - t0) };
+          return { r, calls: m.decoderCalls - before, ms: Math.round(performance.now() - t0) };
         });
         const a = await one(unpruned), b = await one(model);
         const pick = (x) => ({ text: x.r.text, steered: x.r.steered, matched_kind: x.r.matched_kind, gap: x.r.gap, best: x.r.best_expected,
@@ -161,12 +162,13 @@ try {
     const url = `/tests/cafe/${i}.wav`;
     const other = lines[(i + 6) % lines.length].es;
     const free = await page.evaluate(([u]) => window.cafe.run(u, { lang: "es" }), [url]);
-    const self = await page.evaluate(([u, l]) => window.cafe.run(u, { lang: "es", expected: [l] }), [url, c.es]);
+    // the card's line and its other accepted spellings, as a drill passes them
+    const self = await page.evaluate(([u, l]) => window.cafe.run(u, { lang: "es", expected: l }), [url, [c.es, ...c.alts]]);
     const wrong = await page.evaluate(([u, l]) => window.cafe.run(u, { lang: "es", expected: [l] }), [url, other]);
     table.push({ line: c.es, free: free.text, self: `${self.text} (${self.matched_kind}${self.steered ? ", steered" : ""}, gap ${self.gap}, ${self.calls} calls, ${self.wall} ms)`,
       other, wrong: `${wrong.text} (${wrong.matched_kind}, gap ${wrong.gap}${wrong.translation_blocked ? ", guard" : ""}, ${wrong.calls} calls)` });
     check(`"${c.es}" free is a transcript`, () => assert.ok(free.text.length > 0 && free.matched_kind === "free", JSON.stringify(free.text)));
-    check(`"${c.es}" steered to itself is accepted`, () => { assert.equal(self.text, c.es); assert.equal(self.matched_kind, "expected"); });
+    check(`"${c.es}" steered to itself is accepted`, () => { assert.ok([c.es, ...c.alts].includes(self.text), self.text); assert.equal(self.matched_kind, "expected"); });
     check(`"${c.es}" steered to "${other}" is not accepted`, () => { assert.notEqual(wrong.text, other); assert.equal(wrong.matched_kind, "free"); assert.equal(words(wrong.text), words(free.text)); });
   }
   console.table(table);
