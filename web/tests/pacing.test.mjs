@@ -449,3 +449,18 @@ test("conversation fit and pacing payload on the café scene", async () => {
   assert.deepEqual(pay.untouched, [...pay.untouched].sort());
   assert.equal(pay.untouched.length, Object.keys(sim.scene.chunks).length);
 });
+
+test("the command-line checks: no drill before its intro (pacing_sim, habla_cli)", async () => {
+  const { execFileSync, spawnSync } = await import("node:child_process");
+  const tool = (name) => fileURLToPath(new URL(`../tools/${name}`, import.meta.url));
+  for (const scene of ["cafe", "restaurant"]) {
+    const out = execFileSync(process.execPath, [tool("pacing_sim.mjs"), scene, "4", "60", "0.6"], { encoding: "utf8" });
+    assert.match(out, /^violations: 0$/m, out);
+    assert.doesNotMatch(out, /VIOLATION|ERROR/);
+    for (const extra of [[], ["--seed", "3", "--accuracy", "0.6", "--activities", "200"]]) {
+      const r = spawnSync(process.execPath, [tool("habla_cli.mjs"), scene, "--quiet", ...extra], { encoding: "utf8" });
+      assert.equal(r.status, 0, r.stdout + r.stderr);
+      assert.match(r.stdout, /PASS: every drill used only phrases already introduced\./);
+    }
+  }
+});

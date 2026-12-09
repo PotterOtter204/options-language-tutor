@@ -12,8 +12,8 @@ import {
   lineForms, wordsOf, exactMatch, homophoneForms, formsOf, cleanList, allowedFor, natsPerUnit, capFirst,
   HELP_NATS_PER_WORD, GUARD_DROP, GUARD_MAX_WORDS,
 } from "../js/device/cohere/lineforms.js";
-import { steeredTranscribe, partialTranscribe, pyRound } from "../js/device/cohere/steering.js";
-import { allPositions } from "../js/device/cohere/model.js";
+import { steeredTranscribe, partialTranscribe, pyRound, upperBound } from "../js/device/cohere/steering.js";
+import { allPositions, CohereModel } from "../js/device/cohere/model.js";
 import { ASRHub, ModelActivity } from "../js/device/ASRHub.js";
 import { APIError } from "../js/errors.js";
 
@@ -449,4 +449,81 @@ test("hub: a queued partial overtaken before it starts answers with the previous
   assert.equal(rc.text, "hola");
   assert.equal(rc.superseded, undefined);
   assert.equal(model.calls.maxRunning, 1);
+});
+
+// ── scoring only what can change the outcome ───────────────────────────────────────────────────
+// A stand-in decoder with real vocabulary-sized rows: it favours `target` (characters as tokens) and
+// gives every other continuation a pseudo-random score. Its scoring is CohereModel's own scoreIds.
+function lmModel(target, { keepRows = true } = {}) {
+  const VOC = 16384, tgt = [...target].map((c) => c.codePointAt(0));
+  const rowFor = (prefix) => {
+    let h = 2166136261;
+    for (const p of prefix) h = Math.imul(h ^ p, 16777619) >>> 0;
+    const row = new Float32Array(VOC);
+    for (let i = 0; i < VOC; i++) row[i] = (Math.imul(h ^ i, 2654435761) >>> 0) / 2 ** 32 * 3;
+    const k = prefix.length;
+    if (k <= tgt.length && prefix.every((p, j) => p === tgt[j])) row[k < tgt.length ? tgt[k] : 3] += 14;
+    else { row[3] += 4; for (let j = 0; j < tgt.length; j++) row[tgt[j]] += 2; }
+    return row;
+  };
+  const m = Object.create(CohereModel.prototype);
+  m.decoderCalls = 0;
+  m.tokenizer = { encode: (t) => [...t].map((c) => c.codePointAt(0)), decode: (ids) => String.fromCodePoint(...ids) };
+  m.encodeAudio = async () => ({ mel: 0, encoder: 0, dispose() {} });
+  m.promptState = async (enc, lang) => ({ cache: {}, past: 0, lang, last: lang === "es" ? rowFor([]) : rowFor([1]) });
+  m.greedy = async (enc, st) => (st.lang === "es" ? tgt.slice() : [72, 105]);
+  m.decodeStep = async (enc, cache, ids, past) => {
+    m.decoderCalls++;
+    const logits = new Float32Array(ids.length * VOC);
+    for (let k = 0; k < ids.length; k++) logits.set(rowFor(ids.slice(0, k + 1)), k * VOC);
+    return { logits, cache: {}, past: past + ids.length };
+  };
+  if (!keepRows) {
+    const score = m.scoreIds;
+    m.scoreIds = async (enc, st, ids) => { const r = await score.call(m, enc, st, ids); delete r.rows; return r; };
+  }
+  return m;
+}
+
+test("steering: forms that cannot change the outcome are not scored, and the outcome is the same", async () => {
+  const expected = [
+    "Un café con leche.", "Un café con leche, por favor.", "Un capuchino.", "Un té caliente.", "Quisiera un café con leche.",
+    "Me da un capuchino.", "Para llevar.", "¿Cuánto es?", "No, nada más.", "Con tarjeta.", "Disculpe, ¿tienen leche de avena?",
+  ];
+  const confusables = ["Un café sin leche.", "Dos cafés con leche.", "Un café con leche"];
+  const strip = ({ candidates_scored, ms, timings, ...rest }) => rest;
+  let saved = 0;
+  for (const heard of ["Un café con leche.", "Un cafe con lecha.", "Para llevar.", "¿Cuánto es?", "Hola.", "Un capuchino, por favor."]) {
+    for (const opts of [{}, { lead: 2 }, { margin: 20 }, { confusables }, { confusables, lead: 1, margin: 12 }, { homophonePairs: [["té", "te"]] }]) {
+      const o = { expected, lang: "es", ...opts };
+      const full = lmModel(heard, { keepRows: false }), pruned = lmModel(heard);
+      const a = await steeredTranscribe(full, second, o), b = await steeredTranscribe(pruned, second, o);
+      assert.deepEqual(strip(b), strip(a), `${heard} ${JSON.stringify(opts)}`);
+      assert.ok(b.candidates_scored <= a.candidates_scored);
+      assert.ok(pruned.decoderCalls <= full.decoderCalls);
+      saved += a.candidates_scored - b.candidates_scored;
+    }
+  }
+  assert.ok(saved > 100, `forms left unscored: ${saved}`);
+  // one expected line: every form that could raise its score is scored (the test page's single card)
+  const one = await steeredTranscribe(lmModel("Un cafe con lecha."), second, { expected: ["Un café con leche."], lang: "es" });
+  const oneFull = await steeredTranscribe(lmModel("Un cafe con lecha.", { keepRows: false }), second, { expected: ["Un café con leche."], lang: "es" });
+  assert.deepEqual(strip(one), strip(oneFull));
+});
+
+test("steering: the bound never falls below a form's score", async () => {
+  const m = lmModel("Un cafe con lecha.");
+  const st = await m.promptState(null, "es");
+  const free = await m.greedy(null, st);
+  const { rows } = await m.scoreIds(null, st, free, true);
+  const bound = upperBound(st, free, rows, m.tokenizer);
+  for (const line of ["Un café con leche.", "Un cafe con lecha.", "Un cafe con lecha", "Un cafe.", "Otra cosa?", "U", "Un cafe con lecha. Y mas."]) {
+    const ids = m.tokenizer.encode(line);
+    const sc = await m.scoreIds(null, st, ids);
+    const ub = bound(ids);
+    assert.ok(sc.lp <= ub + 1e-6, `${line}: ${sc.lp} > ${ub}`);
+    if (sc.bare !== null) assert.ok(sc.bare <= ub + 1e-6, `${line} (bare)`);
+  }
+  // the free transcript's own bound is its score
+  assert.ok(Math.abs(bound(free) - (await m.scoreIds(null, st, free)).lp) < 1e-6);
 });

@@ -17,7 +17,7 @@ export const WIDE = 900;
 
 /** What the shell itself keeps: a problem that needs the connection page although the engine is
  *  running (the cloud refused the app key). */
-export const shell = reactive({ keyProblem: null });
+export const shell = reactive({ keyProblem: null, reloadOnRetry: false });
 
 /** How long opening may take before the learner is told and offered another try. */
 const OPENING_LIMIT_MS = 30_000;
@@ -42,6 +42,14 @@ export async function startUp() {
     clearTimeout(slow);
   }
   await engine.boot();
+  // The lessons are files fetched with the page: with none of them there is nothing to practise,
+  // and only loading the page again fetches them again
+  if (engine.connectionError == null && engine.scenes.length === 0) {
+    const why = Backend.shared?.startupErrors ?? [];
+    shell.reloadOnRetry = true;
+    engine.connectionError = "The lessons could not be loaded. Check the internet connection, then try again."
+      + (why.length > 0 ? ` (${why[0]})` : "");
+  }
 }
 
 let insetProbe = null;
@@ -137,6 +145,10 @@ export function ConnectionPage({ problem }) {
     if (key !== (CloudClient.appKey ?? "")) CloudClient.appKey = key;
     shell.keyProblem = null;
     if (keyOnly) return;
+    if (shell.reloadOnRetry) {
+      location.reload();
+      return;
+    }
     if (Backend.shared == null) {
       engine.connecting = true;
       engine.connectionError = null;
