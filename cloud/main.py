@@ -13,7 +13,9 @@ any instance (or a fresh one after a restart) can continue it.
     GET  /v1/health
     GET  /                    the web app (../web), served from here so its /v1 calls stay on one origin
 
-Every /v1 call needs `Authorization: Bearer $HABLA_APP_KEY`.
+Every /v1 call needs `Authorization: Bearer $HABLA_APP_KEY`. With HABLA_WEB_OPEN=1 the web app served from
+here may also call without a key (a browser request whose Origin is this service's own host), so a
+plain link is enough to try it; anyone who has the link can then use the service.
 Contract: HablaApp/Habla/Local/Contracts.swift.
 """
 from __future__ import annotations
@@ -52,6 +54,8 @@ core.STORE = storage.STORE
 
 APP_KEY = os.environ.get("HABLA_APP_KEY", "")
 SESSION_SECRET = (os.environ.get("HABLA_SESSION_SECRET") or APP_KEY or "dev").encode()
+# The page this service serves may call /v1 without the app key (see the note at the top)
+WEB_OPEN = os.environ.get("HABLA_WEB_OPEN", "") == "1"
 SESSION_TTL_S = 6 * 3600
 PORT = int(os.environ.get("PORT", "8080"))
 # In the image: /srv/app/static/asr-test.html (staged by deploy.sh); in the repo: ../app/static/
@@ -387,12 +391,23 @@ class Handler(BaseHTTPRequestHandler):
             return
         return self._send(404, {"error": "not found"})
 
+    def _own_page(self) -> bool:
+        """The request comes from a page this service served: its Origin is this request's own host."""
+        origin = self.headers.get("Origin", "")
+        host = self.headers.get("Host", "")
+        if not host or not origin.startswith(("https://", "http://")):
+            return False
+        if self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin":
+            return False
+        return origin.split("://", 1)[1].lower() == host.lower()
+
     def do_POST(self):
         route = ROUTES.get(self.path.split("?")[0])
         if route is None:
             return self._send(404, {"error": "not found"})
         auth = self.headers.get("Authorization", "")
-        if not APP_KEY or not hmac.compare_digest(auth, f"Bearer {APP_KEY}"):
+        keyed = bool(APP_KEY) and hmac.compare_digest(auth, f"Bearer {APP_KEY}")
+        if not keyed and not (WEB_OPEN and self._own_page()):
             return self._send(401, {"error": "not authorised"})
         try:
             length = int(self.headers.get("Content-Length") or 0)

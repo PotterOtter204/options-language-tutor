@@ -102,7 +102,8 @@ export class CloudClient {
       response = await fetch(url, {
         method: "POST",
         cache: "no-store",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${CloudClient.appKey}` },
+        // Without a saved key the call goes out bare: the service may let its own page through
+        headers: { "Content-Type": "application/json", ...(CloudClient.appKey ? { Authorization: `Bearer ${CloudClient.appKey}` } : {}) },
         body: JSON.stringify(body),
         signal: abort.signal,
       });

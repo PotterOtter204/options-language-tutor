@@ -2,6 +2,8 @@
 # Deploy the Habla cloud service to Cloud Run.
 #   cloud/deploy.sh            (uses the defaults below)
 # Secrets (Secret Manager, project $PROJECT): habla-openrouter-key, habla-app-key, habla-session-secret.
+# The web app at the service's address works from a plain link, with no app key (anyone with the link can
+# use it). WEB_OPEN=0 cloud/deploy.sh makes it ask for the key again.
 set -euo pipefail
 PROJECT="${PROJECT:-parlonto-prod}"
 ACCOUNT="${ACCOUNT:-alexanderpotter@manitobabooking.ca}"
@@ -33,5 +35,6 @@ gcloud run deploy "$SERVICE" \
   --no-invoker-iam-check \
   --cpu 1 --memory 512Mi --concurrency 20 --min-instances 0 --max-instances 3 --timeout 120 \
   --set-secrets "OPENROUTER_KEY=habla-openrouter-key:latest,HABLA_APP_KEY=habla-app-key:latest,HABLA_SESSION_SECRET=habla-session-secret:latest" \
+  --set-env-vars "HABLA_WEB_OPEN=${WEB_OPEN:-1}" \
   --quiet
 gcloud run services describe "$SERVICE" --project "$PROJECT" --account "$ACCOUNT" --region "$REGION" --format 'value(status.url)'
