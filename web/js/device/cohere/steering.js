@@ -3,7 +3,7 @@
 // encodeAudio / promptState / greedy / scoreIds / tokenizer); the caller runs one request at a time.
 
 import { SAMPLE_RATE, onsetMs } from "./features.js";
-import { disposeCache } from "./model.js";
+import { disposeCache, EOS, VOCAB } from "./model.js";
 import {
   formsOf, wordsOf, exactMatch, cleanList, natsPerUnit, wordCount, GUARD_DROP, GUARD_MAX_WORDS,
 } from "./lineforms.js";
@@ -28,6 +28,52 @@ const msSince = (t0) => pyRound(performance.now() - t0, 0);
 export const cleanLang = (lang) => (lang === "es" || lang === "en" ? lang : null);
 
 /** Stable sort, best score first. */
+/** Allowance for the bound being read from another decoder call than the score (they agree to about 1e-4). */
+const BOUND_SLACK = 0.1;
+
+/**
+ * An upper bound on what `scoreIds` gives for `ids` (its `lp` and its `bare`), with no decoder call.
+ * Every term of a score is a log-probability (at most 0); as long as `ids` follows the free
+ * transcript, its terms are the free transcript's own, read from the free transcript's scoring
+ * (`rows`), and so is the first term where it departs from it. The sum up to there bounds the
+ * whole. Without the rows (a model that does not keep them) nothing is bounded.
+ */
+export function upperBound(st, free, rows, tokenizer) {
+  if (!rows || !st?.last) return () => Infinity;
+  const norm = new Map(); // row → log of its normaliser
+  const lpAt = (k, id) => {
+    // token k is predicted by the prompt state's last row (k = 0), or by row k - 1 of the free scoring
+    const logits = k === 0 ? st.last : rows, o = k === 0 ? 0 : (k - 1) * VOCAB;
+    let z = norm.get(k);
+    if (z === undefined) {
+      let mx = -Infinity;
+      for (let i = 0; i < VOCAB; i++) if (logits[o + i] > mx) mx = logits[o + i];
+      let sum = 0;
+      for (let i = 0; i < VOCAB; i++) sum += Math.exp(logits[o + i] - mx);
+      z = mx + Math.log(sum);
+      norm.set(k, z);
+    }
+    return logits[o + id] - z;
+  };
+  // log P(seq, then end-of-text) is at most this
+  const along = (seq) => {
+    let sum = 0;
+    for (let k = 0; k <= seq.length && k <= free.length; k++) {
+      const id = k < seq.length ? seq[k] : EOS;
+      sum += lpAt(k, id);
+      if (k === seq.length || k === free.length || id !== free[k]) break;
+    }
+    return sum;
+  };
+  const marks = new Set([".", "?", "!"]);
+  return (ids) => {
+    if (!ids.length) return Infinity;
+    let ub = along(ids);
+    if (ids.length >= 2 && marks.has(tokenizer.decode([ids[ids.length - 1]]))) ub = Math.max(ub, along(ids.slice(0, -1)));
+    return ub;
+  };
+}
+
 const byScore = (xs) => xs.map((x, i) => [x, i]).sort((a, b) => b[0].lp - a[0].lp || a[1] - b[1]).map((p) => p[0]);
 
 /**
@@ -87,34 +133,59 @@ export async function steeredTranscribe(model, pcmAll, o = {}, { foreignWords = 
     if (dial <= 0 || !expected.length) return done();
 
     t = performance.now();
-    const freeLp = (await model.scoreIds(enc, st, free)).lp;
+    const freeSc = await model.scoreIds(enc, st, free, true);
+    const freeLp = freeSc.lp;
     res.free_logp = pyRound(freeLp, 3);
     let nScored = 1;
-    // Forms shared by several lines (homophone spellings, a confusable written like an answer)
-    // are scored once
+    const bound = upperBound(st, free, freeSc.rows, tk);
+
+    // Every surface form of every line, with a bound on its score that costs no decoder call. A form
+    // is scored only if its score could still change the outcome: the best expected line and its
+    // score (and the runner-up's, when a lead is asked for), and whether a confusable beats it.
+    // Forms shared by several lines (homophone spellings, a confusable written like an answer) are
+    // scored once.
     const scored = new Map();
-    const scoreLine = async (line) => {
-      let best = null;
-      for (const f of formsOf(line, o.homophonePairs)) {
-        let sc = scored.get(f);
-        if (!sc) {
+    const lines = [];
+    for (const [kind, list] of [["expected", expected], ["decoy", decoys]]) {
+      for (const line of list) {
+        const forms = formsOf(line, o.homophonePairs).map((f) => {
           const ids = tk.encode(f);
-          sc = { ...(await model.scoreIds(enc, st, ids)), ids };
-          scored.set(f, sc);
-          nScored++;
-        }
-        if (!best || sc.lp > best.lp) best = { lp: sc.lp, text: f, ids: sc.ids };
-        if (sc.bare !== null && sc.bare > best.lp) best = { lp: sc.bare, text: f.slice(0, -1), ids: sc.ids.slice(0, -1) };
-      }
-      return best;
-    };
-    const cand = [];
-    for (const [kind, lines] of [["expected", expected], ["decoy", decoys]]) {
-      for (const line of lines) {
-        const best = await scoreLine(line);
-        if (best) cand.push({ kind, line, ...best });
+          return { f, ids, ub: bound(ids) };
+        });
+        lines.push({ kind, line, forms, best: null });
       }
     }
+    const take = (L, f, sc) => {
+      if (!L.best || sc.lp > L.best.lp) L.best = { lp: sc.lp, text: f.f, ids: f.ids };
+      if (sc.bare !== null && sc.bare > L.best.lp) L.best = { lp: sc.bare, text: f.f.slice(0, -1), ids: f.ids.slice(0, -1) };
+    };
+    const lb = (L) => L.best?.lp ?? -Infinity;
+    // the k-th best score among `pool` other than `L` so far (lower bounds of the final scores)
+    const kthOther = (pool, L, k) => {
+      const xs = pool.filter((x) => x !== L).map(lb).sort((a, b) => b - a);
+      return xs.length >= k ? xs[k - 1] : -Infinity;
+    };
+    const run = async (pool, hopeless) => {
+      const order = pool.flatMap((L) => L.forms.map((f) => ({ L, f })));
+      order.sort((a, b) => (b.f.ub > a.f.ub) - (b.f.ub < a.f.ub)); // stable: the written order among equals
+      for (const { L, f } of order) {
+        let sc = scored.get(f.f);
+        if (!sc) {
+          if (f.ub + BOUND_SLACK <= lb(L) || hopeless(L, f.ub + BOUND_SLACK)) continue;
+          sc = await model.scoreIds(enc, st, f.ids);
+          scored.set(f.f, sc);
+          nScored++;
+        }
+        take(L, f, sc);
+      }
+    };
+    const expectedLines = lines.filter((L) => L.kind === "expected");
+    const decoyLines = lines.filter((L) => L.kind === "decoy");
+    const keep = lead > 0 ? 2 : 1;
+    await run(expectedLines, (L, ub) => ub < kthOther(expectedLines, L, keep));
+    const topExpected = Math.max(...expectedLines.map(lb));
+    await run(decoyLines, (L, ub) => ub <= topExpected + DECOY_LEAD_NATS || ub < kthOther(decoyLines, L, 1));
+    const cand = lines.filter((L) => L.best).map((L) => ({ kind: L.kind, line: L.line, ...L.best }));
     const expectedScored = byScore(cand.filter((c) => c.kind === "expected"));
     const decoyScored = byScore(cand.filter((c) => c.kind === "decoy"));
     const bestDecoyLp = decoyScored[0]?.lp ?? -Infinity;

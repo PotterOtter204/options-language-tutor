@@ -171,7 +171,7 @@ export function ModelBanner() {
   const show = phase === "downloading" || phase === "loading" || phase === "error";
   const progress = Number(activity.progress) || 0;
   return html`<${Presence} show=${show} enter="move-top-fade-in" exit="move-top-fade-out" ms=${250}>
-    <div class="model-banner" style=${{ ...mono(11, "regular"), color: Papel.ink }} role="status">
+    <div class=${"model-banner" + (phase === "error" ? "" : " passive")} style=${{ ...mono(11, "regular"), color: Papel.ink }} role="status">
       ${phase === "error"
         ? html`<span class="model-banner-text two-lines">Speech model failed: ${activity.error ?? ""}</span>
             <span class="flex-spacer"></span>

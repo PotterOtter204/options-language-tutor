@@ -55,6 +55,8 @@
   background: rgb(242.0 234.1 218.0 / 0.96);
   box-shadow: inset 0 -1px 0 var(--hairline);
 }
+/* While it only reports progress there is nothing on it to press: taps reach the page under it */
+.model-banner.passive { pointer-events: none; }
 .model-banner .flex-spacer { flex: 1 1 0; min-width: 0; }
 .model-banner-text { min-width: 0; }
 .model-banner-text.two-lines { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
