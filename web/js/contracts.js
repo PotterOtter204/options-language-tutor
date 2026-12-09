@@ -61,7 +61,9 @@
 //   • UserDefaults key "k" → localStorage "habla.k".
 //   • Debug environment variables → URL query parameters, read once at start:
 //     HABLA_AUTO=right|wrong → ?auto=right|wrong · HABLA_TALK=1 → ?talk=1 ·
-//     HABLA_TEST=a,b → ?test=a,b · HABLA_CHOOSE=1 → ?choose=1 · (stage study) ?stage=v2|sculpt|ink|fluid
+//     HABLA_TEST=a,b → ?test=a,b · HABLA_CHOOSE=1 → ?choose=1 · HABLA_SCENE → ?scene= ·
+//     HABLA_REPLAY → ?replay= · HABLA_FEED_DEBUG → ?feed_debug · (stage study) ?stage=v2|sculpt|ink|fluid ·
+//     (speech backend) ?asr=webgpu|wasm
 //   • Comments: keep the Swift doc comments that explain why. Say nothing about the port itself.
 //
 // ───────────────────────────────────────────────────────────────────────────────────────────────
@@ -92,7 +94,8 @@
 //       ClipStore(files, "clips/")            save(…) returns the clip id at once
 //       ClipStore.url(for:) → path(clipId)    string | null; read it with files.read(path)
 //       SessionLog(files, "sessions/")        begin(meta), append(event, fields, commits, clipPath)
-//       SessionLog.folders(in:) → async folders(files, root) → ["sessions/<name>/", …] newest first
+//       SessionLog.folders(in:) → async folders(files, root) → ["sessions/<name>/", …] oldest first
+//       Backend.files is the Files object; Backend.sessionsDirectory is "sessions/"
 //
 // 3.3 The progress store. `LocalStore` keeps its tables in memory and has the same synchronous
 //     methods as the Swift class. It is opened with `await LocalStore.open(name)` (loads what an

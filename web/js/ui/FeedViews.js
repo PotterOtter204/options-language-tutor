@@ -1,10 +1,17 @@
-import { html, useState, useEffect, useLayoutEffect, useRef } from "../../vendor/preact-htm.js";
+import { html, useState, useEffect, useLayoutEffect, useRef, useMemo } from "../../vendor/preact-htm.js";
 import { engine, LessonInfo } from "../Engine.js";
 import { plain } from "../API.js";
 import { Papel, opacity, serif, mono, tightLeading, MonoLabel, Rule, TextLink, StampMark } from "./Theme.js";
 
-// Characters, not UTF-16 units: phrases hold accents and the odd emoji.
-const count = (s) => [...(s ?? "")].length;
+// Characters (grapheme clusters), not UTF-16 units: phrases hold accents and the odd emoji.
+const graphemes = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+const count = (s) => {
+  const t = s ?? "";
+  if (!graphemes) return [...t].length;
+  let n = 0;
+  for (const _ of graphemes.segment(t)) n++;
+  return n;
+};
 const words = (s) => (s ?? "").split(" ").filter((w) => w.length > 0);
 const px = (n) => `${n}px`;
 /** `Text.lineSpacing(n)` on a mono face: the face's own line height plus n. */
@@ -150,8 +157,8 @@ function EntryLabel({ kind }) {
 /** What the recogniser has heard so far, with a caret while it is still listening. */
 export function LiveLine({ label = "Hearing", size = 16 }) {
   // The caret blinks on the wall clock's half seconds, like a periodic timeline
-  const [delay] = useState(() => phaseDelay(1));
   const caret = engine.mic === "listening" && !engine.liveSettled;
+  const delay = useMemo(() => phaseDelay(1), [caret]);
   return html`<div class="feed-live">
     <${MonoLabel} text=${label} color=${Papel.mute} />
     <div class="feed-live-text" style=${{ ...mono(size, "regular"), ...monoSpacing(size, 4) }}>${(engine.liveText ?? "").toLowerCase()}${caret && html`<span class="feed-caret" style=${{ animationDelay: delay }}>▏</span>`}</div>
