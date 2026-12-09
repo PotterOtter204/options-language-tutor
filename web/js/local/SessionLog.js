@@ -23,6 +23,8 @@
 // `begin` and `append` return at once: their file work is started in call order and never awaited
 // by the caller (`flush()` resolves when everything started so far is done).
 
+import { Py } from "./LocalSupport.js";
+
 const pad = (n, w = 2) => String(n).padStart(w, "0");
 
 /** strftime("%Y-%m-%d_%H%M%S") in local time, of a time in seconds. */
@@ -31,11 +33,7 @@ function localStamp(t) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
 }
 
-/** Python's round(x, n) on a float. */
-function round(x, n) {
-  if (!Number.isFinite(x)) return x;
-  return Number(x.toFixed(n));
-}
+const round = (x, n) => Py.round(x, n);
 
 /** Six lowercase hex digits of a fresh random id. */
 function shortId() {

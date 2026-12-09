@@ -59,7 +59,7 @@ export class SRSCard {
     this.lastRating = null;
   }
 
-  /** An independent copy (a Swift struct assignment). */
+  /** An independent copy (cards are values). */
   copy() {
     const c = Object.assign(new SRSCard(this.nodeId, this.trace), this);
     c.onsetSamples = [...this.onsetSamples];

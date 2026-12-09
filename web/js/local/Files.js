@@ -5,14 +5,31 @@
 //   await files.write("sessions/2026-01-01T10-00-00/session.jsonl", text);
 //
 // Paths use "/" and have no leading slash. Without IndexedDB (Node, tests) the files are kept
-// in memory. Every method is async; writes to one Files object are applied in call order.
+// in memory. Every method is async; operations are applied in call order (also across Files
+// objects open on the same store): each is one atomic step of the backend, started at the call.
 
+// Every backend operation is atomic and takes effect in the order the calls were made.
 class MemoryBackend {
   constructor() { this.map = new Map(); }
-  async get(path) { return this.map.get(path); }
-  async put(path, value) { this.map.set(path, value); }
-  async keys() { return [...this.map.keys()]; }
-  async delete(paths) { for (const p of paths) this.map.delete(p); }
+  get(path) { return Promise.resolve(this.map.get(path)); }
+  put(path, value) { this.map.set(path, value); return Promise.resolve(); }
+  keys() { return Promise.resolve([...this.map.keys()]); }
+  copy(from, to) {
+    const v = this.map.get(from);
+    if (v !== undefined && v !== null) this.map.set(to, v);
+    return Promise.resolve();
+  }
+  /** Replace a file by `fn(old)` (`undefined` from `fn` leaves it as it is). */
+  update(path, fn) {
+    const v = fn(this.map.get(path));
+    if (v !== undefined) this.map.set(path, v);
+    return Promise.resolve();
+  }
+  /** Delete every file whose path passes `test`. */
+  deleteWhere(test) {
+    for (const k of [...this.map.keys()]) if (test(k)) this.map.delete(k);
+    return Promise.resolve();
+  }
 }
 
 class IDBBackend {
@@ -25,6 +42,8 @@ class IDBBackend {
       req.onerror = () => reject(req.error);
     });
   }
+  // One transaction, created now: IndexedDB runs transactions on the store in the order they
+  // were created, so the call order is the order of effect.
   run(mode, body) {
     return new Promise((resolve, reject) => {
       const tx = this.db.transaction("files", mode);
@@ -36,26 +55,49 @@ class IDBBackend {
   get(path) { return this.run("readonly", (s) => s.get(path)); }
   put(path, value) { return this.run("readwrite", (s) => s.put(value, path)); }
   keys() { return this.run("readonly", (s) => s.getAllKeys()); }
-  delete(paths) { return this.run("readwrite", (s) => { for (const p of paths) s.delete(p); }); }
+  copy(from, to) {
+    return this.run("readwrite", (s) => {
+      const req = s.get(from);
+      req.onsuccess = () => {
+        if (req.result !== undefined && req.result !== null) s.put(req.result, to);
+      };
+    });
+  }
+  update(path, fn) {
+    return this.run("readwrite", (s) => {
+      const req = s.get(path);
+      req.onsuccess = () => {
+        const v = fn(req.result);
+        if (v !== undefined) s.put(v, path);
+      };
+    });
+  }
+  deleteWhere(test) {
+    return this.run("readwrite", (s) => {
+      const req = s.getAllKeys();
+      req.onsuccess = () => { for (const k of req.result) if (test(k)) s.delete(k); };
+    });
+  }
 }
 
 export class Files {
   constructor(backend) {
     this.backend = backend;
-    this.tail = Promise.resolve();
   }
 
-  // One operation at a time, in call order; a failed one does not block the next.
+  // Start one backend operation now (so it takes its place in the order); a failure to start
+  // becomes a rejected promise.
   queue(op) {
-    const next = this.tail.then(op, op);
-    this.tail = next.catch(() => {});
-    return next;
+    try {
+      return Promise.resolve(op());
+    } catch (e) {
+      return Promise.reject(e);
+    }
   }
 
   /** The file's bytes (Uint8Array), or null. A text file is returned UTF-8 encoded. */
   read(path) {
-    return this.queue(async () => {
-      const v = await this.backend.get(path);
+    return this.queue(() => this.backend.get(path)).then((v) => {
       if (v === undefined || v === null) return null;
       return typeof v === "string" ? new TextEncoder().encode(v) : v;
     });
@@ -63,8 +105,7 @@ export class Files {
 
   /** The file as text, or null. */
   readText(path) {
-    return this.queue(async () => {
-      const v = await this.backend.get(path);
+    return this.queue(() => this.backend.get(path)).then((v) => {
       if (v === undefined || v === null) return null;
       return typeof v === "string" ? v : new TextDecoder().decode(v);
     });
@@ -77,16 +118,15 @@ export class Files {
 
   /** Add text to the end of a text file (created if missing). */
   append(path, text) {
-    return this.queue(async () => {
-      const v = await this.backend.get(path);
+    return this.queue(() => this.backend.update(path, (v) => {
       const old = v === undefined || v === null ? "" : typeof v === "string" ? v : new TextDecoder().decode(v);
-      await this.backend.put(path, old + text);
-    });
+      return old + text;
+    }));
   }
 
   /** Every path that starts with `prefix`, sorted. */
   list(prefix = "") {
-    return this.queue(async () => (await this.backend.keys()).filter((k) => String(k).startsWith(prefix)).sort());
+    return this.queue(() => this.backend.keys()).then((keys) => keys.filter((k) => String(k).startsWith(prefix)).sort());
   }
 
   /** Whether the file exists. */
@@ -96,18 +136,12 @@ export class Files {
 
   /** Delete one file, or with a prefix ending in "/" everything under that folder. */
   remove(prefix) {
-    return this.queue(async () => {
-      const keys = await this.backend.keys();
-      await this.backend.delete(keys.filter((k) => (prefix.endsWith("/") ? String(k).startsWith(prefix) : k === prefix)));
-    });
+    return this.queue(() => this.backend.deleteWhere((k) => (prefix.endsWith("/") ? String(k).startsWith(prefix) : k === prefix)));
   }
 
   /** Copy one file; a missing source copies nothing. */
   copy(from, to) {
-    return this.queue(async () => {
-      const v = await this.backend.get(from);
-      if (v !== undefined && v !== null) await this.backend.put(to, v);
-    });
+    return this.queue(() => this.backend.copy(from, to));
   }
 }
 

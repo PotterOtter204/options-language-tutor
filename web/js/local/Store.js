@@ -6,6 +6,7 @@
 import { Py } from "./LocalSupport.js";
 import { SRS, SRSCard, SRSCards, SRSKeyMap } from "./SRS.js";
 import * as P from "./Pacing.js";
+import { LocalAPIError } from "../errors.js";
 
 const SAVE_DELAY_MS = 300;
 const IDB_STORE = "store";
@@ -61,12 +62,20 @@ function loadTables(s) {
   for (const r of rows(s.chunk_stats)) t.chunk_stats.set(pk(r.node_id, r.trace), r);
   for (const r of rows(s.encountered)) t.encountered.set(r.node_id, r);
   t.load_log = rows(s.load_log);
-  t.seq = {
-    review_log: Math.max(Number(s.seq?.review_log) || 0, ...t.review_log.map((r) => r.id ?? 0)),
-    load_log: Math.max(Number(s.seq?.load_log) || 0, ...t.load_log.map((r) => r.id ?? 0)),
+  // The largest id ever handed out (a loop: the logs can be too long to spread into Math.max)
+  const top = (saved, list) => {
+    let m = Number(saved) || 0;
+    for (const r of list) if (r.id > m) m = r.id;
+    return m;
   };
+  t.seq = { review_log: top(s.seq?.review_log, t.review_log), load_log: top(s.seq?.load_log, t.load_log) };
   return t;
 }
+
+// The databases opened in this page, by name: every LocalStore opened on one name shares its
+// tables (as connections to one database file see each other's writes), so one never saves over
+// what another wrote.
+const opened = new Map();
 
 // The next rowid of a table without AUTOINCREMENT: one more than the largest in use.
 function nextRowid(map) {
@@ -110,16 +119,26 @@ export class LocalStore {
   static async open(name, clock = () => Date.now() / 1000) {
     const store = new LocalStore(clock);
     if (name == null || typeof indexedDB === "undefined") return store;
-    try {
-      const db = await idbOpen(name);
-      const saved = await idbRun(db, "readonly", (s) => s.get(IDB_KEY));
-      store.tables = loadTables(typeof saved === "string" ? Py.decodeFragment(saved) : saved);
-      store.idb = db;
-      store.dbPath = name;
-      store.listenForHide();
-    } catch (e) {
-      console.warn("Could not open the progress database; progress is kept for this visit only.", e);
+    let shared = opened.get(name);
+    if (shared == null) {
+      shared = (async () => {
+        const db = await idbOpen(name);
+        const saved = await idbRun(db, "readonly", (s) => s.get(IDB_KEY));
+        return { db, tables: loadTables(typeof saved === "string" ? Py.decodeFragment(saved) : saved) };
+      })();
+      opened.set(name, shared);
+      shared.catch(() => opened.delete(name));
     }
+    let db, tables;
+    try {
+      ({ db, tables } = await shared);
+    } catch (e) {
+      throw new LocalAPIError(500, `Could not open the progress database: ${e?.message ?? e ?? "cannot open database"}`);
+    }
+    store.tables = tables;
+    store.idb = db;
+    store.dbPath = name;
+    store.listenForHide();
     return store;
   }
 
@@ -151,11 +170,14 @@ export class LocalStore {
       clearTimeout(this.saveTimer);
       this.saveTimer = null;
     }
-    const snapshot = dumpTables(this.tables);
-    const db = this.idb;
-    this.saving = this.saving.then(() => idbRun(db, "readwrite", (s) => s.put(snapshot, IDB_KEY))).catch((e) => {
+    // The write is started now, not after the previous one: the snapshot is copied at `put`, and
+    // IndexedDB runs write transactions in the order they were started. A save made as the page
+    // is hidden is then already handed over when the page goes.
+    const tables = this.tables;
+    const done = idbRun(this.idb, "readwrite", (s) => s.put(dumpTables(tables), IDB_KEY)).catch((e) => {
       console.warn("Could not save progress.", e);
     });
+    this.saving = Promise.all([this.saving, done]).then(() => {});
     return this.saving;
   }
 

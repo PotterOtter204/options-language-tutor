@@ -13,7 +13,7 @@ export function encodeWav(samples, rate = SAMPLE_RATE) {
   tag(36, "data"); v.setUint32(40, samples.length * 2, true);
   for (let i = 0; i < samples.length; i++) {
     const s = Math.max(-1, Math.min(1, samples[i]));
-    v.setInt16(44 + i * 2, Math.round(s < 0 ? s * 32768 : s * 32767), true);
+    v.setInt16(44 + i * 2, Math.trunc(s * 32767), true);
   }
   return out;
 }

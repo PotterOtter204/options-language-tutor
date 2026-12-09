@@ -1,4 +1,4 @@
-// Reference values generated from the Python originals in app/ (written in, so the test needs no Python).
+// Reference values generated from the Python code in app/ (written in, so the test needs no Python).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

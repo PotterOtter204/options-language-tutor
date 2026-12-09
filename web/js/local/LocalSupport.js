@@ -80,7 +80,7 @@ function strftime(format, date) {
   });
 }
 
-// Compare two strings by code point (Swift's String ordering for the keys the app uses).
+// Compare two strings by code point (how the keys the app uses are ordered).
 function codePointLess(a, b) {
   const x = [...a], y = [...b];
   const n = Math.min(x.length, y.length);
