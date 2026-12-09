@@ -4,7 +4,8 @@
 |---|---|
 | `HablaApp/` | SwiftUI app for iPhone and Mac (see `HablaApp/README.md`) |
 | `app/` | Python dev server (`server.py`), web client (`static/`), content JSON, ASR/TTS backends; `static/asr-test.html` is the in-browser ASR test |
-| `cloud/` | Cloud Run service `habla-api` (`deploy.sh`) |
+| `web/` | The app in the browser: the same feed, pacing, characters and voice, with speech recognition (Cohere Transcribe 2 Nano) running on the device. `python3 web/serve.py`, or served by `habla-api` at `/` |
+| `cloud/` | Cloud Run service `habla-api` (`deploy.sh`); also serves `web/` |
 | `scene_gen/` | Content and voice generation pipeline (writes into both `app/content` and `HablaApp/Habla/Resources`) |
 | `mockups/` | Design mockups (Papel, characters) |
 | `tests/` | Backend tests |

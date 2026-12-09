@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session replay · harness</title>
+<!--
+  The session replay page on sessions written through SessionLog into an in-memory Files.
+  Serve web/ (python3 web/serve.py 8810) and open /tests/replay.html.
+    ?real=1            use the app's own Backend.js and Engine.js instead of the stand-ins below
+    ?replay_entry=N    select the Nth answer of the newest session
+    ?replay_section=answer|why|judge|effect
+-->
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/replay.css">
+<style>
+  .harness-root { position: absolute; inset: 0; background: var(--paper); }
+  .harness-closed { padding: 40px; font-family: var(--mono); font-size: 12px; }
+  .harness-closed button { text-decoration: underline; margin-left: 12px; }
+</style>
+<script>
+  // Stand-ins for the app's Backend and Engine (an import map, set before any module loads)
+  (function () {
+    var real = new URLSearchParams(location.search).get("real") === "1";
+    if (real) return;
+    var origin = location.origin;
+    var backend = "export const Backend = { files: null, sessionsDirectory: 'sessions/', sessionsPrefix: 'sessions/' };";
+    var engine =
+      "import { reactive } from '" + origin + "/js/reactive.js';" +
+      "export const engine = reactive({ replayOpen: true, screen: 'home', openReplay() { this.replayOpen = true; } });" +
+      "export const Cast = { sceneName(key, fallback) {" +
+      "  return ({ cafe: 'Café', restaurant: 'Restaurant', market: 'Market', hotel: 'Hotel', directions: 'Directions' })[key]" +
+      "    ?? fallback.split(' ').slice(0, 2).join(' '); } };";
+    var map = { imports: {} };
+    map.imports[origin + "/js/device/Backend.js"] = "data:text/javascript;charset=utf-8," + encodeURIComponent(backend);
+    map.imports[origin + "/js/Engine.js"] = "data:text/javascript;charset=utf-8," + encodeURIComponent(engine);
+    document.write('<script type="importmap">' + JSON.stringify(map) + "<\/script>");
+  })();
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { html, render } from "../vendor/preact-htm.js";
+import { memoryFiles } from "../js/local/Files.js";
+import { SessionLog } from "../js/local/SessionLog.js";
+import { encodeWav } from "../js/wav.js";
+import { Backend } from "../js/device/Backend.js";
+import { engine } from "../js/Engine.js";
+import { useReactive } from "../js/ui/useReactive.js";
+import { Grain } from "../js/ui/Theme.js";
+import { ReplayPage } from "../js/ui/ReplayViews.js";
+
+const content = await (await fetch("../assets/content/cafe.json")).json();
+const cur = content.curriculum;
+const chunkMeta = Object.fromEntries(content.abstraction.form_chunks.map((c) => [c.chunk_id, c]));
+const meanings = Object.fromEntries(content.abstraction.meaning_codes.map((m) => [m.code, m]));
+const find = (list, id) => list.find((x) => x.id === id);
+
+// ───── the device's files, written as the app writes them ─────
+
+const files = memoryFiles();
+let now = 0;
+const log = new SessionLog(files, "sessions/", () => now);
+const at = (y, m, d, hh, mm, ss) => new Date(y, m - 1, d, hh, mm, ss).getTime() / 1000;
+
+/** A spoken-sounding second or so: a few voiced syllables. */
+function voice(seconds, pitch) {
+  const rate = 16000;
+  const n = Math.round(seconds * rate);
+  const out = new Float32Array(n);
+  const syllables = Math.max(2, Math.round(seconds * 4));
+  for (let i = 0; i < n; i++) {
+    const t = i / rate;
+    const s = (t / seconds) * syllables;
+    const env = Math.max(0, Math.sin(Math.PI * (s % 1))) ** 1.5 * (t > 0.15 && t < seconds - 0.1 ? 1 : 0);
+    const f = pitch * (1 + 0.08 * Math.sin(2 * Math.PI * 0.7 * t));
+    out[i] = 0.32 * env * (Math.sin(2 * Math.PI * f * t) + 0.45 * Math.sin(4 * Math.PI * f * t) + 0.2 * Math.sin(6 * Math.PI * f * t));
+  }
+  return out;
+}
+
+let clipCount = 0;
+const pad = (n) => String(n).padStart(2, "0");
+/** ClipStore.save: clips/YYYY-MM-DD/HHMMSS_<id>.wav; returns [clipId, path]. */
+async function saveClip(seconds, pitch = 140) {
+  const d = new Date(now * 1000);
+  const id = (0xa1b2c3d4e5f0 + ++clipCount * 7919).toString(16).slice(0, 12);
+  const path = `clips/${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}/${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}_${id}.wav`;
+  await files.write(path, encodeWav(voice(seconds, pitch)));
+  return [id, path];
+}
+
+/** Pacing.chunkDebug */
+function chunkDebug(cid, st = {}) {
+  const m = chunkMeta[cid];
+  if (!m) return { id: cid, in_scene: false };
+  const speakable = m.track !== "comp_only";
+  const out = {
+    id: cid, text: m.text_es, english: m.english, kind: m.kind, complexity: m.complexity,
+    speakable, starts_familiar: false, rung: st.rung ?? 1, introduced: st.introduced ?? true,
+  };
+  for (const trace of speakable ? ["p", "c"] : ["c"]) {
+    const s = st[trace] ?? {};
+    const t = {
+      tier: s.tier ?? "learning", own_tier: s.tier ?? "learning", successes: s.successes ?? 1, streak: s.streak ?? 1,
+      attempts: s.attempts ?? 2, fresh: s.fresh ?? false, settled: false, due: s.due ?? false,
+      retrievability: s.retrievability ?? 0.912, cost: s.cost ?? 1.35,
+    };
+    if (s.reps) {
+      Object.assign(t, { reps: s.reps, lapses: 0, stability_days: 2.31, difficulty: 5.12, due_in_days: 1.4, median_onset_ms: 820 });
+    }
+    if (trace === "c" && speakable) t.listening_lags = false;
+    out[trace] = t;
+  }
+  return out;
+}
+const bump = (c, trace, d) => {
+  const x = structuredClone(c);
+  Object.assign(x[trace], d);
+  return x;
+};
+
+const budget = { p: 3.4, c: 4.1 };
+const budgetAfterRight = { p: 3.52, c: 4.1 };
+const budgetAfterMiss = { p: 3.18, c: 4.1 };
+
+const settings = { pace: "steady", challenge: "steady", solo_practice: "once", explainer_new: "before", listening: "auto", quiet: false };
+
+function feedDebug(batch, extra = {}) {
+  return {
+    scene: "cafe", batch, batch_mod_3: batch % 3, n: 6, lesson: "cafe:l1", lesson_requested: null, unit_done: false,
+    budget_p: budget.p, budget_c: budget.c, combo_allowance: 1.15, talk_allowance: 1.3, cap: 6, active_weight: 3.5,
+    room_for_new: 2.5, new_left_today: 5, introduced_today: 3, intro_cards: true, solo_need: 2,
+    listen_quota: 2, listen_count: 1, listening_unsettled: 4, just_done: ["cafe:c:hola"],
+    met_in_conversation: ["F:que_le_puedo_servir"], conversation_repairs: [],
+    intro_queue: ["F:un_capuchino", "F:me_da_drink"], intro_queue_length: 2,
+    intro_decisions: [
+      { chunk: "F:quisiera_drink", text: "Quisiera", outcome: "introduced: an active place was free" },
+      { chunk: "F:un_capuchino", text: "un capuchino", outcome: "waits: no active place free (3.5 of 6 used, needs 1.0)" },
+    ],
+    new_this_batch: ["F:quisiera_drink"],
+    drill_places: { asked: 6, after_new_phrase_drills: 4, after_exchanges: 3, filled: 3 },
+    targets: [
+      { chunk: "F:un_cafe_con_leche", text: "un café con leche", trace: "p", reason: "Due", solo: false, outcome: "cafe:t1:quisiera_coffee (translate)" },
+      { chunk: "F:hola_buenos_dias", text: "Hola, buenos días", trace: "c", reason: "Weak", solo: false, outcome: "covered by another activity" },
+      { chunk: "F:gracias", text: "gracias", trace: "p", reason: "Review", solo: false, outcome: "not reached: the batch was full" },
+    ],
+    targets_total: 3, mini_ready: true, full_ready: false,
+    settings, recent_accuracy: 0.78, accuracy_window: 20, two_solo_drills_below: 0.7, reviews_today: 14,
+    ...extra,
+  };
+}
+
+function act(type, item, reason, debug, extra = {}) {
+  return { type, item: { ...item, schedule_reason: reason }, reason, load: debug?.load ?? 2.1, budget: budget.p, ...extra, ...(debug ? { debug } : {}) };
+}
+
+function asrResult(text, clipId, extra = {}) {
+  return {
+    text, free_text: text, steered: false, matched_kind: "exact", gap: 0.42, margin: 6.0, ms: 412, audio_s: 1.6,
+    onset_ms: 640, model: "cohere-transcribe-2-nano", engine: "cohere", words: text.split(" ").map((w, i) => ({ w, t: 0.3 + i * 0.25 })),
+    clip_id: clipId, ...extra,
+  };
+}
+
+/** Engine.record: the body it posts to /api/replay/record, which LocalAPI appends with the clip. */
+function record(a, { kind, item = null, label = null, shown = {}, turn = null, hinted = 0, usedReplay = false,
+  gradeRequest = null, grade = null, penaltyRequest = null, penalty = null, extra = {}, n, test = false, clipPath = null }) {
+  const body = { kind, scene: "cafe", n, test };
+  if (label !== null) body.label = label;
+  body.shown = Object.fromEntries(Object.entries(shown).map(([k, v]) => [k, v ?? null]));
+  if (a) {
+    body.activity = a;
+    body.tries = a.tries ?? 0;
+  }
+  if (item) body.item = item;
+  if (turn) {
+    body.answer = {
+      transcript: turn.text, onset_ms: turn.onsetMs ?? null, skipped: turn.skipped ?? false, error: turn.error ?? false,
+      hinted, used_replay: usedReplay, asr: turn.asr, clip_id: turn.asr?.clip_id ?? null,
+    };
+  }
+  if (gradeRequest) body.grade_request = gradeRequest;
+  if (grade) body.grade = grade;
+  if (penaltyRequest) body.penalty_request = penaltyRequest;
+  if (penalty) body.penalty = penalty;
+  Object.assign(body, extra);
+  log.append("answer", body, true, clipPath);
+}
+
+const meaningOf = (codes, pass) => Object.fromEntries(codes.map((c, i) => [c, { p: pass[i] ? 0.94 : 0.18, pass: pass[i], description: meanings[c]?.description ?? c }]));
+
+// ── Session 1: a feed at the café, with every kind of answer ──
+async function sessionOne() {
+  now = at(2026, 12, 8, 18, 42, 10);
+  log.begin({ scene: "cafe", lesson: "cafe:l1", kind: "feed", device: "mac", asr_engine: "cohere" });
+  now += 1.2;
+  const greet = find(cur.items, "cafe:t1:greet");
+  const coffee = find(cur.items, "cafe:t1:quisiera_coffee");
+  const line = cur.lines.find((x) => x.cue);
+  const tap = cur.tap_items.find((x) => x.tap_type === "hear_check");
+  const rail = cur.mini_roleplays[0];
+  const conv = cur.comprehension_conversations[0];
+
+  const dGreet = {
+    step: "fill", pass: 0, how: "a place was still free after the targets: of everything eligible, the one closest to the budget from below (plus the bonuses shown)",
+    picked: "recipe", score: 0.912, score_parts: { fit: 0.762, due_bonus: 0.15 }, candidates: 37,
+    runner_up: { item: "cafe:t1:please", type: "translate", score: 0.871 },
+    item: greet.id, variant: null, line: greet.target_es, source: "authored lesson item", task: "translate", task_factor: 1.0, skill: "p",
+    load: 2.1, budget: budget.p, load_over_budget: 0.618, rung_of_line: 1, outside_lesson: false, just_done: false,
+    chunks: [chunkDebug("F:hola_buenos_dias", { p: { tier: "learning", successes: 2, streak: 2, reps: 3, retrievability: 0.874 } })],
+  };
+  const dCoffee = {
+    step: "target", how: "the best TAP item and the best plain line for this phrase compete on value; the TAP item wins a tie",
+    picked: "recipe", tap_value: 0.61, recipe_value: 0.742,
+    tap_candidate: { item: "cafe:tap:say:l1:cafe_con_leche", type: "translate", load: 2.4 },
+    recipe_candidate: { text: coffee.target_es, type: "translate", load: 2.9 },
+    target: { chunk: "F:un_cafe_con_leche", trace: "p", reason: "Due", solo: false, position: 0, of: 3 },
+    also_covers_pending: ["F:quisiera_drink"],
+    item: coffee.id, variant: null, line: coffee.target_es, source: "authored lesson item", task: "translate", task_factor: 1.0, skill: "p",
+    load: 2.9, budget: budget.p, load_over_budget: 0.853, allowance: 1.15, rung_of_line: 1, outside_lesson: false, just_done: false,
+    solo_drills_needed: 0,
+    chunks: [
+      chunkDebug("F:quisiera_drink", { p: { successes: 0, streak: 0, fresh: true, tier: "new" } }),
+      chunkDebug("F:un_cafe_con_leche", { p: { successes: 3, streak: 1, due: true, reps: 4, retrievability: 0.81 } }),
+    ],
+  };
+  const aIntro = { type: "intro", chunk: "F:quisiera_drink", phrase: "Quisiera", english: "I would like", note: chunkMeta["F:quisiera_drink"]?.explainer_note ?? "", reason: "New", aid: "0:1",
+    debug: { step: "new phrase", how: "next in the intro queue with an active place free", target: { chunk: "F:quisiera_drink", trace: "p", reason: "New" },
+      queue_position: 0, partner: "F:un_cafe_con_leche", lesson_phrases: 11, known: 4, settled: 2, not_settled: ["F:hola", "F:por_favor"] } };
+  const aGreet = { ...act("translate", greet, "Practice", dGreet), aid: "0:0" };
+  const aCoffee = { ...act("translate", coffee, "Due", dCoffee), aid: "0:2" };
+  const aReply = { ...act("reply", line, "Review", { ...dGreet, step: "fill", pass: 1, task: "reply", line: line.target_es,
+    heard_chunks: line.cue.chunk_ids.map((c) => chunkDebug(c, { c: { successes: 4, streak: 3, tier: "known" } })), load_c: 1.8, budget_c: budget.c }), cue: line.cue, aid: "0:3" };
+  const aHear = { ...act("hear_check", tap, "Listening", { ...dGreet, picked: "tap", tap_value: 0.7, task: "hear_check", skill: "c", line: tap.text_es, source: "TAP item" }), aid: "0:4" };
+  const aRail = { type: "mini_roleplay", mini_roleplay: rail, practice: true, reason: "Exchange", aid: "0:5",
+    debug: { step: "exchange", how: "the ready scripted exchange worth most: 1 per phrase still needing practice, 0.25 per other phrase not yet covered in this batch, +0.5 if it has one of the lesson's phrases, +0.3 if never played",
+      value: 3.55, needs_at_least: 1.5, ready_exchanges: [{ id: "cafe:xch:l1:formal_latte", value: 2.25 }, { id: "cafe:xch:l1:quick_tea", value: 1.5 }] } };
+  const aConv = { type: "comprehension", conversation: conv, lesson_id: "cafe:l1", reason: "Listening conversation", aid: "0:6",
+    debug: { step: "lesson finale", how: "the lesson's listening conversation once 60% of its phrases are known, its capstone once all are settled (the capstone waits for a waiting conversation except every third batch)", lesson: "cafe:l1", batch_mod_3: 0 } };
+
+  log.append("feed", {
+    query: { scene: "cafe", n: "6", batch: "0", exclude: "", lesson: "cafe:l1" }, debug: feedDebug(0),
+    activities: [aGreet, aIntro, aCoffee, aReply, aHear, aRail, aConv].map((a) => ({ aid: a.aid ?? null, type: a.type ?? null, reason: a.reason ?? null, item: a.item?.id ?? null })),
+  }, false);
+
+  let n = 0;
+  // 1 · translate, judged in the cloud: green
+  now += 14;
+  let [cid, cpath] = await saveClip(1.4, 150);
+  let asr = asrResult("Hola, buenos días.", cid, { audio_s: 1.4 });
+  let gradeBody = { scene: "cafe", item: greet.id, variant_id: null, transcript: asr.text, onset_ms: 640, quiet: false, asr_steered: false, asr_gap: 0.42,
+    clip_id: cid, commit_srs: true, task: "translate", used_replay: false, hinted: 0 };
+  record(aGreet, {
+    kind: "drill", label: "Say it in Spanish", n: ++n, clipPath: cpath,
+    shown: { prompt: greet.prompt_en, instruction: "Say it in Spanish", cue_es: null, cue_en: null, expected: greet.target_es, conditions: null, task: "translate", speaker: null, listening_rate: 1.0, line_already_heard: false },
+    turn: { text: asr.text, onsetMs: 640, asr }, gradeRequest: gradeBody,
+    grade: {
+      verdict: "green", reason: "meaning_ok", partial: false, exact: false, same_meaning: true, right_lang: true, grammar: "ok", target: greet.target_es,
+      expected_chunks: ["F:hola_buenos_dias"], alternate_chunks: [], failed: [], meaning: meaningOf(["M:GREET"], [true]), ms: 1840, cached: false, local: false,
+      pacing: { load: 2.1 }, fsrs_updates: [{ node_id: "F:hola_buenos_dias", trace: "p", state: "review", stability: 3.418, mastery: 0.62 }],
+      replay: {
+        judge: { called: true, path: "cloud", model: "gemini-2.5-flash", request_to_cloud: { scene: "cafe", item: greet.id, transcript: asr.text, debug: true },
+          cloud: { path: "judge", called: true, model: "gemini-2.5-flash", endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", seconds: 1.62, attempts: 1,
+            thresholds: { pass: 0.5, partial: 0.3 },
+            request: { contents: [{ role: "user", parts: [{ text: `You are grading a Spanish learner.\nTask: ${greet.prompt_en}\nTarget: ${greet.target_es}\nLearner said: "${asr.text}"\nFor each meaning code answer with a probability.\nM:GREET — ${meanings["M:GREET"].grading_prompt}` }] }], generationConfig: { temperature: 0, responseMimeType: "application/json" } },
+            raw_reply: '{"meanings": {"M:GREET": 0.94}, "same_meaning": true, "right_lang": true, "grammar": "ok"}' } },
+        committed: true, budget_before: budget, budget_after: budgetAfterRight,
+        chunks_before: [chunkDebug("F:hola_buenos_dias", { p: { successes: 2, streak: 2, reps: 3, retrievability: 0.874 } })],
+        chunks_after: [chunkDebug("F:hola_buenos_dias", { p: { successes: 3, streak: 3, reps: 4, retrievability: 0.97, tier: "known" } })],
+      },
+    },
+  });
+
+  // 2 · intro, said right
+  now += 9;
+  [cid, cpath] = await saveClip(0.9, 170);
+  asr = asrResult("Quisiera", cid, { audio_s: 0.9, steered: true, matched_kind: "expected" });
+  record(aIntro, { kind: "intro", label: "New phrase", n: ++n, clipPath: cpath,
+    shown: { phrase: "Quisiera", english: "I would like", note: aIntro.note, expected: "Quisiera" },
+    turn: { text: asr.text, onsetMs: 510, asr }, usedReplay: true, extra: { passed: true, marked_introduced: true } });
+
+  // 3 · intro, to recognise only (no answer)
+  now += 7;
+  const aIntro2 = { ...aIntro, chunk: "F:que_le_puedo_servir", phrase: "¿Qué le puedo servir?", english: "What can I get you?", note: "", listen_only: true, aid: "0:1b" };
+  record(aIntro2, { kind: "intro", label: "New phrase · to recognise", n: ++n,
+    shown: { phrase: aIntro2.phrase, english: aIntro2.english, note: "", listen_only: true } });
+
+  // 4 · translate, missed: a penalty and a repair drill
+  now += 16;
+  [cid, cpath] = await saveClip(1.7, 135);
+  asr = asrResult("Quiero un café americano.", cid, { audio_s: 1.7, matched_kind: "free", gap: 1.9, best_expected: "Quisiera un café con leche.", best_expected_gap: 3.2, decoy_blocked: false, lang_penalty: 0 });
+  gradeBody = { scene: "cafe", item: coffee.id, variant_id: null, transcript: asr.text, onset_ms: 930, quiet: true, asr_steered: false, asr_gap: 1.9,
+    clip_id: cid, commit_srs: true, task: "translate", used_replay: false, hinted: 1 };
+  const penaltyRequest = { scene: "cafe", item: coffee.id, variant_id: null, trace: "p", codes: ["M:REQ_ITEM"], load_weight: 1.0, transcript: asr.text, task: "translate", reason: "meaning_failed" };
+  const before = [chunkDebug("F:quisiera_drink", { p: { successes: 0, streak: 0, fresh: true, tier: "new" } }), chunkDebug("F:un_cafe_con_leche", { p: { successes: 3, streak: 1, due: true, reps: 4, retrievability: 0.81 } })];
+  record(aCoffee, {
+    kind: "drill", label: "Say it in Spanish", n: ++n, clipPath: cpath, hinted: 1,
+    shown: { prompt: coffee.prompt_en, instruction: "Say it in Spanish", expected: coffee.target_es, task: "translate", listening_rate: 1.0, line_already_heard: false, hint: "Quisiera…" },
+    turn: { text: asr.text, onsetMs: 930, asr }, gradeRequest: gradeBody,
+    grade: {
+      verdict: "red", reason: "meaning_failed", partial: false, exact: false, same_meaning: false, right_lang: true, grammar: "ok", target: coffee.target_es,
+      expected_chunks: ["F:quisiera_drink"], alternate_chunks: ["F:un_cafe_americano"], failed: ["M:REQ_ITEM"], meaning: meaningOf(["M:REQ_ITEM"], [false]),
+      ms: 2210, cached: false, local: false, pacing: { load: 2.9 }, fsrs_updates: [],
+      replay: { judge: { called: true, path: "cloud", model: "gemini-2.5-flash", request_to_cloud: { scene: "cafe", item: coffee.id, transcript: asr.text, hinted: 1, debug: true },
+          cloud: { path: "judge", called: true, model: "gemini-2.5-flash", endpoint: "generateContent", seconds: 2.05, attempts: 2, thresholds: { pass: 0.5 },
+            request: { contents: [{ role: "user", parts: [{ text: `Target: ${coffee.target_es}\nLearner said: "${asr.text}"` }] }] }, raw_reply: '{"meanings": {"M:REQ_ITEM": 0.18}}' } },
+        committed: true, budget_before: budget, budget_after: budget, chunks_before: before, chunks_after: before },
+    },
+    penaltyRequest,
+    penalty: { updated: 2, repair: { type: "translate", item: { id: "cafe:c:un_cafe_con_leche", target_es: "Un café con leche." }, reason: "Again, on its own", aid: "repair" },
+      replay: { budget_before: budget, budget_after: budgetAfterMiss, chunks_before: before,
+        chunks_after: [before[0], bump(before[1], "p", { successes: 3, streak: 0, tier: "learning", retrievability: 0.52 })],
+        fsrs_again: [{ node_id: "F:un_cafe_con_leche", trace: "p", stability: 0.41, state: "relearning" }] } },
+  });
+
+  // 5 · reply (rung 2, coupled), yellow, exact on the device
+  now += 21;
+  [cid, cpath] = await saveClip(2.1, 160);
+  asr = asrResult(line.target_es, cid, { audio_s: 2.1, steered: true, matched_kind: "expected", gap: 0.1 });
+  record({ ...aReply, tries: 1 }, {
+    kind: "drill", label: "Answer Marta", n: ++n, clipPath: cpath,
+    shown: { prompt: null, instruction: "Answer her", cue_es: line.cue.text_es, cue_en: line.cue.english_gloss, expected: line.target_es, conditions: "Busy café · quick", task: "reply", speaker: null, listening_rate: 1.1, line_already_heard: false },
+    turn: { text: asr.text, onsetMs: 700, asr },
+    gradeRequest: { scene: "cafe", item: line.id, transcript: asr.text, task: "reply", commit_srs: true },
+    grade: { verdict: "yellow", reason: "partial", partial: true, exact: true, coupled: true, comp_verdict: "green", prod_verdict: "yellow",
+      addressed_stimulus: { pass: true, choice: "order", expected: "order" }, ms: 0, local: true, target: line.target_es, pacing: { load: 2.4 }, pacing_c: { load: 1.8 },
+      fsrs_updates: [{ node_id: "F:quisiera_drink", trace: "p", state: "learning", stability: 0.88, mastery: 0.31 }, { node_id: "F:hola_buenos_dias", trace: "c", state: "review", stability: 6.02, mastery: 0.8 }],
+      replay: { judge: { called: false, path: "exact_on_device", note: "The transcript matched an authored answer word for word: graded on the device, nothing sent to the cloud judge." },
+        committed: false, budget_before: budget, budget_after: budget, chunks_before: aReply.debug.heard_chunks, chunks_after: aReply.debug.heard_chunks } },
+  });
+
+  // 6 · hear check, skipped
+  now += 12;
+  record(aHear, { kind: "drill", label: "Hear check", n: ++n,
+    shown: { prompt: tap.question_en, instruction: "Answer in English", cue_es: tap.text_es, cue_en: tap.english_gloss, expected: tap.english_gloss, task: "hear_check", speaker: "customer", listening_rate: 0.9 },
+    turn: { text: "", skipped: true, asr: {} }, grade: { verdict: "red", reason: "error" } });
+
+  // 7, 8 · mini roleplay turns: green (cached judge), red no speech
+  for (const [ti, turn] of rail.turns.slice(0, 2).entries()) {
+    now += 18;
+    const ok = ti === 0;
+    let path = null;
+    if (ok) [cid, path] = await saveClip(2.4, 145);
+    asr = ok ? asrResult(turn.target_es, cid, { audio_s: 2.4 }) : { text: "", free_text: "", ms: 90, audio_s: 3.0, model: "cohere-transcribe-2-nano", engine: "cohere" };
+    const body = { scene: "cafe", item: turn.id, transcript: asr.text, onset_ms: ok ? 820 : null, quiet: false, asr_steered: false, asr_gap: ok ? 0.42 : null, clip_id: ok ? cid : null, commit_srs: true, task: "mini_roleplay" };
+    record(aRail, { kind: "exchange_turn", item: turn, label: `Turn ${ti + 1} of ${rail.turns.length}`, n: ++n, clipPath: path,
+      shown: { cue_es: turn.npc_es, cue_en: turn.npc_en, prompt: turn.prompt_en, expected: turn.target_es, hint: turn.hint_en ?? null, task: "mini_roleplay", attempt: 0 },
+      turn: { text: asr.text, onsetMs: ok ? 820 : null, asr }, gradeRequest: body,
+      grade: ok
+        ? { verdict: "green", reason: "meaning_ok", exact: false, same_meaning: true, right_lang: true, target: turn.target_es, cached: true, ms: 120,
+            meaning: meaningOf(turn.meaning_codes, turn.meaning_codes.map(() => true)),
+            fsrs_updates: turn.chunk_ids.slice(0, 2).map((c) => ({ node_id: c, trace: "p", state: "review", stability: 4.5, mastery: 0.7 })),
+            replay: { judge: { called: false, path: "cloud", model: "gemini-2.5-flash", request_to_cloud: { scene: "cafe", item: turn.id, transcript: asr.text, debug: true },
+                cloud: { path: "cache", called: false, model: "gemini-2.5-flash", seconds: 0.08, attempts: 1 } },
+              committed: true, budget_before: budget, budget_after: budgetAfterRight,
+              chunks_before: turn.chunk_ids.map((c) => chunkDebug(c)), chunks_after: turn.chunk_ids.map((c) => bump(chunkDebug(c), "p", { successes: 2, streak: 2 })) } }
+        : { verdict: "red", reason: "no_speech", target: turn.target_es, fsrs_updates: [],
+            replay: { judge: { called: false, path: "no_speech", note: "Nothing was heard: not graded, nothing sent to the judge." }, committed: true, budget_before: budget, budget_after: budget } },
+    });
+  }
+
+  // 9 · a question about the conversation: yellow through the cloud's own exact match
+  now += 25;
+  [cid, cpath] = await saveClip(1.2, 180);
+  const q = conv.questions[0];
+  asr = asrResult("A cappuccino", cid, { audio_s: 1.2, lang_penalty: 0.0, foreign_words: ["capuchino"] });
+  const ev = conv.lines[q.evidence_line];
+  record(aConv, { kind: "question", item: q, label: `Question 1 of ${conv.questions.length}`, n: ++n, clipPath: cpath,
+    shown: { prompt: q.prompt_en, expected: q.answer_en, cue_es: ev.text_es, cue_en: ev.english_gloss, task: "comprehension", attempt: 0 },
+    turn: { text: asr.text, onsetMs: 480, asr },
+    gradeRequest: { scene: "cafe", item: q.id, transcript: asr.text, task: "comprehension", commit_srs: true },
+    grade: { verdict: "green", reason: "exact", exact: true, target: q.answer_en, ms: 310,
+      fsrs_updates: [{ node_id: "F:un_capuchino", trace: "c", state: "learning", stability: 1.2, mastery: 0.4 }],
+      replay: { judge: { called: false, path: "cloud", request_to_cloud: { scene: "cafe", item: q.id, transcript: asr.text, debug: true }, cloud: { path: "exact", called: false } },
+        committed: true, budget_before: budget, budget_after: { p: 3.4, c: 4.22 } } } });
+  await log.flush();
+}
+
+// ── Session 2: a conversation, a repair drill, and a cloud that could not grade ──
+async function sessionTwo() {
+  now = at(2026, 12, 9, 9, 15, 42);
+  log.begin({ scene: "cafe", lesson: "cafe:l2", kind: "feed", device: "phone", asr_engine: "cohere" });
+  const mission = cur.missions[0];
+  log.append("feed", { query: { scene: "cafe", n: "6", batch: "2", exclude: "cafe:t1:greet" }, debug: feedDebug(2, { unit_done: true }), activities: [] }, false);
+  let n = 0;
+  const steps = [
+    { said: "Hola, quisiera un capuchino mediano con leche de avena.", status: "ROUTED", npc: "Muy bien, ¿algo más?", credited: ["F:quisiera_drink", "F:un_capuchino"] },
+    { said: "No, gracias.", status: "ROUTED", npc: "¿Para tomar aquí o para llevar?", credited: ["F:gracias"] },
+    { said: "Eh… para… aquí", status: "MISSED", npc: "Perdón, ¿para aquí o para llevar?", credited: [], drills: ["F:para_tomar_aqui"] },
+  ];
+  for (const s of steps) {
+    now += 20;
+    const [cid, cpath] = await saveClip(1.8, 150);
+    const asr = asrResult(s.said, cid, { audio_s: 1.8 });
+    record(null, { kind: "roleplay_turn", label: mission.title, n: ++n, clipPath: cpath,
+      shown: { cue_es: "¡Buenos días! ¿Qué le pongo?", cue_en: "Good morning! What can I get you?", expected: "Quisiera un capuchino mediano.", task: "roleplay", mode: "full", help_rung: 0, beat: "npc_greet_and_prompt_order" },
+      turn: { text: s.said, onsetMs: 600, asr },
+      extra: { step: { status: s.status, debug: { picked: s.status === "ROUTED" ? "beat:npc_ack_and_upsell" : "fallback" }, finished: false,
+        learner_chunks: s.credited, micro_drills_added: s.drills ?? [], npc: { text_es: s.npc, english_gloss: "", beat_id: "npc_ack" },
+        goal_checks: [{ goal: "Order a drink with size & milk", met: true }] } } });
+  }
+  // a repair: not planned by the feed
+  now += 15;
+  const [cid, cpath] = await saveClip(1.1, 150);
+  const repairItem = find(cur.chunk_drills, "cafe:c:hola") ?? cur.chunk_drills[0];
+  const aRepair = { type: "translate", item: repairItem, reason: "Again, on its own", load: 1.0, budget: 2.9, aid: "repair" };
+  const asr = asrResult("Hola.", cid, { audio_s: 1.1 });
+  record(aRepair, { kind: "drill", label: "Again, on its own", n: ++n, clipPath: cpath,
+    shown: { prompt: repairItem.prompt_en, instruction: "Say it in Spanish", expected: repairItem.target_es, task: "translate", listening_rate: 1.0 },
+    turn: { text: asr.text, onsetMs: 400, asr }, gradeRequest: { scene: "cafe", item: repairItem.id, transcript: "Hola.", task: "translate" },
+    grade: { verdict: "green", reason: "fallback_match", local: true, target: repairItem.target_es, ms: 0,
+      replay: { judge: { called: false, path: "on_device_fallback", request_to_cloud: { scene: "cafe", item: repairItem.id, transcript: "Hola." },
+          note: "The cloud could not grade this (The Internet connection appears to be offline.): graded on the device by matching phrases, without the judge." },
+        committed: true, budget_before: budget, budget_after: budgetAfterRight } } });
+  await log.flush();
+}
+
+// ── Session 3: a test lesson (no planner reasons), and a recording that has gone ──
+async function sessionThree() {
+  now = at(2026, 12, 9, 11, 3, 5);
+  log.begin({ scene: "cafe", kind: "test", types: ["translate", "listen"], device: "mac", asr_engine: "cohere" });
+  const item = find(cur.items, "cafe:t1:please");
+  now += 11;
+  const asr = asrResult("Por favor.", "0f0f0f0f0f0f", { audio_s: 0.8 });
+  record({ type: "translate", item }, { kind: "drill", label: "translate", n: 1, test: true,
+    shown: { prompt: item.prompt_en, expected: item.target_es, task: "translate" },
+    turn: { text: asr.text, onsetMs: 300, asr }, grade: { verdict: "green", reason: "exact", exact: true, target: item.target_es,
+      replay: { judge: { called: false, path: "exact_on_device" }, committed: true, budget_before: budget, budget_after: budget } } });
+  await log.flush();
+}
+
+// Older sessions beyond the newest 30 are pruned; three are written here
+await sessionOne();
+await sessionTwo();
+await sessionThree();
+
+Backend.files = files;
+window.__files = files;
+window.__engine = engine;
+
+function Root() {
+  useReactive();
+  return html`<div class="harness-root">
+    ${engine.replayOpen
+      ? html`<${ReplayPage} />`
+      : html`<div class="harness-closed">Replay closed.<button onClick=${() => { engine.replayOpen = true; }}>Open again</button></div>`}
+    <${Grain} />
+  </div>`;
+}
+render(html`<${Root} />`, document.getElementById("app"));
+window.__ready = true;
+</script>
+</body>
+</html>

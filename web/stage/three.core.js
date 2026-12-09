@@ -1,0 +1,1 @@
+../../HablaApp/Habla/Resources/Stage/three.core.jsres

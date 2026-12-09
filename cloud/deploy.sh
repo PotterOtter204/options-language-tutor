@@ -23,6 +23,9 @@ grep -oE 'a: "[0-9a-f]{40}"' "$ROOT/app/static/asr-test.html" | grep -oE '[0-9a-
   cp "$ROOT/HablaApp/Habla/Resources/Voice/$k.m4a" "$STAGE/app/static/asr-voice/"
 done
 cp "$ROOT"/scene_gen/{openrouter_client,roleplay_engine}.py "$STAGE/scene_gen/"
+# The web app, with the content, voice, fonts and stage files its assets/ and stage/ link to
+cp -RL "$ROOT/web" "$STAGE/web"
+rm -rf "$STAGE/web/tests" "$STAGE/web/serve.py"
 
 gcloud run deploy "$SERVICE" \
   --project "$PROJECT" --account "$ACCOUNT" --region "$REGION" \

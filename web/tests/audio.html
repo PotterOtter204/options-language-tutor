@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audio harness</title>
+</head>
+<body>
+<button id="go">Tap to enable sound</button>
+<pre id="out"></pre>
+<script type="module">
+  // Harness for js/Audio.js, driven by audio.run.mjs (Playwright). Every getUserMedia stream is kept
+  // so the runner can see whether the microphone is still held.
+  const streams = [];
+  const gum = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  window.__failMic = null;
+  navigator.mediaDevices.getUserMedia = async (c) => {
+    if (window.__failMic) { const e = new Error("refused"); e.name = window.__failMic; throw e; }
+    const s = await gum(c); streams.push(s); return s;
+  };
+  window.__liveTracks = () => streams.flatMap((s) => s.getTracks()).filter((t) => t.readyState === "live").length;
+  window.__streams = () => streams.length;
+
+  // Gain changes, so the runner can read the room's fades
+  window.__ramps = [];
+  const ramp = AudioParam.prototype.linearRampToValueAtTime;
+  AudioParam.prototype.linearRampToValueAtTime = function (v, t) { window.__ramps.push({ v, t, at: performance.now() / 1000 }); return ramp.call(this, v, t); };
+
+  const M = await import("../js/Audio.js");
+  window.A = M;
+  M.AudioSession.configure();
+  document.getElementById("go").addEventListener("click", () => M.AudioSession.activate());
+
+  /** A VoiceFollower that logs what it is told. */
+  window.follower = (ready = true, patience = 0) => {
+    const log = [];
+    return {
+      log,
+      async prepare(seconds, runs) { log.push({ call: "prepare", seconds, runs, t: performance.now() / 1000 }); if (patience) await new Promise((r) => setTimeout(r, patience)); return ready; },
+      start(at) { log.push({ call: "start", at, t: performance.now() / 1000 }); },
+      reach(location, at) { log.push({ call: "reach", location, at, t: performance.now() / 1000 }); },
+      cancel() { log.push({ call: "cancel", t: performance.now() / 1000 }); },
+    };
+  };
+  window.ready = true;
+</script>
+</body>
+</html>

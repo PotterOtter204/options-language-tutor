@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage harness</title>
+<style>
+  html, body { margin: 0; background: #F2EADA; font: 13px ui-monospace, monospace; }
+  #controls { position: fixed; right: 8px; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; max-width: 360px; }
+  #controls button { font: inherit; }
+  #status { position: fixed; left: 8px; bottom: 8px; z-index: 5; }
+  #slot { position: absolute; left: 20px; top: 20px; width: 390px; height: 420px; outline: 1px solid #1F1A14;
+          transition: left .3s, top .3s, width .3s, height .3s, opacity .3s; }
+  .stamp { position: absolute; left: 30px; top: 30px; z-index: 2; color: #C8402B; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="controls"></div>
+<div id="status"></div>
+<script type="module">
+import { html, render, useState } from "../vendor/preact-htm.js";
+import { useReactive } from "../js/ui/useReactive.js";
+import { Stage, StageView } from "../js/Stage.js";
+
+window.Stage = Stage;
+window.stage = Stage.shared;
+
+let setMounted;
+function Harness() {
+  useReactive();
+  const [mounted, set] = useState(true);
+  setMounted = set;
+  const s = Stage.shared;
+  document.getElementById("status").textContent =
+    `ready=${s.ready} variant=${s.variant.id} character=${s.characterKey} light=${s.light} problem=${s.problem ?? "-"}`;
+  return html`<div id="slot">${mounted ? html`<${StageView} />` : null}<div class="stamp">STAMP</div></div>`;
+}
+render(html`<${Harness} />`, document.getElementById("app"));
+window.mount = (on) => setMounted(on);
+window.slot = document.getElementById("slot");
+
+// A fake two-second line: two runs of voice with a pause between.
+window.fakeLine = async (text = "¿Qué te pongo? ¿Para aquí o para llevar?") => {
+  const lips = Stage.shared.lips(text);
+  const ok = await lips.prepare(2, [{ from: 0, to: 0.8 }, { from: 1.1, to: 2 }]);
+  const at = performance.now() / 1000 + 0.3;
+  lips.start(at);
+  window.lastLips = lips;
+  return { ok, at, offset: lips.offset };
+};
+
+const controls = document.getElementById("controls");
+const button = (label, fn) => {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = fn;
+  controls.appendChild(b);
+};
+for (const v of Stage.variants) button(v.label, () => Stage.shared.setVariant(v.id));
+for (const w of ["idle", "listen", "talk", "right", "missed", "think"]) button(w, () => Stage.shared.preview(w));
+for (const k of ["marta", "julio", "carmen"]) button(k, () => Stage.shared.setCharacter(k));
+button("duo", () => { Stage.shared.setDuo("marta", "carmen"); Stage.shared.turn("carmen"); });
+button("end duo", () => Stage.shared.endDuo());
+button("light", () => Stage.shared.setLight(Stage.shared.light === "raised" ? "original" : "raised"));
+button("line", () => window.fakeLine());
+button("mount", () => setMounted((m) => !m));
+</script>
+</body>
+</html>

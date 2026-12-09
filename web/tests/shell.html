@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2EADA">
+<title>Habla — shell harness</title>
+<!-- The real shell over a stand-in engine, recogniser and backend: put it in any state with
+     harness.set("home" | "opening" | "connection" | "feed" | "almanac" | "settings" | "banner-downloading" | …) -->
+<script type="importmap">
+{ "imports": {
+  "/js/Engine.js": "/tests/fakes/Engine.js",
+  "/js/device/ASRHub.js": "/tests/fakes/ASRHub.js",
+  "/js/device/Backend.js": "/tests/fakes/Backend.js"
+} }
+</script>
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/feed.css">
+<link rel="stylesheet" href="/css/replay.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/js/main.js"></script>
+<script type="module">
+import { engine } from "/js/Engine.js";
+import { ModelActivity } from "/js/device/ASRHub.js";
+import { Stage } from "/js/Stage.js";
+import { shell } from "/js/ui/App.js";
+
+const intro = { kind: "intro", value: { phrase: "Un café con leche, por favor.", english: "A coffee with milk, please.", note: "", status: "hearing", listenOnly: false } };
+
+function reset() {
+  engine.load();
+  engine.connecting = false;
+  engine.connectionError = null;
+  engine.replayOpen = false;
+  shell.keyProblem = null;
+  Object.assign(ModelActivity.shared, { label: "", phase: "idle", progress: 0, error: null });
+}
+
+const states = {
+  opening() { engine.connecting = true; },
+  connection() { engine.connectionError = "The Habla service took too long to answer."; },
+  key() { shell.keyProblem = "The Habla service did not accept this app key."; },
+  home() { engine.screen = "home"; },
+  feed() {
+    engine.enter("cafe");
+    engine.card = intro;
+    engine.stageVisible = true;
+    engine.mic = "listening";
+    engine.caption = "¿Qué te pongo? ¿Para aquí o para llevar?";
+  },
+  "feed-noplate"() { states.feed(); engine.stageVisible = false; },
+  almanac() { engine.enter("cafe"); engine.screen = "almanac"; },
+  settings() { engine.enter("cafe"); engine.screen = "settings"; },
+  bottom() { setTimeout(() => document.querySelectorAll(".page-scroll").forEach((e) => { e.scrollTop = e.scrollHeight; }), 300); },
+  confirm() { setTimeout(() => [...document.querySelectorAll("button")].find((b) => b.textContent.trim().toLowerCase() === "reset all progress")?.click(), 300); },
+  testopen() {
+    localStorage.setItem("habla.test_lesson_open", "true");
+    localStorage.setItem("habla.test_lesson_types", JSON.stringify("intro,listen"));
+    engine.screen = "settings";
+    setTimeout(() => { engine.screen = "home"; engine.backFromTest = true; }, 50);
+  },
+  testclosed() { localStorage.setItem("habla.test_lesson_open", "false"); engine.screen = "settings"; setTimeout(() => { engine.screen = "home"; }, 50); },
+  "banner-downloading"() { Object.assign(ModelActivity.shared, { label: "Cohere Transcribe 2 Nano", phase: "downloading", progress: 0.42 }); },
+  "banner-loading"() { Object.assign(ModelActivity.shared, { label: "Cohere Transcribe 2 Nano", phase: "loading" }); },
+  "banner-error"() { Object.assign(ModelActivity.shared, { label: "Cohere Transcribe 2 Nano", phase: "error", error: "Could not fetch the model files (network)." }); },
+};
+
+window.harness = {
+  engine, ModelActivity, Stage, shell,
+  set(...names) { reset(); for (const n of names) states[n](); },
+};
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ any instance (or a fresh one after a restart) can continue it.
                                "micro_exchange"?|"micro_exchange_id"?,"initial_blackboard"?}
     POST /v1/roleplay/step    {"session","transcript","rung"}
     GET  /v1/health
+    GET  /                    the web app (../web), served from here so its /v1 calls stay on one origin
 
 Every /v1 call needs `Authorization: Bearer $HABLA_APP_KEY`.
 Contract: HablaApp/Habla/Local/Contracts.swift.
@@ -18,10 +19,12 @@ Contract: HablaApp/Habla/Local/Contracts.swift.
 from __future__ import annotations
 
 import base64
+import gzip
 import hashlib
 import hmac
 import json
 import os
+import posixpath
 import random
 import re
 import sys
@@ -65,6 +68,17 @@ ASR_VOICE_DIR = next(
     os.path.join(HERE, "app", "static", "asr-voice"),
 )
 ASR_VOICE_RE = re.compile(r"^/asr-test/voice/([0-9a-f]{40}\.m4a)$")
+# The web app. In the image: /srv/web (deploy.sh copies ../web with its linked assets); in the repo: ../web
+WEB_DIR = next((p for p in (os.path.join(HERE, "web"), os.path.join(HERE, "..", "web")) if os.path.isdir(p)), "")
+WEB_TYPES = {
+    ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+    ".json": "application/json; charset=utf-8", ".m4a": "audio/mp4", ".wav": "audio/wav", ".ttf": "font/ttf",
+    ".svg": "image/svg+xml", ".png": "image/png",
+}
+# Code and content are revalidated on every visit (a deploy shows at once); recordings and fonts are kept a day.
+WEB_KEPT = {".m4a", ".wav", ".ttf", ".png"}
+WEB_TEXT = {".html", ".js", ".css", ".json", ".svg"}
+_WEB_GZIP: dict[str, tuple[str, bytes]] = {}
 
 
 # ---------------------------------------------------------------- grading
@@ -300,6 +314,45 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _web(self, url_path: str) -> bool:
+        """Answer a GET with a file of the web app. False when there is no such file."""
+        rel = posixpath.normpath(url_path).lstrip("/")
+        if rel in ("", "."):
+            rel = "index.html"
+        path = os.path.join(WEB_DIR, *rel.split("/"))
+        if not WEB_DIR or rel.startswith("..") or not os.path.isfile(path):
+            return False
+        ext = os.path.splitext(path)[1].lower()
+        st = os.stat(path)
+        etag = f'"{int(st.st_mtime)}-{st.st_size}"'
+        cache = "public, max-age=86400" if ext in WEB_KEPT else "no-cache"
+        if self.headers.get("If-None-Match") == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cache)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        with open(path, "rb") as f:
+            data = f.read()
+        zipped = ext in WEB_TEXT and "gzip" in self.headers.get("Accept-Encoding", "")
+        if zipped:
+            hit = _WEB_GZIP.get(path)
+            if not hit or hit[0] != etag:
+                hit = _WEB_GZIP[path] = (etag, gzip.compress(data, 6))
+            data = hit[1]
+        self.send_response(200)
+        self.send_header("Content-Type", WEB_TYPES.get(ext, "application/octet-stream"))
+        self.send_header("Content-Length", str(len(data)))
+        if zipped:
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("ETag", etag)
+        self.send_header("Cache-Control", cache)
+        self.end_headers()
+        self.wfile.write(data)
+        return True
+
     def do_GET(self):
         if self.path.split("?")[0] in ("/asr-test", "/asr-test.html"):
             # Static test page: speech recognition running in the phone's browser. No key needed; the page
@@ -330,6 +383,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/v1/health":
             return self._send(200, {"ok": True, "scenes": sorted(core.SCENES), "judge_model": core.oc.DEFAULT_JEV_MODEL})
+        if self._web(self.path.split("?")[0]):
+            return
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speech recogniser harness</title>
+<style>body { font: 14px/1.5 ui-monospace, Menlo, monospace; margin: 16px; white-space: pre-wrap; }</style>
+</head>
+<body>
+<div id="activity">…</div>
+<div id="result"></div>
+<script type="module">
+// Loads the recogniser hub, starts the model loading, and transcribes a clip on request:
+//   await window.asrTest.run("/tests/clip.wav")   (16 kHz mono 16-bit WAV)
+import { ASRHub, ModelActivity } from "../js/device/ASRHub.js";
+import { subscribe } from "../js/reactive.js";
+import { decodeWav } from "../js/wav.js";
+
+const hub = ASRHub.shared;
+const phases = [];
+const show = () => {
+  const a = ModelActivity.shared;
+  if (phases.at(-1) !== a.phase) phases.push(a.phase);
+  document.getElementById("activity").textContent =
+    `${a.label || "—"} · ${a.phase} · ${(a.progress * 100).toFixed(1)}%${a.error ? " · " + a.error : ""}\n${JSON.stringify(hub.status())}`;
+};
+subscribe(show);
+show();
+
+async function clip(url) {
+  const { samples, rate } = decodeWav(new Uint8Array(await (await fetch(url)).arrayBuffer()));
+  if (rate !== 16000) throw new Error(`clip is ${rate} Hz`);
+  return samples;
+}
+
+window.asrTest = {
+  hub,
+  phases,
+  activity: () => ({ ...ModelActivity.shared }),
+  preload: () => hub.preload(),
+  async run(url) {
+    const pcm = await clip(url);
+    const out = {};
+    out.free = await hub.transcribe(pcm, { lang: "es" });
+    out.steered = await hub.transcribe(pcm, { lang: "es", expected: ["Hola."] });
+    out.variant = await hub.transcribe(pcm, { lang: "es", expected: ["Hola, buenos días.", "Hola."], confusables: ["Ola."] });
+    out.other = await hub.transcribe(pcm, { lang: "es", expected: ["Gracias."] });
+    out.partial = await hub.transcribePartial(pcm, { lang: "es", expected: ["Hola."] });
+    // a partial in flight gives way to a final recognition that arrives after it
+    const pending = hub.transcribePartial(pcm, { lang: "es" });
+    const final = hub.transcribe(pcm, { lang: "es", expected: ["Hola."] });
+    out.racedPartial = await pending;
+    out.racedFinal = await final;
+    out.status = hub.status();
+    document.getElementById("result").textContent = JSON.stringify(out, null, 2);
+    return out;
+  },
+};
+hub.preload();
+</script>
+</body>
+</html>

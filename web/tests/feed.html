@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feed harness</title>
+<!--
+  The feed views (js/ui/FeedViews.js) against a stand-in engine (feed-engine.js), one state at a time.
+    feed.html?state=recall-hint1          a state from feed-states.js
+    &plate=1                              a phone page under the character's plate (plateSpace)
+    &api=real                             the real js/API.js instead of the stand-in plain()
+    &engine=real                          the real js/Engine.js (and API.js) holding the same card values
+  window.setState(name) switches state; window.feedCalls lists the controls tapped.
+  Below 900 px wide the page is a phone; from 900 px it is the left-hand page of the open book.
+-->
+<script>
+  (function () {
+    const q = new URLSearchParams(location.search);
+    const imports = {};
+    if (q.get("engine") !== "real") imports["/js/Engine.js"] = "/tests/feed-engine.js";
+    if (q.get("api") !== "real" && q.get("engine") !== "real") imports["/js/API.js"] = "/tests/feed-api.js";
+    const s = document.createElement("script");
+    s.type = "importmap";
+    s.textContent = JSON.stringify({ imports });
+    document.currentScript.after(s);
+  })();
+</script>
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/feed.css">
+<style>
+  .h-phone { position: fixed; inset: 0; display: flex; justify-content: center; }
+  .h-phone-page { position: relative; width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; }
+  .h-plate { position: absolute; left: 0; right: 0; top: 0; background: var(--paper-deep); border-bottom: 1px solid var(--ink);
+    display: flex; align-items: center; justify-content: center; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--mute); }
+  .h-spread { position: fixed; inset: 0; display: flex; padding-top: 30px; }
+  .h-side { width: 214px; flex-shrink: 0; background: rgb(232.1 222.1 200.9 / 0.75); border-right: 1px solid var(--hairline); }
+  .h-left { flex: 1 1 0; display: flex; justify-content: center; padding: 0 16px; min-width: 0; }
+  .h-left > div { width: 100%; min-width: 380px; max-width: 520px; height: 100%; display: flex; flex-direction: column; }
+  .h-gutter { width: 34px; flex-shrink: 0; background: linear-gradient(90deg, transparent, rgb(28 26 23 / .07), rgb(28 26 23 / .10), rgb(28 26 23 / .03), transparent); }
+  .h-right { flex: 1 1 0; min-width: 380px; padding: 34px 44px 30px; }
+  .h-right > div { height: 62%; outline: 1px solid var(--ink); background: var(--paper-deep); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+  import { html, render } from "../vendor/preact-htm.js";
+  import { useReactive } from "../js/ui/useReactive.js";
+  import { Grain } from "../js/ui/Theme.js";
+  import { FeedPage } from "../js/ui/FeedViews.js";
+  import { engine } from "../js/Engine.js";
+  import { setLevelSource } from "./feed-engine.js";
+  import { loadStates } from "./feed-states.js";
+
+  const q = new URLSearchParams(location.search);
+  const plate = q.get("plate") === "1";
+
+  function Root() {
+    useReactive();
+    const wide = innerWidth >= 900;
+    if (wide) {
+      return html`<div class="h-spread">
+        <div class="h-side"></div>
+        <div class="h-left"><div><${FeedPage} wide=${true} plateSpace=${0} /></div></div>
+        <div class="h-gutter"></div>
+        <div class="h-right"><div></div></div>
+      </div><${Grain} />`;
+    }
+    const plateHeight = Math.round(innerHeight * 0.54);
+    return html`<div class="h-phone"><div class="h-phone-page">
+      <${FeedPage} wide=${false} plateSpace=${plate ? plateHeight : 0} />
+      ${plate && html`<div class="h-plate" style=${{ height: plateHeight + "px" }}>PLATE</div>`}
+    </div></div><${Grain} />`;
+  }
+
+  const states = await loadStates();
+  window.feedStates = Object.keys(states);
+  window.setState = (name) => { states[name](); return name; };
+  window.engine = engine;
+  // A voice: the level rises and falls about twice a second
+  window.setLevel = (f) => setLevelSource(f);
+  setLevelSource(() => 0.05 + 0.05 * Math.sin(performance.now() / 160));
+  states[q.get("state") ?? "recall"]();
+  render(html`<${Root} />`, document.getElementById("app"));
+  window.harnessReady = true;
+</script>
+</body>
+</html>

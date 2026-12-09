@@ -1,0 +1,243 @@
+/* Papel: a printed phrasebook. Paper, ink, and two spot colours. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/Fraunces-Italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --paper: rgb(242.0 234.1 218.0);      /* 0.949 0.918 0.855 */
+  --paper-deep: rgb(232.1 222.1 200.9); /* 0.910 0.871 0.788 */
+  --ink: rgb(28.05 26.01 22.95);        /* 0.110 0.102 0.090 */
+  --verm: rgb(228.0 70.9 43.1);         /* 0.894 0.278 0.169 */
+  --teal: rgb(29.07 106.1 109.9);       /* 0.114 0.416 0.431 */
+  --mute: rgb(28.05 26.01 22.95 / 0.48);
+  --faint: rgb(28.05 26.01 22.95 / 0.28);
+  --hairline: rgb(28.05 26.01 22.95 / 0.20);
+
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  /* The faces' own line heights (hhea / typo metrics), as the text system sets them */
+  --serif-leading: 1.233;
+  --mono-leading: 1.3;
+  /* Fraunces sets loose by default; headlines are set tight */
+  --serif-tight: 1.134;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  color-scheme: light;
+}
+
+/* ───────── reset ───────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 17, "wght" 400;
+  line-height: var(--serif-leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+#app { position: absolute; inset: 0; height: 100dvh; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button, [role="button"], .papel-control {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button:disabled { cursor: default; }
+input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; min-width: 0; }
+input::placeholder { color: var(--faint); opacity: 1; }
+
+/* A plain button: the label as it is; it dims while pressed */
+.plain { display: block; flex-shrink: 0; }
+.plain:not(:disabled):active { opacity: 0.4; }
+.plain { transition: opacity 0.2s ease-out; }
+.plain:not(:disabled):active { transition: none; }
+
+:focus { outline: none; }
+:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+
+/* Scroll areas: momentum, no bars, the page itself never scrolls */
+.papel-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  min-height: 0;
+}
+.papel-scroll::-webkit-scrollbar { display: none; }
+
+/* ───────── shared marks ───────── */
+
+.papel-monolabel {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  line-height: var(--mono-leading);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.papel-rule { height: 1px; flex-shrink: 0; align-self: stretch; }
+
+.papel-textlink { padding: 10px 0; flex-shrink: 0; }
+.papel-textlink > .papel-monolabel { padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; }
+
+/* The rubber stamp */
+.papel-stamp {
+  display: inline-block;
+  position: relative;
+  padding: 3.5px;
+  opacity: 0;
+  pointer-events: none;
+  animation: papel-stamp-land 0.6s both;
+  animation-timing-function: cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .papel-stamp {
+    /* spring, response 0.3 s, damping 0.55 */
+    animation-timing-function: linear(0, 0.053, 0.184, 0.355, 0.536, 0.706, 0.851, 0.965, 1.046, 1.096, 1.121, 1.126,
+      1.117, 1.098, 1.076, 1.054, 1.033, 1.015, 1.002, 0.992, 0.987, 0.984, 0.984, 0.986, 0.988, 0.991, 0.994, 0.996,
+      0.999, 1, 1.001, 1.002, 1.002, 1.002, 1.002, 1.001, 1);
+  }
+}
+.papel-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -0.5px;
+  border: 1px solid currentColor;
+  border-radius: 6.5px;
+}
+.papel-stamp > span {
+  display: block;
+  position: relative;
+  padding: 8px 12px;
+  background: rgb(242.0 234.1 218.0 / 0.75);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: var(--mono-leading);
+  letter-spacing: 2.9px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.papel-stamp > span::after {
+  content: "";
+  position: absolute;
+  inset: -1.25px;
+  border: 2.5px solid currentColor;
+  border-radius: 5.25px;
+}
+@keyframes papel-stamp-land {
+  from { transform: rotate(var(--angle)) scale(1.7); opacity: 0; }
+  to { transform: rotate(var(--angle)) scale(1); opacity: 0.92; }
+}
+
+/* Paper grain, laid over everything */
+.papel-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  background-repeat: repeat;
+  background-size: 96px 96px;
+  image-rendering: pixelated;
+}
+
+/* ───────── transitions (Presence) ─────────
+   Each pair is a SwiftUI transition; --presence-ms is the animation's duration. */
+
+.fade-in { animation: papel-fade-in var(--presence-ms, 250ms) ease-out both; }
+.fade-out { animation: papel-fade-in var(--presence-ms, 250ms) ease-out reverse both; }
+.move-top-in { animation: papel-move-top var(--presence-ms, 250ms) ease-out both; }
+.move-top-out { animation: papel-move-top var(--presence-ms, 250ms) ease-out reverse both; }
+.move-top-fade-in { animation: papel-move-top-fade var(--presence-ms, 250ms) ease-out both; }
+.move-top-fade-out { animation: papel-move-top-fade var(--presence-ms, 250ms) ease-out reverse both; }
+.move-bottom-in { animation: papel-move-bottom var(--presence-ms, 250ms) ease-out both; }
+.move-bottom-out { animation: papel-move-bottom var(--presence-ms, 250ms) ease-out reverse both; }
+.scale-fade-in { animation: papel-scale-fade var(--presence-ms, 250ms) ease-out both; }
+.scale-fade-out { animation: papel-scale-fade var(--presence-ms, 250ms) ease-out reverse both; }
+.papel-exiting { pointer-events: none; }
+
+@keyframes papel-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes papel-move-top { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes papel-move-top-fade { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes papel-move-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes papel-scale-fade { from { transform: scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Only purely decorative motion is shortened */
+@media (prefers-reduced-motion: reduce) {
+  .papel-stamp { animation-duration: 0.01s; }
+  .model-banner-bar.indeterminate > i { animation-duration: 3s; }
+}

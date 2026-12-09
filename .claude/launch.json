@@ -10,6 +10,11 @@
       "name": "habla-stage",
       "url": "http://localhost:8791",
       "port": 8791
+    },
+    {
+      "name": "habla-web",
+      "url": "http://localhost:8792",
+      "port": 8792
     }
   ]
 }
